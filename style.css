@@ -5674,3 +5674,176 @@ button:focus-visible {
     left: 24px;
   }
 }
+
+/* ==========================================================================
+   Phase 14: Ultimate Responsive & Anti-Overflow Polish (All Modes & Mad)
+   ========================================================================== */
+
+/* Hide any inline badges reliably when hidden attribute is present */
+.mad-metronome[hidden],
+.banner-extra-badge[hidden],
+.mission-drawer[hidden],
+.mascot-acc[hidden],
+.chest-alert-btn[hidden],
+.sleep-overlay[hidden] {
+  display: none !important;
+}
+
+/* Compare Pills: never clip/overflow even on 3-letter Mad I/U/A or Sukun! */
+.compare-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.compare-pill {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  font-size: clamp(1.02rem, 3.6vw, 1.24rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Triple pairs (e.g., ثِي ⇄ سِي ⇄ صِي) always get generous room */
+.compare-pill.is-triple {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .compare-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .compare-pill,
+  .compare-pill.is-triple {
+    width: auto;
+    flex: 0 0 auto;
+    grid-column: auto;
+    padding: 8px 18px;
+    font-size: 1.24rem;
+  }
+}
+
+/* Mobile Sub-Nav: sleek single-row horizontal scroll (never stacks into 3 messy rows!) */
+@media (max-width: 767px) {
+  .sub-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 2px 2px 6px;
+    margin-bottom: 10px;
+    gap: 7px;
+  }
+
+  .sub-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sub-tab-btn {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 7px 13px;
+    font-size: 0.84rem;
+  }
+
+  /* Keep 3 Belajar tool buttons (Grid/Fokus, Lanjutan, Alif-Ya) on ONE crisp line at 360px */
+  .harakat-tools-row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .focus-mode-btn {
+    min-height: 40px;
+    padding: 3px;
+    flex: 0 0 auto;
+  }
+
+  .focus-mode-btn .seg-opt {
+    padding: 5px 9px;
+    font-size: 0.8rem;
+  }
+
+  .advanced-harakat-btn,
+  .karaoke-btn {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    gap: 4px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* Balanced Replay + Mimic row on narrow phones */
+  .replay-actions-row {
+    gap: 8px;
+  }
+
+  .replay-actions-row .replay-btn,
+  .replay-actions-row .mimic-btn {
+    min-height: 46px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+
+  /* Compact mission bar chevron spacing */
+  .mission-toggle-btn {
+    padding: 0 4px;
+  }
+
+  /* Clean mobile wrapping for Kata Iqro' / Trace actions */
+  .trace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .trace-actions > button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.86rem;
+  }
+
+  /* Parent extras neat 2-col with compact text */
+  .parent-extra-btn {
+    font-size: 0.78rem;
+    padding: 6px 8px;
+  }
+
+  /* Active banner top row wraps cleanly without squishing */
+  .banner-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+}
+
+/* Smooth focus styling on desktop for quick keyboard navigation */
+.mission-chevron {
+  font-size: 0.95rem;
+  padding-left: 6px;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+/* Slightly larger crisp Arabic text inside mobile compare pills */
+@media (max-width: 390px) {
+  .compare-pill {
+    font-size: 1rem;
+    padding: 7px 8px;
+  }
+}

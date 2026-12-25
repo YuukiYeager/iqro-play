@@ -1328,6 +1328,40 @@
     });
   }
 
+  // Keyboard shortcuts (Desktop quality-of-life)
+  window.addEventListener("keydown", (event) => {
+    const tag = event.target && event.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+    if (event.key === "Escape") {
+      ["profile-modal", "rewards-modal", "parent-gate-modal", "parent-modal", "chest-modal", "studio-modal"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !el.hidden) el.hidden = true;
+      });
+      return;
+    }
+
+    if (app.state.activeMode === "board" && app.state.focusMode) {
+      if (event.key === "ArrowRight") {
+        document.getElementById("focus-next-btn")?.click();
+      } else if (event.key === "ArrowLeft") {
+        document.getElementById("focus-prev-btn")?.click();
+      } else if (event.key === " ") {
+        event.preventDefault();
+        document.getElementById("replay-btn")?.click();
+      }
+    } else if (app.state.activeMode === "trace") {
+      if (event.key === "ArrowRight") {
+        document.getElementById("trace-next-btn")?.click();
+      } else if (event.key === "ArrowLeft") {
+        document.getElementById("trace-prev-btn")?.click();
+      } else if (event.key === " ") {
+        event.preventDefault();
+        document.getElementById("trace-listen-btn")?.click();
+      }
+    }
+  });
+
   // Expose hooks to app.js
   window.IqroPlus = {
     autoTrimEnabled,

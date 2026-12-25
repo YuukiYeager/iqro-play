@@ -3601,7 +3601,9 @@
       const formattedList = ids.map((id) => getFormattedLetter(findLetterById(id))).filter(Boolean);
       const pill = document.createElement("button");
       pill.type = "button";
-      pill.className = "compare-pill";
+      pill.className = `compare-pill${ids.length >= 3 ? " is-triple" : ""}`;
+      const soundLabel = formattedList.map((item) => item.sound).join(" ⇄ ");
+      pill.title = soundLabel;
       pill.setAttribute(
         "aria-label",
         `Bandingkan ${formattedList.map((item) => item.sound).join(", ")}`
