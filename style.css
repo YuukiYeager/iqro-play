@@ -5532,7 +5532,15 @@ button:focus-visible {
 .chest-reveal-emoji { font-size: 3.4rem; }
 .chest-reveal-name { font-size: 1.25rem; }
 
-.mascot-acc[hidden] { display: none; }
+.mascot-acc {
+  display: none;
+}
+.mascot-acc.is-shown {
+  display: inline !important;
+}
+.mascot-acc[hidden] {
+  display: none !important;
+}
 /* Live Mascot Preview inside Rewards Modal */
 .mascot-dressup-row {
   display: flex;

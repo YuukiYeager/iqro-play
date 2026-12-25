@@ -829,9 +829,17 @@
     activeAcc = MASCOT_ACCS.some((a) => a.id === id) ? id : "none";
     writeJson(ACC_KEY, activeAcc);
     ["peci", "glasses", "ribbon", "crown"].forEach((k) => {
+      const show = activeAcc === k;
       document.querySelectorAll(`.js-acc-${k}`).forEach((el) => {
-        el.hidden = activeAcc !== k;
-        el.style.display = activeAcc === k ? "inline" : "none";
+        if (show) {
+          el.removeAttribute("hidden");
+          el.style.display = "";
+          el.classList.add("is-shown");
+        } else {
+          el.setAttribute("hidden", "");
+          el.style.display = "none";
+          el.classList.remove("is-shown");
+        }
       });
     });
     const preview = document.getElementById("mascot-preview-svg");
