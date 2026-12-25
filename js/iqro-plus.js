@@ -1406,7 +1406,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     15. True 3D Interactive Mouth Viewer (Drag 360°, Outside/Inside/Top/X-Ray)
+     15. Interactive Mouth Anatomy Map (Peta Denah Mulut)
      ------------------------------------------------------------------------ */
   const ORGAN_META = [
     { id: "lips", label: "Dua Bibir" },
@@ -1424,64 +1424,13 @@
     { id: "throat-low", label: "Tenggorokan Bawah" },
   ];
 
-  // 3D coordinates (x: back->front, y: down->up, z: left->right)
-  const MOUTH_3D_NODES = [
-    // Outer translucent head/cheek shell (shown solidly when X-Ray off)
-    { organ: "shell", x: -12, y: 12, z: 0, rx: 66, ry: 72, color: "#F6CEAA", alpha: 0.28, label: "" },
-    // Oral cavity backing
-    { organ: "cavity", x: -4, y: -4, z: 0, rx: 46, ry: 34, color: "#6E1D2A", alpha: 0.52, label: "" },
-
-    // Throat 3 levels (deep inside back-bottom)
-    { organ: "throat-low", x: -42, y: -64, z: 0, rx: 14, ry: 12, color: "#E5A382", label: "T. Bawah" },
-    { organ: "throat-mid", x: -44, y: -36, z: 0, rx: 14, ry: 12, color: "#E8A98B", label: "T. Tengah" },
-    { organ: "throat-top", x: -40, y: -8, z: 0, rx: 14, ry: 11, color: "#EDB294", label: "T. Atas" },
-
-    // Nasal cavity (top)
-    { organ: "nasal", x: 10, y: 42, z: -12, rx: 18, ry: 11, color: "#F39E8C", label: "Hidung" },
-    { organ: "nasal", x: 10, y: 42, z: 12, rx: 18, ry: 11, color: "#F39E8C", label: "" },
-
-    // Palate arch
-    { organ: "palate", x: -6, y: 20, z: 0, rx: 28, ry: 9, color: "#F49A9A", label: "Langit-langit" },
-
-    // 3D Horseshoe Molars (left & right back upper teeth)
-    { organ: "molars", x: 4, y: 9, z: -28, rx: 9, ry: 9, color: "#F8FBFF", label: "Geraham" },
-    { organ: "molars", x: 18, y: 9, z: -25, rx: 9, ry: 9, color: "#F8FBFF", label: "" },
-    { organ: "molars", x: 4, y: 9, z: 28, rx: 9, ry: 9, color: "#F8FBFF", label: "" },
-    { organ: "molars", x: 18, y: 9, z: 25, rx: 9, ry: 9, color: "#F8FBFF", label: "" },
-
-    // Upper Front Incisors (gigi seri atas)
-    { organ: "upper-incisors", x: 35, y: 8, z: -9, rx: 8, ry: 10, color: "#FFFFFF", label: "Gigi Atas" },
-    { organ: "upper-incisors", x: 35, y: 8, z: 9, rx: 8, ry: 10, color: "#FFFFFF", label: "" },
-
-    // Lower Front Incisors (gigi seri bawah)
-    { organ: "lower-incisors", x: 33, y: -15, z: -9, rx: 7, ry: 9, color: "#F1F6FA", label: "Gigi Bawah" },
-    { organ: "lower-incisors", x: 33, y: -15, z: 9, rx: 7, ry: 9, color: "#F1F6FA", label: "" },
-
-    // 3D Tongue zones (back, mid, sides, tip)
-    { organ: "tongue-back", x: -18, y: -10, z: 0, rx: 16, ry: 11, color: "#E15B69", label: "Pangkal" },
-    { organ: "tongue-mid", x: 4, y: -8, z: 0, rx: 16, ry: 10, color: "#EC6E7B", label: "Tengah" },
-    { organ: "tongue-side", x: 8, y: -11, z: -20, rx: 13, ry: 7, color: "#DC5563", label: "Tepi" },
-    { organ: "tongue-side", x: 8, y: -11, z: 20, rx: 13, ry: 7, color: "#DC5563", label: "" },
-    { organ: "tongue-tip", x: 26, y: -7, z: 0, rx: 12, ry: 8, color: "#FF8491", label: "Ujung Lidah" },
-
-    // Outer 3D Lips (upper & lower arc)
-    { organ: "lips", x: 49, y: 8, z: -12, rx: 10, ry: 7, color: "#F06E78", label: "Bibir" },
-    { organ: "lips", x: 49, y: 9, z: 0, rx: 10, ry: 7, color: "#F06E78", label: "" },
-    { organ: "lips", x: 49, y: 8, z: 12, rx: 10, ry: 7, color: "#F06E78", label: "" },
-    { organ: "lips", x: 47, y: -15, z: -12, rx: 9, ry: 7, color: "#E55E6B", label: "" },
-    { organ: "lips", x: 47, y: -16, z: 0, rx: 10, ry: 7, color: "#E55E6B", label: "" },
-    { organ: "lips", x: 47, y: -15, z: 12, rx: 9, ry: 7, color: "#E55E6B", label: "" },
-  ];
-
   const makhrojDom = {
     openImgBtn: document.getElementById("makhroj-map-open-btn"),
     openTextBtn: document.getElementById("makhroj-text-open-btn"),
     modal: document.getElementById("makhroj-modal"),
     closeBtn: document.getElementById("makhroj-close-btn"),
     backdrop: document.querySelector("[data-makhroj-close]"),
-    canvas: document.getElementById("mouth-3d-canvas"),
-    viewBtns: Array.from(document.querySelectorAll("[data-m3d-view]")),
-    xrayBtn: document.getElementById("m3d-xray-btn"),
+    svg: document.getElementById("mouth-map-svg"),
     prevBtn: document.getElementById("makhroj-prev-btn"),
     nextBtn: document.getElementById("makhroj-next-btn"),
     arabic: document.getElementById("makhroj-detail-arabic"),
@@ -1494,187 +1443,6 @@
   };
 
   let activeOrganFilter = null;
-  const m3dState = {
-    yaw: 0.25,
-    pitch: -0.1,
-    targetYaw: 0.25,
-    targetPitch: -0.1,
-    xray: true,
-    dragging: false,
-    lastX: 0,
-    lastY: 0,
-    rafId: null,
-  };
-
-  function project3D(node, yaw, pitch, w, h) {
-    const cy = Math.cos(yaw);
-    const sy = Math.sin(yaw);
-    const cp = Math.cos(pitch);
-    const sp = Math.sin(pitch);
-
-    // Rotate around Y (yaw)
-    const x1 = node.x * cy - node.z * sy;
-    const z1 = node.x * sy + node.z * cy;
-    // Rotate around X (pitch)
-    const y2 = node.y * cp - z1 * sp;
-    const z2 = node.y * sp + z1 * cp;
-
-    const fov = 340;
-    const depth = fov / (fov - z2 + 120);
-    return {
-      sx: w * 0.5 + x1 * depth * 2.15,
-      sy: h * 0.5 - y2 * depth * 1.95,
-      scale: depth * 2.0,
-      z: z2,
-    };
-  }
-
-  function renderMouth3DFrame() {
-    const canvas = makhrojDom.canvas;
-    if (!canvas || !makhrojDom.modal || makhrojDom.modal.hidden) {
-      m3dState.rafId = null;
-      return;
-    }
-
-    // Smooth camera interpolation toward preset view
-    m3dState.yaw += (m3dState.targetYaw - m3dState.yaw) * 0.14;
-    m3dState.pitch += (m3dState.targetPitch - m3dState.pitch) * 0.14;
-
-    const ctx = canvas.getContext("2d");
-    const w = canvas.width;
-    const h = canvas.height;
-    const isNight = document.documentElement.dataset.theme === "night";
-
-    ctx.clearRect(0, 0, w, h);
-
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    if (isNight) {
-      bg.addColorStop(0, "#241d33");
-      bg.addColorStop(1, "#182436");
-    } else {
-      bg.addColorStop(0, "#FFF6E6");
-      bg.addColorStop(1, "#E8F4FF");
-    }
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle 3D floor grid ring
-    ctx.save();
-    ctx.strokeStyle = isNight ? "rgba(255,255,255,0.08)" : "rgba(120,88,52,0.12)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(w / 2, h - 24, 155, 16, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-
-    const base = app.findLetterById(app.state.selectedLetterId);
-    const activeParts = (base && Array.isArray(base.makhrojParts)) ? base.makhrojParts : [];
-    const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.008);
-
-    const projected = MOUTH_3D_NODES.map((node) => ({
-      node,
-      ...project3D(node, m3dState.yaw, m3dState.pitch, w, h),
-    })).sort((a, b) => a.z - b.z);
-
-    projected.forEach(({ node, sx, sy, scale }) => {
-      const isShell = node.organ === "shell";
-      const isCavity = node.organ === "cavity";
-      if (isShell && m3dState.xray) {
-        ctx.save();
-        ctx.strokeStyle = isNight ? "rgba(255,220,180,0.28)" : "rgba(180,130,86,0.32)";
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.ellipse(sx, sy, node.rx * scale, node.ry * scale, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-        return;
-      }
-
-      const isLit = !isShell && !isCavity && (activeParts.includes(node.organ) || node.organ === activeOrganFilter);
-      const rx = node.rx * scale * (isLit ? 1.08 + pulse * 0.08 : 1);
-      const ry = node.ry * scale * (isLit ? 1.08 + pulse * 0.08 : 1);
-
-      ctx.save();
-      if (isShell) {
-        ctx.globalAlpha = 0.92;
-      } else if (isCavity) {
-        ctx.globalAlpha = m3dState.xray ? 0.35 : 0.72;
-      } else if (isLit) {
-        ctx.globalAlpha = 1;
-        ctx.shadowColor = "#FF714B";
-        ctx.shadowBlur = 16 + pulse * 10;
-      } else {
-        ctx.globalAlpha = m3dState.xray ? 0.72 : 0.95;
-      }
-
-      // 3D specular sphere shading
-      const grad = ctx.createRadialGradient(sx - rx * 0.28, sy - ry * 0.32, rx * 0.1, sx, sy, Math.max(rx, ry));
-      if (isLit) {
-        grad.addColorStop(0, "#FFF2B2");
-        grad.addColorStop(0.5, "#FF8A5B");
-        grad.addColorStop(1, "#D64526");
-      } else {
-        grad.addColorStop(0, "#FFFFFF");
-        grad.addColorStop(0.28, node.color);
-        grad.addColorStop(1, isCavity ? "#3A0D16" : isShell ? "#C9966E" : "rgba(90,60,45,0.65)");
-      }
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.ellipse(sx, sy, Math.max(2, rx), Math.max(2, ry), 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.lineWidth = isLit ? 2.5 : 1.2;
-      ctx.strokeStyle = isLit ? "#FFD166" : "rgba(80,50,35,0.28)";
-      ctx.stroke();
-      ctx.restore();
-
-      if (node.label && (isLit || node.organ === "lips" || node.organ === "upper-incisors" || node.organ === "molars" || node.organ === "tongue-tip")) {
-        ctx.save();
-        ctx.font = isLit ? '700 13px "Fredoka", sans-serif' : '600 11px "Fredoka", sans-serif';
-        ctx.textAlign = "center";
-        const ly = sy - ry - 7;
-        ctx.fillStyle = isNight ? "rgba(25,20,36,0.78)" : "rgba(255,255,255,0.86)";
-        const tw = ctx.measureText(node.label).width + 10;
-        ctx.beginPath();
-        ctx.roundRect(sx - tw / 2, ly - 12, tw, 17, 8);
-        ctx.fill();
-        ctx.fillStyle = isLit ? (isNight ? "#FFD166" : "#B5381B") : isNight ? "#E8DCC8" : "#4E3A2A";
-        ctx.fillText(node.label, sx, ly + 1);
-        ctx.restore();
-      }
-    });
-
-    m3dState.rafId = window.requestAnimationFrame(renderMouth3DFrame);
-  }
-
-  function ensureMouth3DLoop() {
-    if (m3dState.rafId === null && makhrojDom.modal && !makhrojDom.modal.hidden) {
-      m3dState.rafId = window.requestAnimationFrame(renderMouth3DFrame);
-    }
-  }
-
-  function setMouth3DView(view) {
-    if (view === "outside") {
-      m3dState.targetYaw = 1.38;
-      m3dState.targetPitch = -0.06;
-      m3dState.xray = false;
-    } else if (view === "top") {
-      m3dState.targetYaw = 0.0;
-      m3dState.targetPitch = 1.18;
-      m3dState.xray = true;
-    } else {
-      m3dState.targetYaw = 0.22;
-      m3dState.targetPitch = -0.08;
-      m3dState.xray = true;
-    }
-    makhrojDom.viewBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.m3dView === view));
-    if (makhrojDom.xrayBtn) {
-      makhrojDom.xrayBtn.classList.toggle("is-active", m3dState.xray);
-      makhrojDom.xrayBtn.setAttribute("aria-pressed", String(m3dState.xray));
-    }
-    app.audio.playTing();
-  }
 
   function renderMakhrojModal(letterId = app.state.selectedLetterId) {
     if (!makhrojDom.modal) return;
@@ -1704,6 +1472,14 @@
         ? "🔊 Dengar Bunyi Huruf"
         : "🔇 Mode Visual (Belum Ada Suara)";
       makhrojDom.listenBtn.classList.toggle("is-silent", !hasAudio);
+    }
+
+    if (makhrojDom.svg) {
+      makhrojDom.svg.querySelectorAll(".m3d-organ").forEach((el) => {
+        const oid = el.dataset.organ;
+        const isLit = activeParts.includes(oid) || oid === activeOrganFilter;
+        el.classList.toggle("is-active", isLit);
+      });
     }
 
     if (makhrojDom.chips) {
@@ -1753,16 +1529,14 @@
         }
       }
     }
-    ensureMouth3DLoop();
   }
 
   function openMakhrojModal() {
     if (!makhrojDom.modal) return;
     activeOrganFilter = null;
-    makhrojDom.modal.hidden = false;
-    setMouth3DView("inside");
     renderMakhrojModal(app.state.selectedLetterId);
-    ensureMouth3DLoop();
+    makhrojDom.modal.hidden = false;
+    app.audio.playTing();
   }
 
   if (makhrojDom.openImgBtn) makhrojDom.openImgBtn.addEventListener("click", openMakhrojModal);
@@ -1770,37 +1544,15 @@
   if (makhrojDom.closeBtn) makhrojDom.closeBtn.addEventListener("click", () => { makhrojDom.modal.hidden = true; });
   if (makhrojDom.backdrop) makhrojDom.backdrop.addEventListener("click", () => { makhrojDom.modal.hidden = true; });
 
-  makhrojDom.viewBtns.forEach((btn) => {
-    btn.addEventListener("click", () => setMouth3DView(btn.dataset.m3dView));
-  });
-  if (makhrojDom.xrayBtn) {
-    makhrojDom.xrayBtn.addEventListener("click", () => {
-      m3dState.xray = !m3dState.xray;
-      makhrojDom.xrayBtn.classList.toggle("is-active", m3dState.xray);
-      makhrojDom.xrayBtn.setAttribute("aria-pressed", String(m3dState.xray));
-      app.audio.playTing();
+  if (makhrojDom.svg) {
+    makhrojDom.svg.querySelectorAll(".m3d-organ").forEach((el) => {
+      el.addEventListener("click", () => {
+        const oid = el.dataset.organ;
+        activeOrganFilter = activeOrganFilter === oid ? null : oid;
+        app.audio.playTing();
+        renderMakhrojModal(app.state.selectedLetterId);
+      });
     });
-  }
-
-  if (makhrojDom.canvas) {
-    makhrojDom.canvas.addEventListener("pointerdown", (e) => {
-      m3dState.dragging = true;
-      m3dState.lastX = e.clientX;
-      m3dState.lastY = e.clientY;
-      makhrojDom.canvas.setPointerCapture?.(e.pointerId);
-    });
-    makhrojDom.canvas.addEventListener("pointermove", (e) => {
-      if (!m3dState.dragging) return;
-      const dx = e.clientX - m3dState.lastX;
-      const dy = e.clientY - m3dState.lastY;
-      m3dState.lastX = e.clientX;
-      m3dState.lastY = e.clientY;
-      m3dState.targetYaw += dx * 0.012;
-      m3dState.targetPitch = Math.max(-1.2, Math.min(1.3, m3dState.targetPitch + dy * 0.01));
-    });
-    const stopDrag = () => { m3dState.dragging = false; };
-    makhrojDom.canvas.addEventListener("pointerup", stopDrag);
-    makhrojDom.canvas.addEventListener("pointercancel", stopDrag);
   }
 
   const stepMakhrojLetter = (delta) => {
@@ -1879,7 +1631,6 @@
     modalEl.addEventListener(
       "touchmove",
       (event) => {
-        if (event.target.closest("#mouth-3d-canvas")) return;
         const scroller = event.target.closest(INNER_SCROLL_SEL);
         if (!scroller) {
           event.preventDefault();
@@ -1896,10 +1647,6 @@
     modalEl.addEventListener(
       "wheel",
       (event) => {
-        if (event.target.closest(".makhroj-3d-stage")) {
-          event.preventDefault();
-          return;
-        }
         const scroller = event.target.closest(INNER_SCROLL_SEL);
         if (!scroller) {
           event.preventDefault();

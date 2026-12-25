@@ -6569,7 +6569,6 @@ body.has-modal-open {
   color: #b8e3ff !important;
 }
 
-.makhroj-3d-toolbar,
 .makhroj-3d-stage,
 .makhroj-detail-card,
 .makhroj-organ-picker {
@@ -6579,43 +6578,20 @@ body.has-modal-open {
 .makhroj-3d-stage {
   position: relative;
   width: 100%;
-  padding: 0;
+  padding: 10px 8px;
   overflow: hidden;
-  min-height: 210px;
+  min-height: 0;
 }
 
-.mouth-3d-canvas {
+.makhroj-3d-tilt {
+  width: 100%;
+  max-width: 400px;
+}
+
+.mouth-3d-svg {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 520 / 340;
-  cursor: grab;
-  touch-action: none;
-}
-
-.mouth-3d-canvas:active {
-  cursor: grabbing;
-}
-
-.m3d-drag-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  transform: translateX(-50%);
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(120, 88, 52, 0.2);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #5c4530;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-[data-theme="night"] .m3d-drag-hint {
-  background: rgba(30, 24, 42, 0.84);
-  color: #e8dcc8;
 }
 @media (min-width: 700px) {
   .mascot-acc-grid {
