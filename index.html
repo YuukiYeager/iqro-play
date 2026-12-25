@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#FFF9F0">
   <title>Papan Bunyi Hijaiyah</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFB800'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23FFF9F0'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='36' font-weight='700' font-family='serif' fill='%233E2E20'%3E%D8%A8%D9%8E%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,11 +66,32 @@
           class="star-pill"
           role="status"
           aria-live="polite"
-          aria-label="Progres bintang: 0 dari 5"
+          aria-label="Total bintang: 0"
         >
           <span class="star-icon" aria-hidden="true">⭐</span>
-          <span id="star-text" class="star-text">0/5</span>
+          <span id="star-text" class="star-text">0</span>
         </div>
+
+        <div
+          id="mastery-counter"
+          class="mastery-pill"
+          role="status"
+          aria-live="polite"
+          aria-label="Huruf dipelajari: 0 dari 28"
+        >
+          <span class="mastery-icon" aria-hidden="true">📖</span>
+          <span id="mastery-text" class="mastery-text">0/28 huruf</span>
+        </div>
+
+        <button
+          id="reset-progress-btn"
+          class="reset-progress-btn"
+          type="button"
+          aria-label="Reset progres belajar"
+          title="Ulangi progres belajar"
+        >
+          <span aria-hidden="true">↺</span>
+        </button>
 
         <button
           id="mute-toggle"
@@ -100,35 +122,13 @@
             <p class="app-subtitle">Ketuk kartu huruf lalu dengarkan bunyinya!</p>
           </div>
 
-          <div class="family-selector" role="group" aria-label="Pilih keluarga huruf">
-            <button
-              id="family-perahu"
-              class="family-btn is-active"
-              type="button"
-              aria-pressed="true"
-              data-family="perahu"
-            >
-              <span class="family-emoji" aria-hidden="true">⛵</span>
-              <span class="family-text">
-                <strong>Perahu</strong>
-                <small>اَ بَ تَ ثَ</small>
-              </span>
-            </button>
+          <div id="family-selector" class="family-selector" role="group" aria-label="Pilih keluarga huruf"></div>
+        </div>
 
-            <button
-              id="family-perut"
-              class="family-btn"
-              type="button"
-              aria-pressed="false"
-              data-family="perut"
-            >
-              <span class="family-emoji" aria-hidden="true">🫧</span>
-              <span class="family-text">
-                <strong>Perut</strong>
-                <small>جَ حَ خَ</small>
-              </span>
-            </button>
-          </div>
+        <div class="harakat-switcher" role="group" aria-label="Pilih harakat">
+          <button class="harakat-pill is-active" type="button" aria-pressed="true" data-harakat="fathah">Fathah (a)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="kasrah">Kasrah (i)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="dhommah">Dhommah (u)</button>
         </div>
 
         <!-- Letter Cards Grid -->
@@ -239,30 +239,28 @@
             <p class="train-subtitle">Susun 3 gerbong dari kanan ke kiri, lalu mainkan!</p>
           </div>
 
-          <div class="train-family-bar" role="group" aria-label="Pilih keluarga huruf kereta">
-            <button
-              class="train-family-btn is-active"
-              type="button"
-              aria-pressed="true"
-              data-train-family="perahu"
-            >
-              <span aria-hidden="true">⛵</span>
-              <span>Perahu</span>
-            </button>
-            <button
-              class="train-family-btn"
-              type="button"
-              aria-pressed="false"
-              data-train-family="perut"
-            >
-              <span aria-hidden="true">🫧</span>
-              <span>Perut</span>
-            </button>
-          </div>
+          <div id="train-family-bar" class="train-family-bar" role="group" aria-label="Pilih keluarga huruf kereta"></div>
+        </div>
+
+        <div class="harakat-switcher" role="group" aria-label="Pilih harakat">
+          <button class="harakat-pill is-active" type="button" aria-pressed="true" data-harakat="fathah">Fathah (a)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="kasrah">Kasrah (i)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="dhommah">Dhommah (u)</button>
         </div>
 
         <div class="train-stage">
-          <div class="rtl-badge">⬅️ Arah baca Iqro': Kanan ke Kiri</div>
+          <div class="train-stage-top">
+            <div class="rtl-badge">⬅️ Arah baca Iqro': Kanan ke Kiri</div>
+            <button
+              id="train-pool-toggle"
+              class="train-pool-toggle"
+              type="button"
+              aria-pressed="false"
+              title="Pilih sumber huruf untuk Acak Kereta"
+            >
+              🔀 Acak: Keluarga Aktif
+            </button>
+          </div>
 
           <div
             id="train-track"
@@ -325,6 +323,9 @@
         <div class="train-actions">
           <button id="train-play-btn" class="train-play-btn" type="button">
             <span>▶️ Mainkan Semua</span>
+          </button>
+          <button id="train-random-btn" class="train-random-btn" type="button">
+            <span>🎲 Acak Kereta</span>
           </button>
           <button id="train-reset-btn" class="train-reset-btn" type="button">
             <span>🔄 Reset Kereta</span>

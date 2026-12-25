@@ -6,18 +6,26 @@
 (() => {
   "use strict";
 
-  const MAX_STARS = 5;
+  const STORAGE_KEY = "iqro_play_progress_v1";
+
+  const HARAKAT_CONFIG = {
+    fathah: { id: "fathah", mark: "\u064E", vowel: "a" },
+    kasrah: { id: "kasrah", mark: "\u0650", vowel: "i" },
+    dhommah: { id: "dhommah", mark: "\u064F", vowel: "u" },
+  };
 
   const FAMILIES = {
     perahu: {
       id: "perahu",
       name: "Perahu",
+      emoji: "⛵",
       letters: [
         {
           id: "alif",
           arabic: "اَ",
           speechText: "أَ",
           sound: "A",
+          ttsId: "a",
           clue: "Berdiri lurus seperti tiang",
           theme: "theme-honey",
         },
@@ -26,6 +34,7 @@
           arabic: "بَ",
           speechText: "بَ",
           sound: "Ba",
+          ttsId: "ba",
           clue: "Perahu, 1 titik di bawah",
           theme: "theme-sky",
         },
@@ -34,6 +43,7 @@
           arabic: "تَ",
           speechText: "تَ",
           sound: "Ta",
+          ttsId: "ta",
           clue: "Perahu, 2 titik di atas",
           theme: "theme-mint",
         },
@@ -42,6 +52,7 @@
           arabic: "ثَ",
           speechText: "ثَ",
           sound: "Tsa",
+          ttsId: "sa",
           clue: "Perahu, 3 titik di atas",
           theme: "theme-peach",
         },
@@ -50,12 +61,14 @@
     perut: {
       id: "perut",
       name: "Perut",
+      emoji: "🫧",
       letters: [
         {
           id: "ja",
           arabic: "جَ",
           speechText: "جَ",
           sound: "Ja",
+          ttsId: "ja",
           clue: "Perut bulat, 1 titik di dalam",
           theme: "theme-honey",
         },
@@ -64,6 +77,7 @@
           arabic: "حَ",
           speechText: "حَ",
           sound: "Ha",
+          ttsId: "ha",
           clue: "Perut bulat, tanpa titik",
           theme: "theme-sky",
         },
@@ -72,6 +86,7 @@
           arabic: "خَ",
           speechText: "خَ",
           sound: "Kho",
+          ttsId: "kho",
           clue: "Perut bulat, 1 titik di atas",
           theme: "theme-mint",
         },
@@ -80,12 +95,14 @@
     dal: {
       id: "dal",
       name: "Dal - Dzal",
+      emoji: "🌙",
       letters: [
         {
           id: "da",
           arabic: "دَ",
           speechText: "دَ",
           sound: "Da",
+          ttsId: "da",
           clue: "Melengkung kecil, tanpa titik",
           theme: "theme-honey",
         },
@@ -94,6 +111,7 @@
           arabic: "ذَ",
           speechText: "ذَ",
           sound: "Dza",
+          ttsId: "za",
           clue: "Melengkung kecil, 1 titik di atas",
           theme: "theme-sky",
         },
@@ -102,12 +120,14 @@
     ro: {
       id: "ro",
       name: "Ro - Za",
+      emoji: "🍌",
       letters: [
         {
           id: "ro",
           arabic: "رَ",
           speechText: "رَ",
           sound: "Ro",
+          ttsId: "ro",
           clue: "Seperti sabit, tanpa titik",
           theme: "theme-mint",
         },
@@ -116,6 +136,7 @@
           arabic: "زَ",
           speechText: "زَ",
           sound: "Za",
+          ttsId: "za",
           clue: "Seperti sabit, 1 titik di atas",
           theme: "theme-peach",
         },
@@ -124,12 +145,14 @@
     sin: {
       id: "sin",
       name: "Sin - Syin",
+      emoji: "🌊",
       letters: [
         {
           id: "sa",
           arabic: "سَ",
           speechText: "سَ",
           sound: "Sa",
+          ttsId: "sa",
           clue: "Gigi ombak, tanpa titik",
           theme: "theme-honey",
         },
@@ -138,6 +161,7 @@
           arabic: "شَ",
           speechText: "شَ",
           sound: "Sya",
+          ttsId: "sya",
           clue: "Gigi ombak, 3 titik di atas",
           theme: "theme-sky",
         },
@@ -146,12 +170,14 @@
     shod: {
       id: "shod",
       name: "Shod - Dhod",
+      emoji: "🥚",
       letters: [
         {
           id: "sho",
           arabic: "صَ",
           speechText: "صَ",
           sound: "Sho",
+          ttsId: "so",
           clue: "Bentuk bulat lonjong, tanpa titik",
           theme: "theme-mint",
         },
@@ -160,6 +186,7 @@
           arabic: "ضَ",
           speechText: "ضَ",
           sound: "Dho",
+          ttsId: "do",
           clue: "Bentuk bulat lonjong, 1 titik di atas",
           theme: "theme-peach",
         },
@@ -168,12 +195,14 @@
     tho: {
       id: "tho",
       name: "Tho - Zho",
+      emoji: "🎈",
       letters: [
         {
           id: "tho",
           arabic: "طَ",
           speechText: "طَ",
           sound: "Tho",
+          ttsId: "to",
           clue: "Ada tiang di atas, tanpa titik",
           theme: "theme-honey",
         },
@@ -182,6 +211,7 @@
           arabic: "ظَ",
           speechText: "ظَ",
           sound: "Zho",
+          ttsId: "zo",
           clue: "Ada tiang di atas, 1 titik di atas",
           theme: "theme-sky",
         },
@@ -190,12 +220,14 @@
     ain: {
       id: "ain",
       name: "'Ain - Ghoin",
+      emoji: "🦅",
       letters: [
         {
           id: "ain",
           arabic: "عَ",
           speechText: "عَ",
           sound: "‘A",
+          ttsId: "ain",
           clue: "Dua lengkung, tanpa titik",
           theme: "theme-mint",
         },
@@ -204,6 +236,7 @@
           arabic: "غَ",
           speechText: "غَ",
           sound: "Gho",
+          ttsId: "go",
           clue: "Dua lengkung, 1 titik di atas",
           theme: "theme-peach",
         },
@@ -212,12 +245,14 @@
     fa: {
       id: "fa",
       name: "Fa - Qof",
+      emoji: "🐢",
       letters: [
         {
           id: "fa",
           arabic: "فَ",
           speechText: "فَ",
           sound: "Fa",
+          ttsId: "fa",
           clue: "Kepala bulat, 1 titik di atas",
           theme: "theme-honey",
         },
@@ -226,6 +261,7 @@
           arabic: "قَ",
           speechText: "قَ",
           sound: "Qo",
+          ttsId: "ko",
           clue: "Kepala bulat, 2 titik di atas",
           theme: "theme-sky",
         },
@@ -234,12 +270,14 @@
     lainnya: {
       id: "lainnya",
       name: "Kaf - Ya",
+      emoji: "🌟",
       letters: [
         {
           id: "ka",
           arabic: "كَ",
           speechText: "كَ",
           sound: "Ka",
+          ttsId: "ka",
           clue: "Huruf Kaf, tanpa titik",
           theme: "theme-honey",
         },
@@ -248,6 +286,7 @@
           arabic: "لَ",
           speechText: "لَ",
           sound: "La",
+          ttsId: "la",
           clue: "Seperti kail pancing",
           theme: "theme-sky",
         },
@@ -256,6 +295,7 @@
           arabic: "مَ",
           speechText: "مَ",
           sound: "Ma",
+          ttsId: "ma",
           clue: "Bulat kecil dengan ekor",
           theme: "theme-mint",
         },
@@ -264,6 +304,7 @@
           arabic: "نَ",
           speechText: "نَ",
           sound: "Na",
+          ttsId: "na",
           clue: "Mangkuk, 1 titik di atas",
           theme: "theme-peach",
         },
@@ -272,6 +313,7 @@
           arabic: "وَ",
           speechText: "وَ",
           sound: "Wa",
+          ttsId: "wa",
           clue: "Kepala bulat berekor",
           theme: "theme-honey",
         },
@@ -280,6 +322,7 @@
           arabic: "هَ",
           speechText: "هَ",
           sound: "Ha",
+          ttsId: "ha",
           clue: "Huruf Ha lembut",
           theme: "theme-sky",
         },
@@ -288,12 +331,57 @@
           arabic: "يَ",
           speechText: "يَ",
           sound: "Ya",
+          ttsId: "ya",
           clue: "2 titik di bawah",
           theme: "theme-mint",
         },
       ],
     },
   };
+
+  const TOTAL_LETTERS = Object.values(FAMILIES).reduce(
+    (sum, family) => sum + family.letters.length,
+    0
+  );
+
+  function getAllLetters() {
+    return Object.values(FAMILIES).flatMap((family) => family.letters);
+  }
+
+  function getFormattedLetter(letter, harakatId = state.harakat) {
+    if (!letter) return null;
+    const cfg = HARAKAT_CONFIG[harakatId] || HARAKAT_CONFIG.fathah;
+    const arabic = letter.arabic.replace(/\u064E/g, cfg.mark);
+
+    const speechText =
+      letter.id === "alif" && cfg.id === "kasrah"
+        ? "إِ"
+        : (letter.speechText || letter.arabic).replace(/\u064E/g, cfg.mark);
+
+    const sound =
+      cfg.id === "fathah"
+        ? letter.sound
+        : letter.sound.replace(/[aoAO]$/, (match) =>
+            match === match.toUpperCase() ? cfg.vowel.toUpperCase() : cfg.vowel
+          );
+
+    let ttsId;
+    if (letter.id === "ain") {
+      ttsId = cfg.id === "fathah" ? "ain" : cfg.vowel;
+    } else if (cfg.id === "fathah") {
+      ttsId = letter.ttsId;
+    } else {
+      ttsId = (letter.ttsId || "").replace(/[ao]$/, cfg.vowel);
+    }
+
+    return {
+      ...letter,
+      arabic,
+      speechText,
+      sound,
+      ttsId,
+    };
+  }
 
   /**
    * AudioEngine: Synthesizes tactile UI sounds via Web Audio API
@@ -354,6 +442,10 @@
       this.arabicVoice =
         voices.find((v) => v.lang && v.lang.toLowerCase() === "ar-sa") ||
         voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ar")) ||
+        null;
+      this.indonesianVoice =
+        voices.find((v) => v.lang && v.lang.toLowerCase() === "id-id") ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("id")) ||
         null;
     }
 
@@ -508,7 +600,8 @@
 
     /**
      * Speaks an Arabic fathah letter using Web Speech API (ar-SA, rate 0.85).
-     * Gracefully falls back if Arabic TTS voice is unavailable.
+     * If no Arabic voice exists, falls back to Indonesian TTS (id-ID, rate 0.88)
+     * speaking letter.ttsId so every letter click produces a clear spoken voice.
      */
     speakArabic(letter) {
       if (this.isMuted || !letter) return;
@@ -527,42 +620,43 @@
         this.loadVoices();
       }
 
-      // If voices are loaded and no Arabic voice exists, give a gentle fallback.
-      if (this.voicesLoaded && !this.arabicVoice) {
-        this.playFallbackMelody();
-        this.onFallbackNotice(
-          `Suara Bahasa Arab (ar-SA) belum tersedia di browser ini. Cara baca: "${letter.sound}".`
-        );
-        return;
-      }
-
       this.onFallbackNotice("");
 
       this.speakTimerId = window.setTimeout(() => {
         this.speakTimerId = null;
         if (this.isMuted) return;
 
+        const useFallbackId = !this.arabicVoice;
+
         try {
-          const utterance = new SpeechSynthesisUtterance(letter.speechText || letter.arabic);
-          utterance.lang = "ar-SA";
-          utterance.rate = 0.85;
-          utterance.pitch = 1.05;
-          if (this.arabicVoice) {
+          const fallbackText = (letter.ttsId || letter.sound || "").toLowerCase();
+          const textToSpeak = useFallbackId
+            ? fallbackText
+            : letter.speechText || letter.arabic;
+          const utterance = new SpeechSynthesisUtterance(textToSpeak);
+
+          if (useFallbackId) {
+            utterance.lang = "id-ID";
+            utterance.rate = 0.88;
+            utterance.pitch = 1.05;
+            if (this.indonesianVoice) {
+              utterance.voice = this.indonesianVoice;
+            }
+          } else {
+            utterance.lang = "ar-SA";
+            utterance.rate = 0.85;
+            utterance.pitch = 1.05;
             utterance.voice = this.arabicVoice;
           }
+
           utterance.onerror = () => {
-            if (!this.isMuted) {
-              this.onFallbackNotice(
-                `Suara Bahasa Arab sedang tidak dapat diputar. Cara baca: "${letter.sound}".`
-              );
+            if (!this.isMuted && !useFallbackId) {
+              this.playFallbackMelody();
             }
           };
           window.speechSynthesis.speak(utterance);
         } catch (_err) {
           this.playFallbackMelody();
-          this.onFallbackNotice(
-            `Suara Bahasa Arab tidak tersedia. Cara baca: "${letter.sound}".`
-          );
         }
       }, 85);
     }
@@ -575,6 +669,7 @@
     activeMode: "board",
     activeFamilyId: "perahu",
     selectedLetterId: "alif",
+    harakat: "fathah",
     exploredIds: new Set(),
     stars: 0,
   };
@@ -587,7 +682,9 @@
       train: document.getElementById("panel-train"),
     },
     backButtons: Array.from(document.querySelectorAll("[data-goto]")),
-    familyButtons: Array.from(document.querySelectorAll(".family-btn")),
+    familySelector: document.getElementById("family-selector"),
+    familyButtons: [],
+    harakatButtons: Array.from(document.querySelectorAll(".harakat-pill")),
     letterGrid: document.getElementById("letter-grid"),
     bannerArabic: document.getElementById("banner-arabic"),
     bannerSound: document.getElementById("banner-sound"),
@@ -595,6 +692,9 @@
     replayBtn: document.getElementById("replay-btn"),
     starCounter: document.getElementById("star-counter"),
     starText: document.getElementById("star-text"),
+    masteryCounter: document.getElementById("mastery-counter"),
+    masteryText: document.getElementById("mastery-text"),
+    resetProgressBtn: document.getElementById("reset-progress-btn"),
     muteToggle: document.getElementById("mute-toggle"),
     muteIcon: document.getElementById("mute-icon"),
     muteLabel: document.getElementById("mute-label"),
@@ -629,9 +729,43 @@
     return null;
   }
 
+  function loadProgress() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return;
+
+      if (Array.isArray(parsed.exploredIds)) {
+        state.exploredIds = new Set(
+          parsed.exploredIds.filter((id) => typeof id === "string" && Boolean(findLetterById(id)))
+        );
+      }
+      if (typeof parsed.stars === "number" && Number.isFinite(parsed.stars) && parsed.stars >= 0) {
+        state.stars = Math.floor(parsed.stars);
+      }
+    } catch (_err) {
+      // Ignore storage errors (private mode / blocked storage)
+    }
+  }
+
+  function saveProgress() {
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          exploredIds: Array.from(state.exploredIds),
+          stars: state.stars,
+        })
+      );
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
   function updateStarUI(celebrate = false) {
-    dom.starText.textContent = `${state.stars}/${MAX_STARS}`;
-    dom.starCounter.setAttribute("aria-label", `Progres bintang: ${state.stars} dari ${MAX_STARS}`);
+    dom.starText.textContent = String(state.stars);
+    dom.starCounter.setAttribute("aria-label", `Total bintang: ${state.stars}`);
 
     if (celebrate) {
       dom.starCounter.classList.remove("is-celebrating");
@@ -641,10 +775,21 @@
     }
   }
 
+  function updateMasteryUI() {
+    if (!dom.masteryText || !dom.masteryCounter) return;
+    const count = state.exploredIds.size;
+    dom.masteryText.textContent = `${count}/${TOTAL_LETTERS} huruf`;
+    dom.masteryCounter.setAttribute(
+      "aria-label",
+      `Huruf dipelajari: ${count} dari ${TOTAL_LETTERS}`
+    );
+  }
+
   function updateActiveBanner(letter) {
     if (!letter) return;
-    dom.bannerArabic.textContent = letter.arabic;
-    dom.bannerSound.textContent = `Dibaca: ${letter.sound}`;
+    const formatted = getFormattedLetter(letter);
+    dom.bannerArabic.textContent = formatted.arabic;
+    dom.bannerSound.textContent = `Dibaca: ${formatted.sound}`;
     dom.bannerHint.textContent = letter.clue;
   }
 
@@ -656,6 +801,7 @@
   }
 
   function handleLetterClick(letter, cardEl) {
+    const formatted = getFormattedLetter(letter);
     state.selectedLetterId = letter.id;
 
     // Highlight selected card
@@ -669,23 +815,64 @@
     triggerBounce(cardEl);
     updateActiveBanner(letter);
 
-    // Sound: soft pop + Arabic fathah TTS
+    // Sound: soft pop + Arabic/fallback TTS with active harakat
     audio.playPop();
-    audio.speakArabic(letter);
+    audio.speakArabic(formatted);
 
-    // Award a star for each new unique letter explored (up to 5/5)
+    // Award a star for each new unique letter explored (uncapped)
     if (!state.exploredIds.has(letter.id)) {
       state.exploredIds.add(letter.id);
       cardEl.classList.add("is-explored");
 
-      if (state.stars < MAX_STARS) {
-        state.stars += 1;
-        updateStarUI(true);
-        window.setTimeout(() => {
-          audio.playChime();
-        }, 280);
-      }
+      state.stars += 1;
+      saveProgress();
+      updateStarUI(true);
+      updateMasteryUI();
+      window.setTimeout(() => {
+        audio.playChime();
+      }, 280);
     }
+  }
+
+  function renderFamilySelectors() {
+    if (!dom.familySelector) return;
+    dom.familySelector.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    Object.values(FAMILIES).forEach((family) => {
+      const btn = document.createElement("button");
+      const active = family.id === state.activeFamilyId;
+      btn.id = `family-${family.id}`;
+      btn.className = "family-btn";
+      if (active) btn.classList.add("is-active");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(active));
+      btn.dataset.family = family.id;
+
+      const emoji = document.createElement("span");
+      emoji.className = "family-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = family.emoji || "✨";
+
+      const text = document.createElement("span");
+      text.className = "family-text";
+
+      const title = document.createElement("strong");
+      title.textContent = family.name;
+
+      const preview = document.createElement("small");
+      preview.textContent = family.letters
+        .map((l) => getFormattedLetter(l).arabic)
+        .join(" ");
+
+      text.append(title, preview);
+      btn.append(emoji, text);
+      btn.addEventListener("click", () => switchFamily(family.id));
+      fragment.appendChild(btn);
+    });
+
+    dom.familySelector.appendChild(fragment);
+    dom.familyButtons = Array.from(dom.familySelector.querySelectorAll(".family-btn"));
   }
 
   function renderLetterGrid() {
@@ -696,6 +883,7 @@
     const fragment = document.createDocumentFragment();
 
     family.letters.forEach((letter) => {
+      const formatted = getFormattedLetter(letter);
       const card = document.createElement("button");
       const isSelected = state.selectedLetterId === letter.id;
       const isExplored = state.exploredIds.has(letter.id);
@@ -707,7 +895,7 @@
 
       card.dataset.letterId = letter.id;
       card.setAttribute("aria-pressed", String(isSelected));
-      card.setAttribute("aria-label", `Huruf ${letter.sound}, ${letter.clue}`);
+      card.setAttribute("aria-label", `Huruf ${formatted.sound}, ${letter.clue}`);
 
       const badge = document.createElement("span");
       badge.className = "letter-star-badge";
@@ -718,11 +906,11 @@
       arabic.className = "letter-arabic";
       arabic.lang = "ar";
       arabic.dir = "rtl";
-      arabic.textContent = letter.arabic;
+      arabic.textContent = formatted.arabic;
 
       const translit = document.createElement("span");
       translit.className = "letter-translit";
-      translit.textContent = letter.sound;
+      translit.textContent = formatted.sound;
 
       const clue = document.createElement("span");
       clue.className = "letter-clue";
@@ -734,6 +922,29 @@
     });
 
     dom.letterGrid.appendChild(fragment);
+  }
+
+  function switchHarakat(harakatId) {
+    if (!HARAKAT_CONFIG[harakatId] || state.harakat === harakatId) return;
+
+    state.harakat = harakatId;
+    audio.stopAllSpeech();
+    stopTrainPlayback();
+    audio.playTing();
+
+    dom.harakatButtons.forEach((btn) => {
+      const isActive = btn.dataset.harakat === harakatId;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+
+    renderFamilySelectors();
+    renderLetterGrid();
+    updateActiveBanner(findLetterById(state.selectedLetterId));
+    renderTrainFamilyBar();
+    syncTrainFamilyUI();
+    renderTrainCars();
+    p2Dom.trainStatus.textContent = getTrainSummaryText();
   }
 
   function switchFamily(familyId) {
@@ -813,6 +1024,31 @@
 
   dom.muteToggle.addEventListener("click", toggleMute);
 
+  dom.harakatButtons.forEach((btn) => {
+    btn.addEventListener("click", () => switchHarakat(btn.dataset.harakat));
+  });
+
+  if (dom.resetProgressBtn) {
+    dom.resetProgressBtn.addEventListener("click", () => {
+      const confirmed = window.confirm(
+        "Ulangi semua progres bintang dan huruf yang sudah dipelajari?"
+      );
+      if (!confirmed) return;
+
+      state.exploredIds.clear();
+      state.stars = 0;
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (_err) {
+        // Ignore storage errors
+      }
+      audio.playTing();
+      updateStarUI(false);
+      updateMasteryUI();
+      renderLetterGrid();
+    });
+  }
+
   dom.replayBtn.addEventListener("click", () => {
     const letter = findLetterById(state.selectedLetterId);
     if (!letter) {
@@ -823,15 +1059,18 @@
     const cardEl = dom.letterGrid.querySelector(`[data-letter-id="${letter.id}"]`);
     triggerBounce(cardEl);
     audio.playPop();
-    audio.speakArabic(letter);
+    audio.speakArabic(getFormattedLetter(letter));
   });
 
   /* ------------------------------------------------------------------------
      Initial Render
      ------------------------------------------------------------------------ */
+  loadProgress();
+  renderFamilySelectors();
   renderLetterGrid();
   updateActiveBanner(getActiveFamily().letters[0]);
   updateStarUI(false);
+  updateMasteryUI();
 
   /* ========================================================================
      Phase 2: Mode 2 (Sulap Titik) & Mode 3 (Kereta Iqro')
@@ -843,7 +1082,8 @@
       baseShape: "ٮ",
       targetArabic: "تَ",
       speechText: "تَ",
-      sound: "TA",
+      sound: "Ta",
+      ttsId: "ta",
       targetTop: 2,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -853,7 +1093,8 @@
       baseShape: "ٮ",
       targetArabic: "بَ",
       speechText: "بَ",
-      sound: "BA",
+      sound: "Ba",
+      ttsId: "ba",
       targetTop: 0,
       targetBottom: 1,
       bottomLabel: "Bawah",
@@ -863,7 +1104,8 @@
       baseShape: "ٮ",
       targetArabic: "ثَ",
       speechText: "ثَ",
-      sound: "TSA",
+      sound: "Tsa",
+      ttsId: "sa",
       targetTop: 3,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -873,7 +1115,8 @@
       baseShape: "ح",
       targetArabic: "جَ",
       speechText: "جَ",
-      sound: "JA",
+      sound: "Ja",
+      ttsId: "ja",
       targetTop: 0,
       targetBottom: 1,
       bottomLabel: "Bawah / Dalam",
@@ -883,7 +1126,8 @@
       baseShape: "ح",
       targetArabic: "خَ",
       speechText: "خَ",
-      sound: "KHO",
+      sound: "Kho",
+      ttsId: "kho",
       targetTop: 1,
       targetBottom: 0,
       bottomLabel: "Bawah / Dalam",
@@ -893,7 +1137,8 @@
       baseShape: "ح",
       targetArabic: "حَ",
       speechText: "حَ",
-      sound: "HA",
+      sound: "Ha",
+      ttsId: "ha",
       targetTop: 0,
       targetBottom: 0,
       bottomLabel: "Bawah / Dalam",
@@ -903,7 +1148,8 @@
       baseShape: "د",
       targetArabic: "ذَ",
       speechText: "ذَ",
-      sound: "DZA",
+      sound: "Dza",
+      ttsId: "za",
       targetTop: 1,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -913,7 +1159,8 @@
       baseShape: "د",
       targetArabic: "دَ",
       speechText: "دَ",
-      sound: "DA",
+      sound: "Da",
+      ttsId: "da",
       targetTop: 0,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -923,7 +1170,8 @@
       baseShape: "ر",
       targetArabic: "زَ",
       speechText: "زَ",
-      sound: "ZA",
+      sound: "Za",
+      ttsId: "za",
       targetTop: 1,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -933,7 +1181,8 @@
       baseShape: "ر",
       targetArabic: "رَ",
       speechText: "رَ",
-      sound: "RO",
+      sound: "Ro",
+      ttsId: "ro",
       targetTop: 0,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -943,7 +1192,8 @@
       baseShape: "س",
       targetArabic: "شَ",
       speechText: "شَ",
-      sound: "SYA",
+      sound: "Sya",
+      ttsId: "sya",
       targetTop: 3,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -953,7 +1203,8 @@
       baseShape: "س",
       targetArabic: "سَ",
       speechText: "سَ",
-      sound: "SA",
+      sound: "Sa",
+      ttsId: "sa",
       targetTop: 0,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -963,7 +1214,8 @@
       baseShape: "ص",
       targetArabic: "ضَ",
       speechText: "ضَ",
-      sound: "DHO",
+      sound: "Dho",
+      ttsId: "do",
       targetTop: 1,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -973,7 +1225,8 @@
       baseShape: "ص",
       targetArabic: "صَ",
       speechText: "صَ",
-      sound: "SHO",
+      sound: "Sho",
+      ttsId: "so",
       targetTop: 0,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -983,7 +1236,8 @@
       baseShape: "ط",
       targetArabic: "ظَ",
       speechText: "ظَ",
-      sound: "ZHO",
+      sound: "Zho",
+      ttsId: "zo",
       targetTop: 1,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -993,7 +1247,8 @@
       baseShape: "ط",
       targetArabic: "طَ",
       speechText: "طَ",
-      sound: "THO",
+      sound: "Tho",
+      ttsId: "to",
       targetTop: 0,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -1003,7 +1258,8 @@
       baseShape: "ع",
       targetArabic: "غَ",
       speechText: "غَ",
-      sound: "GHO",
+      sound: "Gho",
+      ttsId: "go",
       targetTop: 1,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -1014,6 +1270,7 @@
       targetArabic: "عَ",
       speechText: "عَ",
       sound: "‘A",
+      ttsId: "ain",
       targetTop: 0,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -1023,7 +1280,8 @@
       baseShape: "ڡ",
       targetArabic: "فَ",
       speechText: "فَ",
-      sound: "FA",
+      sound: "Fa",
+      ttsId: "fa",
       targetTop: 1,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -1033,7 +1291,8 @@
       baseShape: "ڡ",
       targetArabic: "قَ",
       speechText: "قَ",
-      sound: "QO",
+      sound: "Qo",
+      ttsId: "ko",
       targetTop: 2,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -1043,7 +1302,8 @@
       baseShape: "ں",
       targetArabic: "نَ",
       speechText: "نَ",
-      sound: "NA",
+      sound: "Na",
+      ttsId: "na",
       targetTop: 1,
       targetBottom: 0,
       bottomLabel: "Bawah",
@@ -1053,7 +1313,8 @@
       baseShape: "ى",
       targetArabic: "يَ",
       speechText: "يَ",
-      sound: "YA",
+      sound: "Ya",
+      ttsId: "ya",
       targetTop: 0,
       targetBottom: 2,
       bottomLabel: "Bawah",
@@ -1074,6 +1335,7 @@
     isPlaying: false,
     playbackToken: 0,
     stepTimerId: null,
+    randomAllPool: false,
   };
 
   const p2Dom = {
@@ -1093,13 +1355,16 @@
     dotsCheckBtn: document.getElementById("dots-check-btn"),
     dotsNextBtn: document.getElementById("dots-next-btn"),
 
-    trainFamilyBtns: Array.from(document.querySelectorAll(".train-family-btn")),
+    trainFamilyBar: document.getElementById("train-family-bar"),
+    trainFamilyBtns: [],
     trainTrack: document.getElementById("train-track"),
     trainCars: Array.from(document.querySelectorAll(".train-car")),
     trainStatus: document.getElementById("train-status"),
     trainPalette: document.getElementById("train-palette"),
     trainPlayBtn: document.getElementById("train-play-btn"),
+    trainRandomBtn: document.getElementById("train-random-btn"),
     trainResetBtn: document.getElementById("train-reset-btn"),
+    trainPoolToggle: document.getElementById("train-pool-toggle"),
   };
 
   function clearDotsTimers() {
@@ -1178,7 +1443,7 @@
     dotsState.promptTimerId = window.setTimeout(() => {
       dotsState.promptTimerId = null;
       if (!audio.isMuted && state.activeMode === "dots") {
-        speakIndonesianPrompt(`Ayo buat huruf ${ch.sound}!`);
+        speakIndonesianPrompt(`Ayo buat huruf ${ch.ttsId}!`);
       }
     }, 260);
   }
@@ -1272,10 +1537,9 @@
 
       if (!dotsState.isSolved) {
         dotsState.isSolved = true;
-        if (state.stars < MAX_STARS) {
-          state.stars += 1;
-          updateStarUI(true);
-        }
+        state.stars += 1;
+        saveProgress();
+        updateStarUI(true);
         p2Dom.dotsNextBtn.textContent = "➡️ Soal Berikutnya";
       }
 
@@ -1286,6 +1550,7 @@
             arabic: ch.targetArabic,
             speechText: ch.speechText,
             sound: ch.sound,
+            ttsId: ch.ttsId,
           });
         }
       }, 360);
@@ -1317,7 +1582,7 @@
   p2Dom.dotsListenBtn.addEventListener("click", () => {
     const ch = getCurrentDotChallenge();
     audio.playPop();
-    speakIndonesianPrompt(`Ayo buat huruf ${ch.sound}!`);
+    speakIndonesianPrompt(`Ayo buat huruf ${ch.ttsId}!`);
   });
 
   p2Dom.dotsCheckBtn.addEventListener("click", handleCheckDots);
@@ -1336,7 +1601,9 @@
      Mode 3: Kereta Iqro' (Strict RTL: index 0 = right, 1 = middle, 2 = left)
      ------------------------------------------------------------------------ */
   function getTrainSummaryText() {
-    const filled = trainState.cars.filter(Boolean).map((item) => item.sound);
+    const filled = trainState.cars
+      .filter(Boolean)
+      .map((item) => getFormattedLetter(item).sound);
     if (filled.length === 0) {
       return "Ketuk huruf di bawah untuk mengisi gerbong kanan dulu!";
     }
@@ -1352,9 +1619,13 @@
 
       carEl.classList.toggle("is-filled", Boolean(letter));
       if (letter) {
-        letterSpan.textContent = letter.arabic;
-        soundSpan.textContent = letter.sound;
-        carEl.setAttribute("aria-label", `Gerbong ${idx + 1} (${positions[idx]}), huruf ${letter.sound}`);
+        const formatted = getFormattedLetter(letter);
+        letterSpan.textContent = formatted.arabic;
+        soundSpan.textContent = formatted.sound;
+        carEl.setAttribute(
+          "aria-label",
+          `Gerbong ${idx + 1} (${positions[idx]}), huruf ${formatted.sound}`
+        );
       } else {
         letterSpan.textContent = "+";
         soundSpan.textContent = "Kosong";
@@ -1370,20 +1641,21 @@
 
     const fragment = document.createDocumentFragment();
     family.letters.forEach((letter) => {
+      const formatted = getFormattedLetter(letter);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `train-letter-btn ${letter.theme}`;
-      btn.setAttribute("aria-label", `Masukkan huruf ${letter.sound} ke kereta`);
+      btn.setAttribute("aria-label", `Masukkan huruf ${formatted.sound} ke kereta`);
 
       const arabic = document.createElement("span");
       arabic.className = "train-letter-arabic";
       arabic.lang = "ar";
       arabic.dir = "rtl";
-      arabic.textContent = letter.arabic;
+      arabic.textContent = formatted.arabic;
 
       const sound = document.createElement("span");
       sound.className = "train-letter-sound";
-      sound.textContent = letter.sound;
+      sound.textContent = formatted.sound;
 
       btn.append(arabic, sound);
       btn.addEventListener("click", () => handleTrainLetterPick(letter));
@@ -1393,6 +1665,43 @@
     p2Dom.trainPalette.appendChild(fragment);
   }
 
+  function renderTrainFamilyBar() {
+    if (!p2Dom.trainFamilyBar) return;
+    p2Dom.trainFamilyBar.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    Object.values(FAMILIES).forEach((family) => {
+      const btn = document.createElement("button");
+      const active = family.id === state.activeFamilyId;
+      btn.type = "button";
+      btn.className = "train-family-btn";
+      if (active) btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", String(active));
+      btn.dataset.trainFamily = family.id;
+
+      const emoji = document.createElement("span");
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = family.emoji || "✨";
+
+      const name = document.createElement("span");
+      name.textContent = family.name;
+
+      const preview = document.createElement("small");
+      preview.textContent = family.letters
+        .map((l) => getFormattedLetter(l).arabic)
+        .join(" ");
+
+      btn.append(emoji, name, preview);
+      btn.addEventListener("click", () => switchFamily(family.id));
+      fragment.appendChild(btn);
+    });
+
+    p2Dom.trainFamilyBar.appendChild(fragment);
+    p2Dom.trainFamilyBtns = Array.from(
+      p2Dom.trainFamilyBar.querySelectorAll(".train-family-btn")
+    );
+  }
+
   function syncTrainFamilyUI() {
     p2Dom.trainFamilyBtns.forEach((btn) => {
       const active = btn.dataset.trainFamily === state.activeFamilyId;
@@ -1400,6 +1709,39 @@
       btn.setAttribute("aria-pressed", String(active));
     });
     renderTrainPalette();
+  }
+
+  function shuffleArray(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function randomizeTrainCars() {
+    stopTrainPlayback();
+    const pool = trainState.randomAllPool ? getAllLetters() : getActiveFamily().letters;
+    let picked = [];
+
+    if (pool.length >= 3) {
+      picked = shuffleArray(pool).slice(0, 3);
+    } else if (pool.length === 2) {
+      picked = shuffleArray([pool[0], pool[1], pool[Math.floor(Math.random() * 2)]]);
+    } else if (pool.length === 1) {
+      picked = [pool[0], pool[0], pool[0]];
+    }
+
+    if (picked.length === 0) return;
+
+    trainState.cars = picked;
+    renderTrainCars();
+    p2Dom.trainCars.forEach((carEl) => triggerBounce(carEl));
+    audio.playTing();
+    p2Dom.trainStatus.textContent = getTrainSummaryText();
   }
 
   function handleTrainLetterPick(letter) {
@@ -1420,7 +1762,7 @@
     const carEl = p2Dom.trainCars[nextSlot];
     triggerBounce(carEl);
     audio.playPop();
-    audio.speakArabic(letter);
+    audio.speakArabic(getFormattedLetter(letter));
     p2Dom.trainStatus.textContent = getTrainSummaryText();
   }
 
@@ -1456,15 +1798,15 @@
       }
 
       const carIndex = filledIndices[pos];
-      const letter = trainState.cars[carIndex];
+      const formatted = getFormattedLetter(trainState.cars[carIndex]);
 
       p2Dom.trainCars.forEach((carEl, idx) => {
         carEl.classList.toggle("is-playing", idx === carIndex);
       });
 
-      p2Dom.trainStatus.textContent = `Membaca gerbong ${carIndex + 1}: ${letter.sound} (${letter.arabic})`;
+      p2Dom.trainStatus.textContent = `Membaca gerbong ${carIndex + 1}: ${formatted.sound} (${formatted.arabic})`;
       audio.playPop();
-      audio.speakArabic(letter);
+      audio.speakArabic(formatted);
 
       pos += 1;
       trainState.stepTimerId = window.setTimeout(playStep, 950);
@@ -1487,11 +1829,27 @@
       stopTrainPlayback();
       triggerBounce(carEl);
       audio.playPop();
-      audio.speakArabic(letter);
+      audio.speakArabic(getFormattedLetter(letter));
     });
   });
 
   p2Dom.trainPlayBtn.addEventListener("click", playAllTrainCars);
+
+  if (p2Dom.trainRandomBtn) {
+    p2Dom.trainRandomBtn.addEventListener("click", randomizeTrainCars);
+  }
+
+  if (p2Dom.trainPoolToggle) {
+    p2Dom.trainPoolToggle.addEventListener("click", () => {
+      trainState.randomAllPool = !trainState.randomAllPool;
+      p2Dom.trainPoolToggle.classList.toggle("is-all-pool", trainState.randomAllPool);
+      p2Dom.trainPoolToggle.setAttribute("aria-pressed", String(trainState.randomAllPool));
+      p2Dom.trainPoolToggle.textContent = trainState.randomAllPool
+        ? "🌐 Acak: Semua Huruf (28)"
+        : "🔀 Acak: Keluarga Aktif";
+      audio.playTing();
+    });
+  }
 
   p2Dom.trainResetBtn.addEventListener("click", () => {
     stopTrainPlayback();
@@ -1502,6 +1860,7 @@
   });
 
   renderDotsChallenge();
+  renderTrainFamilyBar();
   syncTrainFamilyUI();
   renderTrainCars();
 })();
