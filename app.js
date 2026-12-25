@@ -15,44 +15,6 @@
     kasrah: { id: "kasrah", mark: "\u0650", vowel: "i" },
     dhommah: { id: "dhommah", mark: "\u064F", vowel: "u" },
     nama: { id: "nama", mark: "", vowel: "" },
-    fathatain: { id: "fathatain", mark: "\u064B", vowel: "an", advanced: true },
-    kasratain: { id: "kasratain", mark: "\u064D", vowel: "in", advanced: true },
-    dhommatain: { id: "dhommatain", mark: "\u064C", vowel: "un", advanced: true },
-    mad_a: { id: "mad_a", mark: "\u064E\u0627", vowel: "aa", advanced: true },
-    mad_i: { id: "mad_i", mark: "\u0650\u064A", vowel: "ii", advanced: true },
-    mad_u: { id: "mad_u", mark: "\u064F\u0648", vowel: "uu", advanced: true },
-    sukun: { id: "sukun", mark: "\u0652", vowel: "", advanced: true },
-  };
-
-  const SUKUN_SOUNDS = {
-    alif: "A'",
-    ba: "Ab",
-    ta: "At",
-    tsa: "Ats",
-    ja: "Aj",
-    ha: "Ah",
-    kho: "Akh",
-    da: "Ad",
-    dza: "Adz",
-    ro: "Ar",
-    za: "Az",
-    sa: "As",
-    sya: "Asy",
-    sho: "Ash",
-    dho: "Adh",
-    tho: "Ath",
-    zho: "Azh",
-    ain: "A‘",
-    gho: "Agh",
-    fa: "Af",
-    qo: "Aq",
-    ka: "Ak",
-    la: "Al",
-    ma: "Am",
-    na: "An",
-    wa: "Aw",
-    ha_besar: "Ah",
-    ya: "Ay",
   };
 
   const LETTER_NAMES = {
@@ -501,106 +463,6 @@
       };
     }
 
-    if (cfg.advanced) {
-      const kasrahSound = letter.sound.replace(/[aoAO]$/, (m) => (m === m.toUpperCase() ? "I" : "i"));
-      const dhommahSound = letter.sound.replace(/[aoAO]$/, (m) => (m === m.toUpperCase() ? "U" : "u"));
-      const kasrahTts = letter.id === "ain" ? "i" : (letter.ttsId || "").replace(/[ao]$/, "i");
-      const dhommahTts = letter.id === "ain" ? "u" : (letter.ttsId || "").replace(/[ao]$/, "u");
-
-      if (cfg.id === "fathatain") {
-        const arabic = letter.id === "alif" ? "أً" : `${rawBase}\u064B`;
-        const ttsId = letter.id === "ain" ? "an" : `${letter.ttsId}n`;
-        return {
-          ...letter,
-          arabic,
-          speechText: arabic,
-          sound: `${letter.sound}n`,
-          ttsId,
-          harakat: "fathatain",
-          badge: "Tanwin • Fathatain",
-        };
-      }
-      if (cfg.id === "kasratain") {
-        const arabic = letter.id === "alif" ? "إٍ" : `${rawBase}\u064D`;
-        return {
-          ...letter,
-          arabic,
-          speechText: arabic,
-          sound: `${kasrahSound}n`,
-          ttsId: `${kasrahTts}n`,
-          harakat: "kasratain",
-          badge: "Tanwin • Kasratain",
-        };
-      }
-      if (cfg.id === "dhommatain") {
-        const arabic = letter.id === "alif" ? "أٌ" : `${rawBase}\u064C`;
-        return {
-          ...letter,
-          arabic,
-          speechText: arabic,
-          sound: `${dhommahSound}n`,
-          ttsId: `${dhommahTts}n`,
-          harakat: "dhommatain",
-          badge: "Tanwin • Dhommatain",
-        };
-      }
-      if (cfg.id === "mad_a") {
-        const arabic = letter.id === "alif" ? "آ" : `${rawBase}\u064Eا`;
-        const tail = (letter.sound.slice(-1) || "a").toLowerCase();
-        const ttsTail = letter.id === "ain" ? "a" : (letter.ttsId || "a").slice(-1);
-        return {
-          ...letter,
-          arabic,
-          speechText: arabic,
-          sound: `${letter.sound}${tail}`,
-          ttsId: letter.id === "ain" ? "aa" : `${letter.ttsId}${ttsTail}`,
-          harakat: "mad_a",
-          badge: "⏱️ Mad Thabi'i (2 harakat)",
-          cardTag: "2×",
-        };
-      }
-      if (cfg.id === "mad_i") {
-        const arabic = letter.id === "alif" ? "إِي" : `${rawBase}\u0650ي`;
-        return {
-          ...letter,
-          arabic,
-          speechText: arabic,
-          sound: `${kasrahSound}i`,
-          ttsId: `${kasrahTts}i`,
-          harakat: "mad_i",
-          badge: "⏱️ Mad Thabi'i (2 harakat)",
-          cardTag: "2×",
-        };
-      }
-      if (cfg.id === "mad_u") {
-        const arabic = letter.id === "alif" ? "أُو" : `${rawBase}\u064Fو`;
-        return {
-          ...letter,
-          arabic,
-          speechText: arabic,
-          sound: `${dhommahSound}u`,
-          ttsId: `${dhommahTts}u`,
-          harakat: "mad_u",
-          badge: "⏱️ Mad Thabi'i (2 harakat)",
-          cardTag: "2×",
-        };
-      }
-      if (cfg.id === "sukun") {
-        const arabic = letter.id === "alif" ? "أَءْ" : `أَ${rawBase}\u0652`;
-        const sukunSound = SUKUN_SOUNDS[letter.id] || `A${letter.id}`;
-        return {
-          ...letter,
-          arabic,
-          speechText: arabic,
-          sound: sukunSound,
-          ttsId: sukunSound.replace(/['‘’]/g, "").toLowerCase(),
-          harakat: "sukun",
-          badge: "🎯 Tes Makhroj Sukun",
-          cardTag: "Sukun",
-        };
-      }
-    }
-
     const arabic = letter.arabic.replace(/\u064E/g, cfg.mark);
 
     const speechText =
@@ -636,14 +498,12 @@
 
   /**
    * AudioEngine: Synthesizes tactile UI sounds via Web Audio API
-   * and pronounces Arabic fathah letters via Web Speech API (ar-SA).
+   * and plays ONLY verified human/Qari MP3 recordings or custom Studio Qari audio.
    */
   class AudioEngine {
     constructor(onFallbackNotice) {
       this.ctx = null;
       this.isMuted = false;
-      this.arabicVoice = null;
-      this.voicesLoaded = false;
       this.speakTimerId = null;
       this.audioSafetyTimerId = null;
       this.activeResolve = null;
@@ -654,20 +514,6 @@
         this.audioEl.preload = "auto";
       }
       this.onFallbackNotice = onFallbackNotice;
-
-      this.supportsSpeech =
-        typeof window !== "undefined" &&
-        "speechSynthesis" in window &&
-        typeof window.SpeechSynthesisUtterance === "function";
-
-      if (this.supportsSpeech) {
-        this.loadVoices();
-        if (typeof window.speechSynthesis.addEventListener === "function") {
-          window.speechSynthesis.addEventListener("voiceschanged", () => this.loadVoices());
-        } else {
-          window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
-        }
-      }
     }
 
     ensureContext() {
@@ -690,22 +536,6 @@
         this.ctx = null;
       }
       return this.ctx;
-    }
-
-    loadVoices() {
-      if (!this.supportsSpeech) return;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || voices.length === 0) return;
-
-      this.voicesLoaded = true;
-      this.arabicVoice =
-        voices.find((v) => v.lang && v.lang.toLowerCase() === "ar-sa") ||
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ar")) ||
-        null;
-      this.indonesianVoice =
-        voices.find((v) => v.lang && v.lang.toLowerCase() === "id-id") ||
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("id")) ||
-        null;
     }
 
     setMuted(muted) {
@@ -778,13 +608,6 @@
           this.audioEl.currentTime = 0;
         } catch (_err) {
           // Ignore pause/reset errors on unloaded audio element
-        }
-      }
-      if (this.supportsSpeech) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (_err) {
-          // Ignore browsers that throw on empty cancel
         }
       }
       const pending = this.activeResolve;
@@ -961,86 +784,8 @@
     }
 
     /**
-     * Web Speech API fallback (ar-SA -> id-ID) returning a Promise
-     * that resolves cleanly when speech finishes or times out.
-     */
-    speakWithSpeechFallback(letter) {
-      if (this.isMuted || !letter) return Promise.resolve(false);
-
-      if (!this.supportsSpeech) {
-        this.playFallbackMelody();
-        this.onFallbackNotice(
-          `Perangkat ini belum mendukung suara otomatis. Cara baca: "${letter.sound}".`
-        );
-        return Promise.resolve(false);
-      }
-
-      if (!this.voicesLoaded) {
-        this.loadVoices();
-      }
-
-      this.onFallbackNotice("");
-
-      return new Promise((resolve) => {
-        let settled = false;
-        const done = (val) => {
-          if (settled) return;
-          settled = true;
-          if (this.audioSafetyTimerId !== null) {
-            window.clearTimeout(this.audioSafetyTimerId);
-            this.audioSafetyTimerId = null;
-          }
-          if (this.activeResolve === done) {
-            this.activeResolve = null;
-          }
-          resolve(val);
-        };
-
-        this.activeResolve = done;
-
-        const useFallbackId = !this.arabicVoice;
-        try {
-          const fallbackText = (letter.ttsId || letter.sound || "").toLowerCase();
-          const textToSpeak = useFallbackId
-            ? fallbackText
-            : letter.speechText || letter.arabic;
-          const utterance = new SpeechSynthesisUtterance(textToSpeak);
-
-          if (useFallbackId) {
-            utterance.lang = "id-ID";
-            utterance.rate = Math.max(0.5, 0.88 * this.playbackRate);
-            utterance.pitch = 1.05;
-            if (this.indonesianVoice) {
-              utterance.voice = this.indonesianVoice;
-            }
-          } else {
-            utterance.lang = "ar-SA";
-            utterance.rate = Math.max(0.5, 0.85 * this.playbackRate);
-            utterance.pitch = 1.05;
-            utterance.voice = this.arabicVoice;
-          }
-
-          utterance.onend = () => done(true);
-          utterance.onerror = () => {
-            if (!this.isMuted && !useFallbackId) {
-              this.playFallbackMelody();
-            }
-            done(false);
-          };
-
-          this.audioSafetyTimerId = window.setTimeout(() => done(false), 2500);
-          window.speechSynthesis.speak(utterance);
-        } catch (_err) {
-          this.playFallbackMelody();
-          done(false);
-        }
-      });
-    }
-
-    /**
-     * Plays pre-generated neural Arabic makhroj MP3 clip via reusable HTMLAudioElement
-     * and returns a Promise resolving on 'ended'. Falls back to Web Speech API only
-     * if the MP3 fails to load or play.
+     * Plays human/Qari MP3 clip (or custom Studio Qari override from IndexedDB).
+     * Never falls back to robotic TTS. Shows a subtle visual notice if unavailable.
      */
     speakArabic(formattedLetter) {
       if (this.isMuted || !formattedLetter) return Promise.resolve(false);
@@ -1050,7 +795,8 @@
 
       const harakat = formattedLetter.harakat || state.harakat || "fathah";
       if (!this.audioEl || !formattedLetter.id) {
-        return this.speakWithSpeechFallback(formattedLetter);
+        this.onFallbackNotice("Rekaman audio untuk huruf ini belum tersedia.");
+        return Promise.resolve(false);
       }
 
       const customUrl =
@@ -1059,7 +805,8 @@
           : null;
 
       if (!customUrl && !BUNDLED_MP3_MODES.has(harakat)) {
-        return this.speakWithSpeechFallback(formattedLetter);
+        this.onFallbackNotice("Rekaman audio untuk huruf ini belum tersedia.");
+        return Promise.resolve(false);
       }
 
       const src = customUrl || `assets/audio/${harakat}/${formattedLetter.id}.mp3`;
@@ -1081,23 +828,14 @@
           resolve(val);
         };
 
-        const fallback = () => {
+        const handleUnavailable = (err) => {
           if (settled) return;
-          if (this.isMuted) {
-            finish(false);
-            return;
+          if (err && err.name === "NotAllowedError") {
+            this.onFallbackNotice("Ketuk huruf atau tombol 🔊 untuk memutar suara.");
+          } else if (!this.isMuted) {
+            this.onFallbackNotice(`Rekaman audio "${formattedLetter.sound}" belum tersedia.`);
           }
-          settled = true;
-          if (this.audioSafetyTimerId !== null) {
-            window.clearTimeout(this.audioSafetyTimerId);
-            this.audioSafetyTimerId = null;
-          }
-          this.audioEl.onended = null;
-          this.audioEl.onerror = null;
-          if (this.activeResolve === finish) {
-            this.activeResolve = null;
-          }
-          this.speakWithSpeechFallback(formattedLetter).then(resolve);
+          finish(false);
         };
 
         this.activeResolve = finish;
@@ -1114,16 +852,16 @@
           this.audioEl.webkitPreservesPitch = true;
         }
         this.audioEl.onended = () => finish(true);
-        this.audioEl.onerror = () => fallback();
+        this.audioEl.onerror = () => handleUnavailable();
         this.audioSafetyTimerId = window.setTimeout(() => finish(false), 5000);
 
         try {
           const playPromise = this.audioEl.play();
           if (playPromise && typeof playPromise.catch === "function") {
-            playPromise.catch(() => fallback());
+            playPromise.catch((err) => handleUnavailable(err));
           }
-        } catch (_err) {
-          fallback();
+        } catch (err) {
+          handleUnavailable(err);
         }
       });
     }
@@ -1134,6 +872,9 @@
      ------------------------------------------------------------------------ */
   const state = {
     activeMode: "board",
+    lastBacaMode: "train",
+    lastMainMode: "quiz",
+    focusMode: false,
     activeFamilyId: "perahu",
     selectedLetterId: "alif",
     harakat: "fathah",
@@ -1142,7 +883,10 @@
   };
 
   const dom = {
-    tabButtons: Array.from(document.querySelectorAll(".tab-btn")),
+    primaryNavBtns: Array.from(document.querySelectorAll(".nav-tab-btn")),
+    bacaSubnav: document.getElementById("baca-subnav"),
+    mainSubnav: document.getElementById("main-subnav"),
+    subTabBtns: Array.from(document.querySelectorAll(".sub-tab-btn")),
     panels: {
       board: document.getElementById("panel-board"),
       dots: document.getElementById("panel-dots"),
@@ -1156,13 +900,20 @@
     familySelector: document.getElementById("family-selector"),
     familyButtons: [],
     harakatButtons: Array.from(document.querySelectorAll(".harakat-pill")),
-    advancedHarakatToggle: document.getElementById("advanced-harakat-toggle"),
-    advancedHarakatRow: document.getElementById("advanced-harakat-row"),
+    focusModeToggle: document.getElementById("focus-mode-toggle"),
+    focusModeLabel: document.getElementById("focus-mode-label"),
+    focusCardView: document.getElementById("focus-card-view"),
+    focusCardBtn: document.getElementById("focus-card-btn"),
+    focusPrevBtn: document.getElementById("focus-prev-btn"),
+    focusNextBtn: document.getElementById("focus-next-btn"),
+    focusCounter: document.getElementById("focus-counter"),
+    focusArabic: document.getElementById("focus-arabic"),
+    focusSound: document.getElementById("focus-sound"),
+    focusClue: document.getElementById("focus-clue"),
     letterGrid: document.getElementById("letter-grid"),
     bannerArabic: document.getElementById("banner-arabic"),
     bannerSound: document.getElementById("banner-sound"),
     bannerZone: document.getElementById("banner-zone"),
-    bannerExtraBadge: document.getElementById("banner-extra-badge"),
     bannerHint: document.getElementById("banner-hint"),
     bannerMakhroj: document.getElementById("banner-makhroj"),
     makhrojSvg: document.getElementById("makhroj-svg"),
@@ -1241,9 +992,18 @@
     }
   }
 
+  let onStarsUpdated = null;
+
   function updateStarUI(celebrate = false) {
     dom.starText.textContent = String(state.stars);
-    dom.starCounter.setAttribute("aria-label", `Total bintang: ${state.stars}`);
+    dom.starCounter.setAttribute(
+      "aria-label",
+      `Total bintang: ${state.stars}, buka Buku Stiker Harta Karun`
+    );
+
+    if (typeof onStarsUpdated === "function") {
+      onStarsUpdated(celebrate);
+    }
 
     if (celebrate) {
       dom.starCounter.classList.remove("is-celebrating");
@@ -1251,6 +1011,40 @@
       void dom.starCounter.offsetWidth;
       dom.starCounter.classList.add("is-celebrating");
     }
+  }
+
+  /* Lightweight Interactive Mascot Companion */
+  const MASCOT_HAPPY = ["Hebat!", "MasyaAllah!", "Keren!", "Barakallah!", "Pintar!"];
+  const MASCOT_ENCOURAGE = ["Coba lagi yuk!", "Hampir tepat!", "Yuk dengar lagi!", "Semangat!"];
+  const mascotEl = document.getElementById("mascot-toast");
+  const mascotBubbleEl = document.getElementById("mascot-bubble");
+  let mascotTimerId = null;
+
+  function showMascot(mood = "happy", customMsg = "") {
+    if (!mascotEl || !mascotBubbleEl) return;
+    const pool = mood === "encourage" ? MASCOT_ENCOURAGE : MASCOT_HAPPY;
+    const msg = customMsg || pool[Math.floor(Math.random() * pool.length)];
+
+    if (mascotTimerId !== null) {
+      window.clearTimeout(mascotTimerId);
+      mascotTimerId = null;
+    }
+
+    mascotBubbleEl.textContent = msg;
+    mascotEl.classList.remove("is-happy", "is-encourage", "is-visible");
+    mascotEl.hidden = false;
+    void mascotEl.offsetWidth;
+    mascotEl.classList.add("is-visible", mood === "encourage" ? "is-encourage" : "is-happy");
+
+    mascotTimerId = window.setTimeout(() => {
+      mascotTimerId = null;
+      mascotEl.classList.remove("is-visible");
+      window.setTimeout(() => {
+        if (!mascotEl.classList.contains("is-visible")) {
+          mascotEl.hidden = true;
+        }
+      }, 260);
+    }, 2000);
   }
 
   function updateMasteryUI() {
@@ -1276,10 +1070,6 @@
       const zoneLabel = MAKHROJ_ZONE_LABELS[letter.makhrojZone] || "";
       dom.bannerZone.textContent = zoneLabel;
       dom.bannerZone.hidden = !zoneLabel;
-    }
-    if (dom.bannerExtraBadge) {
-      dom.bannerExtraBadge.textContent = formatted.badge || "";
-      dom.bannerExtraBadge.hidden = !formatted.badge;
     }
     if (dom.makhrojSvg) {
       dom.makhrojSvg.querySelectorAll(".mz-part").forEach((part) => {
@@ -1316,8 +1106,9 @@
 
     triggerBounce(cardEl);
     updateActiveBanner(letter);
+    renderFocusCard();
 
-    // Sound: soft pop + Arabic/fallback TTS with active harakat
+    // Sound: soft pop + human/Qari MP3 with active harakat
     audio.playPop();
     audio.speakArabic(formatted);
 
@@ -1405,13 +1196,6 @@
       badge.setAttribute("aria-hidden", "true");
       badge.textContent = "⭐";
 
-      if (formatted.cardTag) {
-        const tag = document.createElement("span");
-        tag.className = "letter-card-tag";
-        tag.textContent = formatted.cardTag;
-        card.appendChild(tag);
-      }
-
       const arabic = document.createElement("span");
       arabic.className = "letter-arabic";
       arabic.lang = "ar";
@@ -1434,6 +1218,114 @@
     dom.letterGrid.appendChild(fragment);
   }
 
+  function getAllOrderedLetters() {
+    const list = [];
+    Object.values(FAMILIES).forEach((fam) => {
+      fam.letters.forEach((l) => list.push({ ...l, familyId: fam.id }));
+    });
+    return list;
+  }
+
+  function renderFocusCard() {
+    if (!dom.focusCardBtn || !dom.focusArabic) return;
+    const all = getAllOrderedLetters();
+    if (all.length === 0) return;
+    let idx = all.findIndex((item) => item.id === state.selectedLetterId);
+    if (idx < 0) idx = 0;
+    const base = all[idx];
+    const formatted = getFormattedLetter(base);
+
+    dom.focusCardBtn.className = `focus-card ${base.theme}`;
+    dom.focusCardBtn.setAttribute("aria-label", `Huruf ${formatted.sound}, ${base.clue}`);
+    if (dom.focusCounter) dom.focusCounter.textContent = `${idx + 1} / ${all.length}`;
+    dom.focusArabic.textContent = formatted.arabic;
+    if (dom.focusSound) dom.focusSound.textContent = formatted.sound;
+    if (dom.focusClue) dom.focusClue.textContent = base.clue;
+  }
+
+  function stepFocusLetter(delta) {
+    const all = getAllOrderedLetters();
+    if (all.length === 0) return;
+    let idx = all.findIndex((item) => item.id === state.selectedLetterId);
+    if (idx < 0) idx = 0;
+    const nextIdx = (idx + delta + all.length) % all.length;
+    const nextLetter = all[nextIdx];
+
+    state.selectedLetterId = nextLetter.id;
+    if (nextLetter.familyId && state.activeFamilyId !== nextLetter.familyId) {
+      state.activeFamilyId = nextLetter.familyId;
+      dom.familyButtons.forEach((btn) => {
+        const active = btn.dataset.family === state.activeFamilyId;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      renderLetterGrid();
+      syncTrainFamilyUI();
+    }
+
+    renderFocusCard();
+    updateActiveBanner(nextLetter);
+    triggerBounce(dom.focusCardBtn);
+    audio.playPop();
+    audio.speakArabic(getFormattedLetter(nextLetter));
+
+    if (!state.exploredIds.has(nextLetter.id)) {
+      state.exploredIds.add(nextLetter.id);
+      state.stars += 1;
+      saveProgress();
+      updateStarUI(true);
+      updateMasteryUI();
+      renderLetterGrid();
+      showMascot("happy");
+      window.setTimeout(() => {
+        audio.playChime();
+      }, 280);
+    }
+  }
+
+  function syncNavigationUI(mode) {
+    let primary = "belajar";
+    let activeMainSub = state.lastMainMode || "quiz";
+
+    if (mode === "board") {
+      primary = "belajar";
+    } else if (mode === "train" || mode === "shapes") {
+      primary = "baca";
+      state.lastBacaMode = mode;
+    } else if (mode === "trace") {
+      primary = "tulis";
+    } else if (mode === "quiz" || mode === "dots" || mode === "play") {
+      primary = "main";
+      if (mode === "play") {
+        activeMainSub =
+          typeof playState !== "undefined" && playState.activeGame
+            ? playState.activeGame
+            : "balloon";
+      } else {
+        activeMainSub = mode;
+      }
+      state.lastMainMode = activeMainSub;
+    }
+
+    dom.primaryNavBtns.forEach((btn) => {
+      const isActive = btn.dataset.nav === primary;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+
+    if (dom.bacaSubnav) dom.bacaSubnav.hidden = primary !== "baca";
+    if (dom.mainSubnav) dom.mainSubnav.hidden = primary !== "main";
+
+    dom.subTabBtns.forEach((btn) => {
+      const sub = btn.dataset.submode;
+      const isActive =
+        (primary === "baca" && sub === mode) ||
+        (primary === "main" && sub === activeMainSub);
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+  }
+
   function switchHarakat(harakatId) {
     if (!HARAKAT_CONFIG[harakatId] || state.harakat === harakatId) return;
 
@@ -1450,6 +1342,7 @@
 
     renderFamilySelectors();
     renderLetterGrid();
+    renderFocusCard();
     updateActiveBanner(findLetterById(state.selectedLetterId));
     renderTrainFamilyBar();
     syncTrainFamilyUI();
@@ -1463,6 +1356,14 @@
     }
     if (typeof refreshQuizHarakatUI === "function") {
       refreshQuizHarakatUI();
+    }
+    if (
+      typeof playState !== "undefined" &&
+      state.activeMode === "play" &&
+      playState.activeGame === "balloon" &&
+      typeof setupBalloonRound === "function"
+    ) {
+      setupBalloonRound(true);
     }
   }
 
@@ -1483,6 +1384,7 @@
     audio.playTing();
     showAudioNotice("");
     renderLetterGrid();
+    renderFocusCard();
     updateActiveBanner(family.letters[0]);
     syncTrainFamilyUI();
   }
@@ -1491,11 +1393,7 @@
     if (!dom.panels[mode]) return;
     state.activeMode = mode;
 
-    dom.tabButtons.forEach((btn) => {
-      const isActive = btn.dataset.mode === mode;
-      btn.classList.toggle("is-active", isActive);
-      btn.setAttribute("aria-selected", String(isActive));
-    });
+    syncNavigationUI(mode);
 
     Object.entries(dom.panels).forEach(([key, panel]) => {
       const isActive = key === mode;
@@ -1536,8 +1434,49 @@
   /* ------------------------------------------------------------------------
      Event Wiring
      ------------------------------------------------------------------------ */
-  dom.tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+  dom.primaryNavBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nav = btn.dataset.nav;
+      if (nav === "belajar") {
+        switchMode("board");
+      } else if (nav === "baca") {
+        switchMode(state.lastBacaMode || "train");
+      } else if (nav === "tulis") {
+        switchMode("trace");
+      } else if (nav === "main") {
+        const targetSub = state.lastMainMode || "quiz";
+        if (targetSub === "balloon" || targetSub === "memory") {
+          if (typeof playState !== "undefined") {
+            playState.activeGame = targetSub;
+          }
+          switchMode("play");
+          if (typeof switchPlayGame === "function") {
+            switchPlayGame(targetSub);
+          }
+        } else {
+          switchMode(targetSub);
+        }
+      }
+    });
+  });
+
+  dom.subTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sub = btn.dataset.submode;
+      if (sub === "balloon" || sub === "memory") {
+        if (typeof playState !== "undefined") {
+          playState.activeGame = sub;
+        }
+        if (state.activeMode !== "play") {
+          switchMode("play");
+        }
+        if (typeof switchPlayGame === "function") {
+          switchPlayGame(sub);
+        }
+      } else {
+        switchMode(sub);
+      }
+    });
   });
 
   dom.backButtons.forEach((btn) => {
@@ -1554,15 +1493,90 @@
     btn.addEventListener("click", () => switchHarakat(btn.dataset.harakat));
   });
 
-  if (dom.advancedHarakatToggle && dom.advancedHarakatRow) {
-    dom.advancedHarakatToggle.addEventListener("click", () => {
-      const willOpen = dom.advancedHarakatRow.hidden;
-      dom.advancedHarakatRow.hidden = !willOpen;
-      dom.advancedHarakatToggle.classList.toggle("is-active", willOpen);
-      dom.advancedHarakatToggle.setAttribute("aria-expanded", String(willOpen));
+  if (dom.focusModeToggle && dom.focusCardView && dom.letterGrid) {
+    dom.focusModeToggle.addEventListener("click", () => {
+      state.focusMode = !state.focusMode;
+      dom.letterGrid.hidden = state.focusMode;
+      dom.focusCardView.hidden = !state.focusMode;
+      dom.focusModeToggle.classList.toggle("is-active", state.focusMode);
+      dom.focusModeToggle.setAttribute("aria-pressed", String(state.focusMode));
+      const gridSeg = dom.focusModeToggle.querySelector('[data-seg="grid"]');
+      const focusSeg = dom.focusModeToggle.querySelector('[data-seg="focus"]');
+      if (gridSeg) gridSeg.classList.toggle("is-active", !state.focusMode);
+      if (focusSeg) focusSeg.classList.toggle("is-active", state.focusMode);
+      if (dom.focusModeLabel) {
+        dom.focusModeLabel.textContent = state.focusMode ? "Semua Huruf" : "Fokus 1 Huruf";
+      }
       audio.playTing();
-      if (!willOpen && HARAKAT_CONFIG[state.harakat]?.advanced) {
-        switchHarakat("fathah");
+      if (state.focusMode) {
+        renderFocusCard();
+      }
+    });
+
+    // Touch / pointer swipe support on Focus Mode flashcard
+    let focusSwipeStartX = null;
+    let focusSwipeStartY = null;
+    let focusSwiped = false;
+    dom.focusCardView.addEventListener("pointerdown", (e) => {
+      if (e.target && e.target.closest(".focus-nav-btn")) return;
+      focusSwipeStartX = e.clientX;
+      focusSwipeStartY = e.clientY;
+      focusSwiped = false;
+    });
+    dom.focusCardView.addEventListener("pointerup", (e) => {
+      if (focusSwipeStartX === null || focusSwipeStartY === null) return;
+      const dx = e.clientX - focusSwipeStartX;
+      const dy = e.clientY - focusSwipeStartY;
+      focusSwipeStartX = null;
+      focusSwipeStartY = null;
+      if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        focusSwiped = true;
+        stepFocusLetter(dx < 0 ? 1 : -1);
+      }
+    });
+    dom.focusCardView.addEventListener("pointercancel", () => {
+      focusSwipeStartX = null;
+      focusSwipeStartY = null;
+    });
+    dom.focusCardView.dataset.swipeReady = "true";
+    if (dom.focusCardBtn) {
+      dom.focusCardBtn.addEventListener(
+        "click",
+        (e) => {
+          if (focusSwiped) {
+            focusSwiped = false;
+            e.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    }
+  }
+
+  if (dom.focusPrevBtn) {
+    dom.focusPrevBtn.addEventListener("click", () => stepFocusLetter(-1));
+  }
+  if (dom.focusNextBtn) {
+    dom.focusNextBtn.addEventListener("click", () => stepFocusLetter(1));
+  }
+  if (dom.focusCardBtn) {
+    dom.focusCardBtn.addEventListener("click", () => {
+      const letter = findLetterById(state.selectedLetterId);
+      if (!letter) return;
+      triggerBounce(dom.focusCardBtn);
+      audio.playPop();
+      audio.speakArabic(getFormattedLetter(letter));
+      if (!state.exploredIds.has(letter.id)) {
+        state.exploredIds.add(letter.id);
+        state.stars += 1;
+        saveProgress();
+        updateStarUI(true);
+        updateMasteryUI();
+        renderLetterGrid();
+        showMascot("happy");
+        window.setTimeout(() => {
+          audio.playChime();
+        }, 280);
       }
     });
   }
@@ -1570,14 +1584,22 @@
   if (dom.resetProgressBtn) {
     dom.resetProgressBtn.addEventListener("click", () => {
       const confirmed = window.confirm(
-        "Ulangi semua progres bintang dan huruf yang sudah dipelajari?"
+        "Ulangi semua progres bintang, statistik huruf, dan huruf yang sudah dipelajari?"
       );
       if (!confirmed) return;
 
       state.exploredIds.clear();
       state.stars = 0;
+      if (typeof letterStats !== "undefined") {
+        letterStats = {};
+      }
+      if (typeof unlockedStickerIds !== "undefined") {
+        unlockedStickerIds = new Set();
+      }
       try {
         window.localStorage.removeItem(STORAGE_KEY);
+        window.localStorage.removeItem("iqro_play_stats_v1");
+        window.localStorage.removeItem("iqro_play_stickers_v1");
       } catch (_err) {
         // Ignore storage errors
       }
@@ -1585,6 +1607,10 @@
       updateStarUI(false);
       updateMasteryUI();
       renderLetterGrid();
+      renderFocusCard();
+      if (typeof p10Dom !== "undefined" && p10Dom.parentModal && !p10Dom.parentModal.hidden) {
+        openParentModal();
+      }
     });
   }
 
@@ -1595,7 +1621,9 @@
       return;
     }
 
-    const cardEl = dom.letterGrid.querySelector(`[data-letter-id="${letter.id}"]`);
+    const cardEl = state.focusMode
+      ? dom.focusCardBtn
+      : dom.letterGrid.querySelector(`[data-letter-id="${letter.id}"]`);
     triggerBounce(cardEl);
     audio.playPop();
     audio.speakArabic(getFormattedLetter(letter));
@@ -1607,9 +1635,11 @@
   loadProgress();
   renderFamilySelectors();
   renderLetterGrid();
+  renderFocusCard();
   updateActiveBanner(getActiveFamily().letters[0]);
   updateStarUI(false);
   updateMasteryUI();
+  syncNavigationUI(state.activeMode);
 
   /* ========================================================================
      Phase 2: Mode 2 (Sulap Titik) & Mode 3 (Kereta Iqro')
@@ -1990,27 +2020,6 @@
     return DOT_CHALLENGES[dotsState.challengeIndex] || DOT_CHALLENGES[0];
   }
 
-  function speakIndonesianPrompt(text) {
-    if (audio.isMuted || !audio.supportsSpeech || !text) return;
-    audio.stopAllSpeech();
-
-    try {
-      const voices = window.speechSynthesis.getVoices() || [];
-      const idVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("id")) || null;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "id-ID";
-      utterance.rate = 0.92;
-      utterance.pitch = 1.06;
-      if (idVoice) {
-        utterance.voice = idVoice;
-      }
-      utterance.onerror = () => {};
-      window.speechSynthesis.speak(utterance);
-    } catch (_err) {
-      // Gracefully ignore speech errors when Indonesian TTS is unavailable
-    }
-  }
-
   function scheduleDotsPrompt() {
     clearDotsTimers();
     if (audio.isMuted || state.activeMode !== "dots") return;
@@ -2018,7 +2027,13 @@
     dotsState.promptTimerId = window.setTimeout(() => {
       dotsState.promptTimerId = null;
       if (!audio.isMuted && state.activeMode === "dots") {
-        speakIndonesianPrompt(`Ayo buat huruf ${ch.ttsId}!`);
+        audio.unlockAudio();
+        audio.speakArabic({
+          id: ch.id,
+          harakat: "fathah",
+          arabic: ch.targetArabic,
+          sound: ch.sound,
+        });
       }
     }, 260);
   }
@@ -2109,6 +2124,7 @@
       p2Dom.dotsFeedback.textContent = `Hebat! Benar sekali, itu huruf ${ch.sound} (${ch.targetArabic})!`;
       spawnDotsConfetti();
       audio.playChime();
+      showMascot("happy");
 
       if (!dotsState.isSolved) {
         dotsState.isSolved = true;
@@ -2138,6 +2154,7 @@
     }
 
     audio.playBoing();
+    showMascot("encourage");
     if (typeof recordLetterStat === "function") {
       recordLetterStat(ch.id, false);
     }
@@ -2165,7 +2182,13 @@
   p2Dom.dotsListenBtn.addEventListener("click", () => {
     const ch = getCurrentDotChallenge();
     audio.playPop();
-    speakIndonesianPrompt(`Ayo buat huruf ${ch.ttsId}!`);
+    audio.unlockAudio();
+    audio.speakArabic({
+      id: ch.id,
+      harakat: "fathah",
+      arabic: ch.targetArabic,
+      sound: ch.sound,
+    });
   });
 
   p2Dom.dotsCheckBtn.addEventListener("click", handleCheckDots);
@@ -2694,6 +2717,7 @@
       cardEl.classList.add("is-correct");
       spawnQuizConfetti();
       audio.playChime();
+      showMascot("happy");
 
       if (!quizState.isSolved) {
         quizState.isSolved = true;
@@ -2708,6 +2732,7 @@
     }
 
     audio.playBoing();
+    showMascot("encourage");
     if (typeof recordLetterStat === "function") {
       recordLetterStat(target.id, false);
     }
@@ -2986,6 +3011,7 @@
       const formatted = getFormattedLetter(baseLetter);
       spawnTraceConfetti();
       audio.playChime();
+      showMascot("happy");
 
       if (!traceState.isSolved) {
         traceState.isSolved = true;
@@ -3182,7 +3208,7 @@
         ? "Kecepatan suara: Pelan (0.78x)"
         : "Kecepatan suara: Normal (1.0x)";
       if (speedDom.label) {
-        speedDom.label.textContent = nextSlow ? "🐢 0.78x" : "🐇 1.0x";
+        speedDom.label.textContent = nextSlow ? "🐢 Pelan (0.78x)" : "🐇 Normal (1.0x)";
       }
       audio.playTing();
     });
@@ -3363,8 +3389,13 @@
   };
 
   function updateStudioExportButton() {
-    if (!studioDom.exportZipBtn) return;
     const count = customAudioUrls.size;
+    const openLabelEl = document.getElementById("studio-open-label");
+    if (openLabelEl) {
+      openLabelEl.textContent =
+        count > 0 ? `Audit & Ganti Suara (${count})` : "Audit & Ganti Suara";
+    }
+    if (!studioDom.exportZipBtn) return;
     studioDom.exportZipBtn.disabled = count === 0;
     studioDom.exportZipBtn.textContent =
       count > 0 ? `📦 Ekspor Paket Audio (.zip) (${count})` : "📦 Ekspor Paket Audio (.zip)";
@@ -3636,7 +3667,7 @@
       const playBtn = document.createElement("button");
       playBtn.type = "button";
       playBtn.className = "studio-btn studio-btn-play";
-      playBtn.textContent = "▶️ Tes";
+      playBtn.textContent = "▶ Cek";
       playBtn.addEventListener("click", () => {
         audio.unlockAudio();
         audio.speakArabic(formatted);
@@ -3646,7 +3677,7 @@
       recBtn.type = "button";
       recBtn.className = "studio-btn studio-btn-rec";
       if (isRecording) recBtn.classList.add("is-recording");
-      recBtn.textContent = isRecording ? "⏹️ Stop" : "🎙️ Rekam";
+      recBtn.textContent = isRecording ? "⏹️ Stop" : "🎙️ Ganti Suara";
       recBtn.addEventListener("click", () => toggleStudioRecording(formatted, key, letterIdx));
 
       const dlBtn = document.createElement("button");
@@ -3697,7 +3728,7 @@
       btn.setAttribute("aria-pressed", String(active));
     });
     setStudioStatus(
-      "Ketuk Tes untuk mendengar atau Rekam untuk mengganti audio huruf."
+      "Ketuk ▶ Cek untuk mendengar atau 🎙️ Ganti Suara untuk menimpa audio huruf."
     );
     updateStudioExportButton();
     renderStudioList();
@@ -3768,7 +3799,12 @@
   }
 
   if (studioDom.openBtn) {
-    studioDom.openBtn.addEventListener("click", openStudioModal);
+    studioDom.openBtn.addEventListener("click", () => {
+      if (typeof p10Dom !== "undefined" && p10Dom.parentModal) {
+        p10Dom.parentModal.hidden = true;
+      }
+      openStudioModal();
+    });
   }
   if (studioDom.closeBtn) {
     studioDom.closeBtn.addEventListener("click", closeStudioModal);
@@ -3951,6 +3987,7 @@
           btn.classList.add("is-correct");
           spawnShapesConfetti();
           audio.playChime();
+          showMascot("happy");
           if (shapesDom.drillFeedback) {
             shapesDom.drillFeedback.textContent = `Hebat! Itu adalah bentuk ${posLabels[pos].toLowerCase()} dari huruf ${cName}!`;
           }
@@ -3968,6 +4005,7 @@
           }, 320);
         } else {
           audio.playBoing();
+          showMascot("encourage");
           if (typeof recordLetterStat === "function") {
             recordLetterStat(shapesState.drillTargetId, false);
           }
@@ -4139,7 +4177,7 @@
     playState.balloonLocked = false;
 
     if (playDom.balloonFeedback) {
-      playDom.balloonFeedback.textContent = "Dengarkan suaranya, lalu pecahkan balon yang tepat!";
+      playDom.balloonFeedback.textContent = "Dengarkan bunyinya, lalu pecahkan gelembung yang tepat!";
     }
 
     const colors = ["b-honey", "b-sky", "b-mint", "b-peach", "b-lav"];
@@ -4151,11 +4189,11 @@
       const formatted = getFormattedLetter(baseLetter);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `balloon-btn ${colors[idx % colors.length]}`;
+      btn.className = `balloon-btn bubble-orb ${colors[idx % colors.length]}`;
       btn.style.left = `calc(${(idx * step + step * 0.5).toFixed(1)}% - clamp(36px, 9.5vw, 54px))`;
-      btn.style.setProperty("--float-dur", `${(6.2 + (idx % 3) * 1.1).toFixed(1)}s`);
-      btn.style.setProperty("--float-delay", `${(-idx * 1.3).toFixed(1)}s`);
-      btn.setAttribute("aria-label", `Balon huruf ${formatted.sound}`);
+      btn.style.setProperty("--float-dur", `${(6.8 + (idx % 3) * 1.2).toFixed(1)}s`);
+      btn.style.setProperty("--float-delay", `${(-idx * 1.4).toFixed(1)}s`);
+      btn.setAttribute("aria-label", `Gelembung huruf ${formatted.sound}`);
 
       const ar = document.createElement("span");
       ar.className = "balloon-arabic";
@@ -4174,6 +4212,7 @@
           audio.playPop();
           audio.playChime();
           spawnPlayConfetti(playDom.balloonConfetti);
+          showMascot("happy");
           state.stars += 1;
           saveProgress();
           updateStarUI(true);
@@ -4181,7 +4220,7 @@
             recordLetterStat(baseLetter.id, true);
           }
           if (playDom.balloonFeedback) {
-            playDom.balloonFeedback.textContent = `Yay! Balon ${formatted.arabic} (${formatted.sound}) pecah! +1 bintang!`;
+            playDom.balloonFeedback.textContent = `Yay! Gelembung ${formatted.arabic} (${formatted.sound}) pecah! +1 bintang!`;
           }
           playState.balloonTimerId = window.setTimeout(() => {
             playState.balloonTimerId = null;
@@ -4192,15 +4231,16 @@
           return;
         }
 
+        // Gentle wobble without any scary sound
         btn.classList.remove("is-wobble");
         void btn.offsetWidth;
         btn.classList.add("is-wobble");
-        audio.playBoing();
+        showMascot("encourage", "Coba lagi yuk!");
         if (typeof recordLetterStat === "function") {
           recordLetterStat(playState.balloonTargetId, false);
         }
         if (playDom.balloonFeedback) {
-          playDom.balloonFeedback.textContent = `Itu huruf ${formatted.arabic} (${formatted.sound}). Yuk coba balon lain!`;
+          playDom.balloonFeedback.textContent = `Itu huruf ${formatted.arabic} (${formatted.sound}). Yuk coba gelembung lain!`;
         }
         if (!audio.isMuted) {
           playState.balloonAudioTimerId = window.setTimeout(() => {
@@ -4356,11 +4396,13 @@
         updateStarUI(true);
         spawnPlayConfetti(playDom.memoryConfetti);
         audio.playChime();
+        showMascot("happy", "MasyaAllah! Semua cocok!");
         if (playDom.memoryStatus) {
           playDom.memoryStatus.textContent = "🎉 Semua 6 pasangan cocok! Hebat! +2 bintang!";
         }
       } else {
         audio.playChime();
+        showMascot("happy");
         if (playDom.memoryStatus) {
           playDom.memoryStatus.textContent = `Pasangan ditemukan: ${playState.memoryMatchedCount}/6`;
         }
@@ -4370,6 +4412,7 @@
 
     playState.memoryLocked = true;
     audio.playBoing();
+    showMascot("encourage");
     playState.memoryTimerId = window.setTimeout(() => {
       playState.memoryTimerId = null;
       first.card.flipped = false;
@@ -4400,6 +4443,10 @@
     }
     if (playDom.panelBalloon) playDom.panelBalloon.hidden = !isBalloon;
     if (playDom.panelMemory) playDom.panelMemory.hidden = isBalloon;
+
+    if (state.activeMode === "play") {
+      syncNavigationUI("play");
+    }
 
     if (isBalloon) {
       setupBalloonRound(true);
@@ -4469,20 +4516,65 @@
   const STATS_KEY = "iqro_play_stats_v1";
   const AVATARS = ["🧒", "👧", "👦", "🧕", "🦁", "🐱", "🐼", "🚀"];
 
+  const STICKERS_KEY = "iqro_play_stickers_v1";
   const STICKERS = [
-    { stars: 3, emoji: "⭐", label: "3 Bintang" },
-    { stars: 6, emoji: "🌙", label: "6 Bintang" },
-    { stars: 10, emoji: "🎈", label: "10 Bintang" },
-    { stars: 15, emoji: "🦋", label: "15 Bintang" },
-    { stars: 20, emoji: "🌈", label: "20 Bintang" },
-    { stars: 26, emoji: "🚀", label: "26 Bintang" },
-    { stars: 32, emoji: "🎨", label: "32 Bintang" },
-    { stars: 40, emoji: "🐬", label: "40 Bintang" },
-    { stars: 50, emoji: "🏅", label: "50 Bintang" },
-    { stars: 60, emoji: "🕌", label: "60 Bintang" },
-    { stars: 75, emoji: "👑", label: "75 Bintang" },
-    { stars: 90, emoji: "🏆", label: "90 Bintang" },
+    { id: "bintang-emas", stars: 5, name: "Bintang Emas", emoji: "⭐", bg: "#FFF0B8", border: "#E5A823" },
+    { id: "bulan-sabit", stars: 10, name: "Bulan Sabit", emoji: "🌙", bg: "#E7ECFF", border: "#768CE0" },
+    { id: "lentera", stars: 15, name: "Lentera", emoji: "🏮", bg: "#FFE6D6", border: "#E4814E" },
+    { id: "masjid", stars: 20, name: "Masjid", emoji: "🕌", bg: "#DDF7EA", border: "#3EB47C" },
+    { id: "unta", stars: 25, name: "Unta", emoji: "🐪", bg: "#FBE8CF", border: "#C9934B" },
+    { id: "kurma", stars: 30, name: "Kurma", emoji: "🌴", bg: "#E0F4DF", border: "#4E9F57" },
+    { id: "pelangi", stars: 40, name: "Pelangi", emoji: "🌈", bg: "#FCE8F6", border: "#D77AB8" },
+    { id: "perahu", stars: 50, name: "Perahu", emoji: "⛵", bg: "#DCF1FF", border: "#49A4DF" },
+    { id: "kitab", stars: 60, name: "Kitab", emoji: "📖", bg: "#EBF4DF", border: "#6DA652" },
+    { id: "bunga", stars: 70, name: "Bunga", emoji: "🌸", bg: "#FFE6EE", border: "#E07B9D" },
+    { id: "mahkota", stars: 80, name: "Mahkota", emoji: "👑", bg: "#FFF2C2", border: "#DCA01E" },
+    { id: "piala", stars: 90, name: "Piala", emoji: "🏆", bg: "#FFEBC2", border: "#D98A1B" },
   ];
+
+  let unlockedStickerIds = new Set();
+
+  function loadUnlockedStickers() {
+    try {
+      const raw = window.localStorage.getItem(STICKERS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          unlockedStickerIds = new Set(parsed.filter((id) => typeof id === "string"));
+        }
+      }
+    } catch (_err) {
+      unlockedStickerIds = new Set();
+    }
+    syncUnlockedStickers(false);
+  }
+
+  function saveUnlockedStickers() {
+    try {
+      window.localStorage.setItem(
+        STICKERS_KEY,
+        JSON.stringify(Array.from(unlockedStickerIds))
+      );
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
+  function syncUnlockedStickers(notify = false) {
+    let newlyUnlocked = null;
+    STICKERS.forEach((st) => {
+      if (state.stars >= st.stars && !unlockedStickerIds.has(st.id)) {
+        unlockedStickerIds.add(st.id);
+        newlyUnlocked = st;
+      }
+    });
+    if (newlyUnlocked) {
+      saveUnlockedStickers();
+      if (notify && typeof showMascot === "function") {
+        showMascot("happy", `Stiker baru: ${newlyUnlocked.name}!`);
+      }
+    }
+  }
 
   const THEMES = [
     { id: "storybook", label: "Buku Cerita", emoji: "📖", minStars: 0 },
@@ -4574,7 +4666,7 @@
     profileNameInput: document.getElementById("profile-name-input"),
     profileSaveBtn: document.getElementById("profile-save-btn"),
 
-    rewardsOpenBtn: document.getElementById("rewards-open-btn"),
+    rewardsOpenBtn: document.getElementById("rewards-open-btn") || dom.starCounter,
     rewardsModal: document.getElementById("rewards-modal"),
     rewardsCloseBtn: document.getElementById("rewards-close-btn"),
     rewardsBackdrop: document.querySelector("[data-rewards-close]"),
@@ -4583,6 +4675,15 @@
     themeGrid: document.getElementById("theme-grid"),
     certCanvas: document.getElementById("certificate-canvas"),
     certDownloadBtn: document.getElementById("cert-download-btn"),
+
+    parentGateModal: document.getElementById("parent-gate-modal"),
+    parentGateCloseBtn: document.getElementById("parent-gate-close-btn"),
+    parentGateBackdrop: document.querySelector("[data-gate-close]"),
+    parentGateQuestion: document.getElementById("parent-gate-question"),
+    parentGateOptions: document.getElementById("parent-gate-options"),
+    parentGateFeedback: document.getElementById("parent-gate-feedback"),
+    parentGateHoldBtn: document.getElementById("parent-gate-hold-btn"),
+    parentGateHoldFill: document.getElementById("parent-gate-hold-fill"),
 
     parentOpenBtn: document.getElementById("parent-open-btn"),
     parentModal: document.getElementById("parent-modal"),
@@ -4713,18 +4814,31 @@
 
   function openRewardsModal() {
     if (!p10Dom.rewardsModal) return;
-    const unlockedCount = STICKERS.filter((s) => state.stars >= s.stars).length;
+    syncUnlockedStickers(false);
+    const unlockedCount = STICKERS.filter(
+      (s) => unlockedStickerIds.has(s.id) || state.stars >= s.stars
+    ).length;
     if (p10Dom.rewardsSummary) {
-      p10Dom.rewardsSummary.textContent = `Kamu punya ⭐ ${state.stars} bintang • ${unlockedCount}/${STICKERS.length} stiker terbuka!`;
+      p10Dom.rewardsSummary.textContent = `Kamu punya ⭐ ${state.stars} bintang • ${unlockedCount}/${STICKERS.length} stiker harta karun terbuka!`;
     }
 
     if (p10Dom.stickerGrid) {
       p10Dom.stickerGrid.innerHTML = "";
       STICKERS.forEach((st) => {
-        const unlocked = state.stars >= st.stars;
+        const unlocked = unlockedStickerIds.has(st.id) || state.stars >= st.stars;
         const card = document.createElement("div");
-        card.className = `sticker-card ${unlocked ? "is-unlocked" : "is-locked"}`;
-        card.innerHTML = `<span class="sticker-emoji">${st.emoji}</span><span class="sticker-label">${unlocked ? "Terbuka!" : st.label}</span>`;
+        card.className = `sticker-card sticker-badge ${unlocked ? "is-unlocked" : "is-locked"}`;
+        if (unlocked) {
+          card.style.background = st.bg;
+          card.style.borderColor = st.border;
+        }
+        card.innerHTML = `
+          <span class="sticker-medal" aria-hidden="true">
+            <span class="sticker-emoji">${unlocked ? st.emoji : "🔒"}</span>
+          </span>
+          <span class="sticker-name">${st.name}</span>
+          <span class="sticker-label">${unlocked ? "Terbuka!" : `⭐ ${st.stars}`}</span>
+        `;
         p10Dom.stickerGrid.appendChild(card);
       });
     }
@@ -4840,7 +4954,111 @@
     });
   }
 
-  if (p10Dom.parentOpenBtn) p10Dom.parentOpenBtn.addEventListener("click", openParentModal);
+  let gateHoldTimerId = null;
+  let gateRetryTimerId = null;
+
+  function cancelGateHold() {
+    if (gateHoldTimerId !== null) {
+      window.clearTimeout(gateHoldTimerId);
+      gateHoldTimerId = null;
+    }
+    if (p10Dom.parentGateHoldFill) {
+      p10Dom.parentGateHoldFill.style.transition = "width 120ms ease";
+      p10Dom.parentGateHoldFill.style.width = "0%";
+    }
+  }
+
+  function closeParentGate() {
+    cancelGateHold();
+    if (gateRetryTimerId !== null) {
+      window.clearTimeout(gateRetryTimerId);
+      gateRetryTimerId = null;
+    }
+    if (p10Dom.parentGateModal) {
+      p10Dom.parentGateModal.hidden = true;
+    }
+  }
+
+  function renderParentGateQuestion() {
+    if (!p10Dom.parentGateQuestion || !p10Dom.parentGateOptions) return;
+    const a = 2 + Math.floor(Math.random() * 6);
+    const b = 2 + Math.floor(Math.random() * 6);
+    const ans = a + b;
+    p10Dom.parentGateQuestion.textContent = `${a} + ${b} = ?`;
+    if (p10Dom.parentGateFeedback) p10Dom.parentGateFeedback.textContent = "";
+
+    const choiceSet = new Set([ans]);
+    while (choiceSet.size < 4) {
+      const offset = (Math.floor(Math.random() * 5) - 2) || 3;
+      const cand = ans + offset;
+      if (cand > 0 && cand !== ans) choiceSet.add(cand);
+    }
+    const choices = shuffleArray(Array.from(choiceSet));
+
+    p10Dom.parentGateOptions.innerHTML = "";
+    choices.forEach((num) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gate-opt-btn";
+      btn.textContent = String(num);
+      btn.addEventListener("click", () => {
+        if (num === ans) {
+          closeParentGate();
+          audio.playTing();
+          openParentModal();
+        } else {
+          audio.playBoing();
+          if (p10Dom.parentGateFeedback) {
+            p10Dom.parentGateFeedback.textContent = "Ups, coba hitung lagi ya!";
+          }
+          if (gateRetryTimerId !== null) window.clearTimeout(gateRetryTimerId);
+          gateRetryTimerId = window.setTimeout(() => {
+            gateRetryTimerId = null;
+            renderParentGateQuestion();
+          }, 500);
+        }
+      });
+      p10Dom.parentGateOptions.appendChild(btn);
+    });
+  }
+
+  function openParentGate() {
+    if (!p10Dom.parentGateModal) {
+      openParentModal();
+      return;
+    }
+    cancelGateHold();
+    renderParentGateQuestion();
+    p10Dom.parentGateModal.hidden = false;
+  }
+
+  if (p10Dom.parentGateCloseBtn) p10Dom.parentGateCloseBtn.addEventListener("click", closeParentGate);
+  if (p10Dom.parentGateBackdrop) p10Dom.parentGateBackdrop.addEventListener("click", closeParentGate);
+  if (p10Dom.parentGateHoldBtn) {
+    const startHold = (event) => {
+      if (event.button && event.button !== 0) return;
+      cancelGateHold();
+      if (p10Dom.parentGateHoldFill) {
+        p10Dom.parentGateHoldFill.style.transition = "none";
+        p10Dom.parentGateHoldFill.style.width = "0%";
+        void p10Dom.parentGateHoldFill.offsetWidth;
+        p10Dom.parentGateHoldFill.style.transition = "width 1500ms linear";
+        p10Dom.parentGateHoldFill.style.width = "100%";
+      }
+      gateHoldTimerId = window.setTimeout(() => {
+        gateHoldTimerId = null;
+        closeParentGate();
+        audio.playTing();
+        openParentModal();
+      }, 1500);
+    };
+    p10Dom.parentGateHoldBtn.addEventListener("pointerdown", startHold);
+    p10Dom.parentGateHoldBtn.addEventListener("pointerup", cancelGateHold);
+    p10Dom.parentGateHoldBtn.addEventListener("pointerleave", cancelGateHold);
+    p10Dom.parentGateHoldBtn.addEventListener("pointercancel", cancelGateHold);
+  }
+
+  if (p10Dom.parentOpenBtn) p10Dom.parentOpenBtn.addEventListener("click", openParentGate);
   if (p10Dom.parentCloseBtn) p10Dom.parentCloseBtn.addEventListener("click", () => { p10Dom.parentModal.hidden = true; });
   if (p10Dom.parentBackdrop) p10Dom.parentBackdrop.addEventListener("click", () => { p10Dom.parentModal.hidden = true; });
 
@@ -4874,6 +5092,8 @@
 
   loadProfile();
   loadLetterStats();
+  loadUnlockedStickers();
+  onStarsUpdated = syncUnlockedStickers;
   renderProfilePill();
   loadAllCustomAudio();
   setupHorizontalScrollers();

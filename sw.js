@@ -1,4 +1,4 @@
-const CACHE_NAME = "iqro-play-v1";
+const CACHE_NAME = "iqro-play-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

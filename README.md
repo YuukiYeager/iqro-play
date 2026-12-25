@@ -4,18 +4,15 @@ A lightweight, child-friendly Arabic Hijaiyah & Iqro' learning web app built wit
 
 ## Features
 
-- **Papan Bunyi Kembar (Mode 1):** Explore all 28 Hijaiyah letters in 10 twin-shape families with bouncy pastel cards, inline SVG makhroj zone highlights, child-friendly makhroj tips, **A/B Makhroj Comparator (`⚖️ Bandingkan Kembar`)**, playback speed toggle (`🐇 1.0x` / `🐢 0.78x`), and a smooth scrollbar-free family carousel.
-- **Sulap Titik (Mode 2):** Interactive dot-placement game to practice twin letters (above/below dots) with instant feedback, confetti burst, and star progress.
-- **Kereta Iqro' (Mode 3):** Right-to-left (RTL) 3-car syllable train with randomizer (`🎲 Acak Kereta`), live **Bentuk Sambung (Iqro' 2)** connected-form preview, playful steam whistle, and sequential audio playback.
-- **Tebak Suara (Mode 4):** Ear-training quiz focusing on commonly confused makhroj groups, plus weak-letter drill mode launched from the Parent Dashboard.
-- **Tulis Huruf (Mode 5):** Interactive HTML5 Canvas tracing pad with dotted Arabic guides, 4 pastel crayons, RTL start cue, and star rewards.
-- **Bentuk Sambung (Mode 6):** Iqro' Jilid 2 bridge showing positional Arabic ZWJ forms (**Tunggal**, **Awal**, **Tengah**, **Akhir**), non-connecting **Huruf Pemisah** badges, and an interactive recognition mini-drill.
-- **Main (Mode 7):** Two stress-free mini-games — **🎈 Balon Huruf** (audio reflex pop) and **🃏 Kartu Memori Bunyi** (3×4 3D flip match in *Sama Huruf* & *Sambung* modes).
-- **Harakat & Level Lanjutan Switcher:** Toggle between **Fathah (a)**, **Kasrah (i)**, **Dhommah (u)**, **Nama**, plus unlockable **Tanwin**, **Mad Thabi'i (2×)**, and **Tes Makhroj Sukun**.
-- **Hadiah, Profil & Sertifikat:** Editable child profile (avatar + name), **12-sticker album**, **3 unlockable pastel themes** (*Buku Cerita*, *Taman Mint*, *Bintang Senja*), and a downloadable **Canvas PNG Iqro' Certificate**.
-- **Laporan Orang Tua (`📊`):** 28-letter RTL mastery heatmap (Green ≥80%, Yellow = Perlu Latihan, Grey = Belum Dicoba) with a **`🎯 Latih Huruf yang Masih Sulit`** shortcut.
-- **Studio Qari (`🎙️`):** Browser-based audio auditor & rapid batch recorder with live mic level meter, `IndexedDB` overrides, and a zero-dependency **`.zip` pack exporter** (`js/zip.js`).
-- **Offline PWA:** Installable web app (`manifest.json`) with cache-first Service Worker (`sw.js`) for core assets and `assets/audio/*.mp3`.
+- **4-Tab Child-Friendly Navigation:** Fixed bottom bar on mobile (`< 768px`) and clean top bar on tablet/desktop (`max-width: 1100px`): **Belajar**, **Baca**, **Tulis**, and **Main**.
+- **Belajar (Papan Bunyi & Mode Fokus):** Explore all 28 Hijaiyah letters in 10 twin-shape families across **Fathah (a)**, **Kasrah (i)**, **Dhommah (u)**, and **Nama** (100% real human/Qari recordings, zero robotic TTS fallback). Includes inline SVG makhroj highlights, **A/B Makhroj Comparator (`⚖️ Bandingkan Kembar`)**, and a **`Grid / Fokus`** toggle with large swipeable flashcards.
+- **Baca (`Kereta Iqro'` & `Bentuk Sambung`):** Right-to-left (RTL) 3-car syllable train with randomizer (`🎲 Acak Kereta`), live connected preview, steam whistle, and positional Arabic ZWJ forms (**Tunggal**, **Awal**, **Tengah**, **Akhir**) with recognition mini-drill.
+- **Tulis (`Tulis Huruf`):** Interactive HTML5 Canvas tracing pad with dotted Arabic guides, 4 pastel crayons, RTL start cue, and star rewards.
+- **Main (Mini-Games Hub):** **👂 Tebak Suara** (makhroj ear-training), **✨ Sulap Titik** (dot placement), **🫧 Gelembung Huruf** (glossy bubble pop with active harakat switcher and gentle wobble feedback), and **🃏 Kartu Memori Bunyi** (3×4 3D flip match).
+- **Buku Stiker Harta Karun & Sertifikat:** Tap the ⭐ star pill to open **12 badge-style illustrated stickers** (persisted in `localStorage`), **3 unlockable pastel themes**, editable child profile, and downloadable **Canvas PNG Certificate**.
+- **Maskot Pendamping Interaktif:** Lightweight inline SVG owl mascot that jumps and cheers on correct answers and gently encourages on retries without blocking buttons.
+- **Menu Orang Tua (`🔒` Parent Gate):** Protected by a math challenge or 1.5s hold button, containing the 28-letter mastery heatmap, playback speed toggle (`🐇 1.0x` / `🐢 0.78x`), **Reset Progres**, and **Studio Qari** (`▶ Cek` / `🎙️ Ganti Suara`, rapid batch recorder, `IndexedDB` overrides, and `.zip` exporter).
+- **Offline PWA:** Installable web app (`manifest.json`) with cache-first Service Worker (`sw.js`, `iqro-play-v2`) for core assets and `assets/audio/*.mp3`.
 
 ## Audio Credits
 
