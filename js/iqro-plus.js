@@ -1377,6 +1377,37 @@
     }
   });
 
+  // Lock background page scroll automatically whenever any modal is open
+  const modalIds = ["studio-modal", "profile-modal", "rewards-modal", "parent-gate-modal", "parent-modal", "chest-modal"];
+  function syncModalBodyLock() {
+    const anyOpen = modalIds.some((id) => {
+      const el = document.getElementById(id);
+      return el && !el.hidden;
+    });
+    document.body.classList.toggle("has-modal-open", anyOpen);
+  }
+  const modalObserver = new MutationObserver(syncModalBodyLock);
+  modalIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) modalObserver.observe(el, { attributes: true, attributeFilter: ["hidden"] });
+  });
+  syncModalBodyLock();
+
+  // Translate vertical mouse wheel to smooth horizontal scroll on Studio adv modes
+  const studioAdvRow = document.querySelector(".studio-modes-adv");
+  if (studioAdvRow) {
+    studioAdvRow.addEventListener(
+      "wheel",
+      (event) => {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && studioAdvRow.scrollWidth > studioAdvRow.clientWidth) {
+          event.preventDefault();
+          studioAdvRow.scrollLeft += event.deltaY;
+        }
+      },
+      { passive: false }
+    );
+  }
+
   // Expose hooks to app.js
   window.IqroPlus = {
     autoTrimEnabled,
