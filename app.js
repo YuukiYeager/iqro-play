@@ -15,6 +15,44 @@
     kasrah: { id: "kasrah", mark: "\u0650", vowel: "i" },
     dhommah: { id: "dhommah", mark: "\u064F", vowel: "u" },
     nama: { id: "nama", mark: "", vowel: "" },
+    fathatain: { id: "fathatain", mark: "\u064B", vowel: "an", advanced: true },
+    kasratain: { id: "kasratain", mark: "\u064D", vowel: "in", advanced: true },
+    dhommatain: { id: "dhommatain", mark: "\u064C", vowel: "un", advanced: true },
+    mad_a: { id: "mad_a", mark: "\u064E\u0627", vowel: "aa", advanced: true },
+    mad_i: { id: "mad_i", mark: "\u0650\u064A", vowel: "ii", advanced: true },
+    mad_u: { id: "mad_u", mark: "\u064F\u0648", vowel: "uu", advanced: true },
+    sukun: { id: "sukun", mark: "\u0652", vowel: "", advanced: true },
+  };
+
+  const SUKUN_SOUNDS = {
+    alif: "A'",
+    ba: "Ab",
+    ta: "At",
+    tsa: "Ats",
+    ja: "Aj",
+    ha: "Ah",
+    kho: "Akh",
+    da: "Ad",
+    dza: "Adz",
+    ro: "Ar",
+    za: "Az",
+    sa: "As",
+    sya: "Asy",
+    sho: "Ash",
+    dho: "Adh",
+    tho: "Ath",
+    zho: "Azh",
+    ain: "A‘",
+    gho: "Agh",
+    fa: "Af",
+    qo: "Aq",
+    ka: "Ak",
+    la: "Al",
+    ma: "Am",
+    na: "An",
+    wa: "Aw",
+    ha_besar: "Ah",
+    ya: "Ay",
   };
 
   const LETTER_NAMES = {
@@ -463,6 +501,106 @@
       };
     }
 
+    if (cfg.advanced) {
+      const kasrahSound = letter.sound.replace(/[aoAO]$/, (m) => (m === m.toUpperCase() ? "I" : "i"));
+      const dhommahSound = letter.sound.replace(/[aoAO]$/, (m) => (m === m.toUpperCase() ? "U" : "u"));
+      const kasrahTts = letter.id === "ain" ? "i" : (letter.ttsId || "").replace(/[ao]$/, "i");
+      const dhommahTts = letter.id === "ain" ? "u" : (letter.ttsId || "").replace(/[ao]$/, "u");
+
+      if (cfg.id === "fathatain") {
+        const arabic = letter.id === "alif" ? "أً" : `${rawBase}\u064B`;
+        const ttsId = letter.id === "ain" ? "an" : `${letter.ttsId}n`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${letter.sound}n`,
+          ttsId,
+          harakat: "fathatain",
+          badge: "Tanwin • Fathatain",
+        };
+      }
+      if (cfg.id === "kasratain") {
+        const arabic = letter.id === "alif" ? "إٍ" : `${rawBase}\u064D`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${kasrahSound}n`,
+          ttsId: `${kasrahTts}n`,
+          harakat: "kasratain",
+          badge: "Tanwin • Kasratain",
+        };
+      }
+      if (cfg.id === "dhommatain") {
+        const arabic = letter.id === "alif" ? "أٌ" : `${rawBase}\u064C`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${dhommahSound}n`,
+          ttsId: `${dhommahTts}n`,
+          harakat: "dhommatain",
+          badge: "Tanwin • Dhommatain",
+        };
+      }
+      if (cfg.id === "mad_a") {
+        const arabic = letter.id === "alif" ? "آ" : `${rawBase}\u064Eا`;
+        const tail = (letter.sound.slice(-1) || "a").toLowerCase();
+        const ttsTail = letter.id === "ain" ? "a" : (letter.ttsId || "a").slice(-1);
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${letter.sound}${tail}`,
+          ttsId: letter.id === "ain" ? "aa" : `${letter.ttsId}${ttsTail}`,
+          harakat: "mad_a",
+          badge: "⏱️ Mad Thabi'i (2 harakat)",
+          cardTag: "2×",
+        };
+      }
+      if (cfg.id === "mad_i") {
+        const arabic = letter.id === "alif" ? "إِي" : `${rawBase}\u0650ي`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${kasrahSound}i`,
+          ttsId: `${kasrahTts}i`,
+          harakat: "mad_i",
+          badge: "⏱️ Mad Thabi'i (2 harakat)",
+          cardTag: "2×",
+        };
+      }
+      if (cfg.id === "mad_u") {
+        const arabic = letter.id === "alif" ? "أُو" : `${rawBase}\u064Fو`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${dhommahSound}u`,
+          ttsId: `${dhommahTts}u`,
+          harakat: "mad_u",
+          badge: "⏱️ Mad Thabi'i (2 harakat)",
+          cardTag: "2×",
+        };
+      }
+      if (cfg.id === "sukun") {
+        const arabic = letter.id === "alif" ? "أَءْ" : `أَ${rawBase}\u0652`;
+        const sukunSound = SUKUN_SOUNDS[letter.id] || `A${letter.id}`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: sukunSound,
+          ttsId: sukunSound.replace(/['‘’]/g, "").toLowerCase(),
+          harakat: "sukun",
+          badge: "🎯 Tes Makhroj Sukun",
+          cardTag: "Sukun",
+        };
+      }
+    }
+
     const arabic = letter.arabic.replace(/\u064E/g, cfg.mark);
 
     const speechText =
@@ -805,7 +943,9 @@
           : null;
 
       if (!customUrl && !BUNDLED_MP3_MODES.has(harakat)) {
-        this.onFallbackNotice("Rekaman audio untuk huruf ini belum tersedia.");
+        this.onFallbackNotice(
+          "Mode visual — rekam suara kustom di 🔒 Orang Tua → Audit & Ganti Suara."
+        );
         return Promise.resolve(false);
       }
 
@@ -895,11 +1035,16 @@
       trace: document.getElementById("panel-trace"),
       shapes: document.getElementById("panel-shapes"),
       play: document.getElementById("panel-play"),
+      words: document.getElementById("panel-words"),
+      duel: document.getElementById("panel-duel"),
+      map: document.getElementById("panel-map"),
     },
     backButtons: Array.from(document.querySelectorAll("[data-goto]")),
     familySelector: document.getElementById("family-selector"),
     familyButtons: [],
     harakatButtons: Array.from(document.querySelectorAll(".harakat-pill")),
+    advancedHarakatToggle: document.getElementById("advanced-harakat-toggle"),
+    advancedHarakatRow: document.getElementById("advanced-harakat-row"),
     focusModeToggle: document.getElementById("focus-mode-toggle"),
     focusModeLabel: document.getElementById("focus-mode-label"),
     focusCardView: document.getElementById("focus-card-view"),
@@ -914,6 +1059,7 @@
     bannerArabic: document.getElementById("banner-arabic"),
     bannerSound: document.getElementById("banner-sound"),
     bannerZone: document.getElementById("banner-zone"),
+    bannerExtraBadge: document.getElementById("banner-extra-badge"),
     bannerHint: document.getElementById("banner-hint"),
     bannerMakhroj: document.getElementById("banner-makhroj"),
     makhrojSvg: document.getElementById("makhroj-svg"),
@@ -1071,6 +1217,10 @@
       dom.bannerZone.textContent = zoneLabel;
       dom.bannerZone.hidden = !zoneLabel;
     }
+    if (dom.bannerExtraBadge) {
+      dom.bannerExtraBadge.textContent = formatted.badge || "";
+      dom.bannerExtraBadge.hidden = !formatted.badge;
+    }
     if (dom.makhrojSvg) {
       dom.makhrojSvg.querySelectorAll(".mz-part").forEach((part) => {
         part.classList.toggle("is-active", part.dataset.zone === letter.makhrojZone);
@@ -1108,6 +1258,10 @@
     updateActiveBanner(letter);
     renderFocusCard();
 
+    if (window.IqroPlus && typeof window.IqroPlus.pulseMadMetronome === "function") {
+      window.IqroPlus.pulseMadMetronome(state.harakat);
+    }
+
     // Sound: soft pop + human/Qari MP3 with active harakat
     audio.playPop();
     audio.speakArabic(formatted);
@@ -1121,6 +1275,9 @@
       saveProgress();
       updateStarUI(true);
       updateMasteryUI();
+      if (window.IqroPlus && typeof window.IqroPlus.recordMission === "function") {
+        window.IqroPlus.recordMission("explore");
+      }
       window.setTimeout(() => {
         audio.playChime();
       }, 280);
@@ -1196,6 +1353,13 @@
       badge.setAttribute("aria-hidden", "true");
       badge.textContent = "⭐";
 
+      if (formatted.cardTag) {
+        const tag = document.createElement("span");
+        tag.className = "letter-card-tag";
+        tag.textContent = formatted.cardTag;
+        card.appendChild(tag);
+      }
+
       const arabic = document.createElement("span");
       arabic.className = "letter-arabic";
       arabic.lang = "ar";
@@ -1266,6 +1430,9 @@
     renderFocusCard();
     updateActiveBanner(nextLetter);
     triggerBounce(dom.focusCardBtn);
+    if (window.IqroPlus && typeof window.IqroPlus.pulseMadMetronome === "function") {
+      window.IqroPlus.pulseMadMetronome(state.harakat);
+    }
     audio.playPop();
     audio.speakArabic(getFormattedLetter(nextLetter));
 
@@ -1277,6 +1444,9 @@
       updateMasteryUI();
       renderLetterGrid();
       showMascot("happy");
+      if (window.IqroPlus && typeof window.IqroPlus.recordMission === "function") {
+        window.IqroPlus.recordMission("explore");
+      }
       window.setTimeout(() => {
         audio.playChime();
       }, 280);
@@ -1289,12 +1459,12 @@
 
     if (mode === "board") {
       primary = "belajar";
-    } else if (mode === "train" || mode === "shapes") {
+    } else if (mode === "train" || mode === "shapes" || mode === "words") {
       primary = "baca";
       state.lastBacaMode = mode;
     } else if (mode === "trace") {
       primary = "tulis";
-    } else if (mode === "quiz" || mode === "dots" || mode === "play") {
+    } else if (mode === "quiz" || mode === "dots" || mode === "play" || mode === "duel" || mode === "map") {
       primary = "main";
       if (mode === "play") {
         activeMainSub =
@@ -1357,13 +1527,8 @@
     if (typeof refreshQuizHarakatUI === "function") {
       refreshQuizHarakatUI();
     }
-    if (
-      typeof playState !== "undefined" &&
-      state.activeMode === "play" &&
-      playState.activeGame === "balloon" &&
-      typeof setupBalloonRound === "function"
-    ) {
-      setupBalloonRound(true);
+    if (window.IqroPlus && typeof window.IqroPlus.onHarakatChange === "function") {
+      window.IqroPlus.onHarakatChange(harakatId);
     }
   }
 
@@ -1407,6 +1572,9 @@
     }
     audio.playTing();
     handlePhase2ModeChange(mode);
+    if (window.IqroPlus && typeof window.IqroPlus.onModeChange === "function") {
+      window.IqroPlus.onModeChange(mode);
+    }
     window.requestAnimationFrame(updateAllScrollers);
   }
 
@@ -1492,6 +1660,19 @@
   dom.harakatButtons.forEach((btn) => {
     btn.addEventListener("click", () => switchHarakat(btn.dataset.harakat));
   });
+
+  if (dom.advancedHarakatToggle && dom.advancedHarakatRow) {
+    dom.advancedHarakatToggle.addEventListener("click", () => {
+      const willOpen = dom.advancedHarakatRow.hidden;
+      dom.advancedHarakatRow.hidden = !willOpen;
+      dom.advancedHarakatToggle.classList.toggle("is-active", willOpen);
+      dom.advancedHarakatToggle.setAttribute("aria-expanded", String(willOpen));
+      audio.playTing();
+      if (!willOpen && HARAKAT_CONFIG[state.harakat]?.advanced) {
+        switchHarakat("fathah");
+      }
+    });
+  }
 
   if (dom.focusModeToggle && dom.focusCardView && dom.letterGrid) {
     dom.focusModeToggle.addEventListener("click", () => {
@@ -2125,6 +2306,9 @@
       spawnDotsConfetti();
       audio.playChime();
       showMascot("happy");
+      if (window.IqroPlus && typeof window.IqroPlus.recordMission === "function") {
+        window.IqroPlus.recordMission("correct");
+      }
 
       if (!dotsState.isSolved) {
         dotsState.isSolved = true;
@@ -2718,6 +2902,9 @@
       spawnQuizConfetti();
       audio.playChime();
       showMascot("happy");
+      if (window.IqroPlus && typeof window.IqroPlus.recordMission === "function") {
+        window.IqroPlus.recordMission("correct");
+      }
 
       if (!quizState.isSolved) {
         quizState.isSolved = true;
@@ -2812,8 +2999,10 @@
   const traceState = {
     letterIndex: 0,
     color: "#3E2E20",
+    rainbowHue: 0,
     isDrawing: false,
     hasStrokes: false,
+    strokeCount: 0,
     isSolved: false,
   };
 
@@ -2869,6 +3058,7 @@
       traceDom.label.textContent = `${formatted.arabic} • ${formatted.sound}`;
     }
     traceState.hasStrokes = false;
+    traceState.strokeCount = 0;
     traceState.isSolved = false;
   }
 
@@ -2909,8 +3099,15 @@
       const pt = getTracePoint(e);
       traceState.isDrawing = true;
       traceState.hasStrokes = true;
+      traceState.strokeCount += 1;
+      traceState.lastX = pt.x;
+      traceState.lastY = pt.y;
+      const strokeColor =
+        traceState.color === "rainbow"
+          ? `hsl(${(traceState.rainbowHue = (traceState.rainbowHue + 18) % 360)}, 82%, 52%)`
+          : traceState.color;
       traceCtx.save();
-      traceCtx.strokeStyle = traceState.color;
+      traceCtx.strokeStyle = strokeColor;
       traceCtx.lineWidth = 14;
       traceCtx.lineCap = "round";
       traceCtx.lineJoin = "round";
@@ -2926,15 +3123,24 @@
       if (!traceState.isDrawing) return;
       e.preventDefault();
       const pt = getTracePoint(e);
+      traceState.strokeCount += 1;
+      const strokeColor =
+        traceState.color === "rainbow"
+          ? `hsl(${(traceState.rainbowHue = (traceState.rainbowHue + 6) % 360)}, 82%, 52%)`
+          : traceState.color;
       traceCtx.save();
-      traceCtx.strokeStyle = traceState.color;
+      traceCtx.strokeStyle = strokeColor;
       traceCtx.lineWidth = 14;
       traceCtx.lineCap = "round";
       traceCtx.lineJoin = "round";
       traceCtx.setLineDash([]);
+      traceCtx.beginPath();
+      traceCtx.moveTo(traceState.lastX ?? pt.x, traceState.lastY ?? pt.y);
       traceCtx.lineTo(pt.x, pt.y);
       traceCtx.stroke();
       traceCtx.restore();
+      traceState.lastX = pt.x;
+      traceState.lastY = pt.y;
     });
 
     const endTrace = () => {
@@ -2999,10 +3205,11 @@
 
   if (traceDom.doneBtn) {
     traceDom.doneBtn.addEventListener("click", () => {
-      if (!traceState.hasStrokes) {
+      if (!traceState.hasStrokes || traceState.strokeCount < 5) {
         audio.playBoing();
+        showMascot("encourage", "Yuk tebalkan lagi!");
         if (traceDom.feedback) {
-          traceDom.feedback.textContent = "Yuk coret dan ikuti garis hurufnya dulu!";
+          traceDom.feedback.textContent = "Yuk tebalkan seluruh garis hurufnya dulu ya!";
         }
         return;
       }
@@ -3012,6 +3219,9 @@
       spawnTraceConfetti();
       audio.playChime();
       showMascot("happy");
+      if (window.IqroPlus && typeof window.IqroPlus.recordMission === "function") {
+        window.IqroPlus.recordMission("trace");
+      }
 
       if (!traceState.isSolved) {
         traceState.isSolved = true;
@@ -3026,12 +3236,33 @@
   }
 
   /* ------------------------------------------------------------------------
-     Studio Suara Guru / Orang Tua (IndexedDB Custom Audio Overrides)
+     Studio Suara Guru / Orang Tua (IndexedDB + In-Memory Fallback Overrides)
      ------------------------------------------------------------------------ */
   const STUDIO_DB_NAME = "iqro_play_studio_v1";
   const STUDIO_STORE_NAME = "overrides";
   const customAudioUrls = new Map();
+  const customAudioBlobs = new Map();
   let studioDbPromise = null;
+
+  function getAudioExtensionFromMime(mimeType) {
+    const t = String(mimeType || "").toLowerCase();
+    if (t.includes("mp4") || t.includes("m4a") || t.includes("aac")) return "m4a";
+    if (t.includes("ogg")) return "ogg";
+    return "webm";
+  }
+
+  function recordToBlob(val) {
+    if (!val) return null;
+    if (val instanceof Blob) return val;
+    if (typeof val === "object" && val.buffer) {
+      try {
+        return new Blob([val.buffer], { type: val.type || "audio/webm" });
+      } catch (_err) {
+        return null;
+      }
+    }
+    return null;
+  }
 
   function openStudioDb() {
     if (studioDbPromise) return studioDbPromise;
@@ -3071,10 +3302,12 @@
         req.onsuccess = (event) => {
           const cursor = event.target.result;
           if (cursor) {
-            if (cursor.value instanceof Blob) {
+            const blob = recordToBlob(cursor.value);
+            if (blob && blob.size > 0) {
+              customAudioBlobs.set(cursor.key, blob);
               const oldUrl = customAudioUrls.get(cursor.key);
               if (oldUrl) URL.revokeObjectURL(oldUrl);
-              customAudioUrls.set(cursor.key, URL.createObjectURL(cursor.value));
+              customAudioUrls.set(cursor.key, URL.createObjectURL(blob));
             }
             cursor.continue();
           } else {
@@ -3092,36 +3325,62 @@
   }
 
   async function saveCustomAudio(key, blob) {
+    if (!blob || blob.size === 0) {
+      throw new Error("Rekaman kosong.");
+    }
+    let processedBlob = blob;
+    if (
+      typeof window.IqroTrimAudio === "function" &&
+      window.IqroPlus &&
+      window.IqroPlus.autoTrimEnabled !== false
+    ) {
+      try {
+        processedBlob = await window.IqroTrimAudio(blob);
+      } catch (_err) {
+        processedBlob = blob;
+      }
+    }
+    // Read ArrayBuffer BEFORE opening IndexedDB transaction (Safari/WebKit-safe)
+    const buffer = await processedBlob.arrayBuffer();
+    const type = processedBlob.type || "audio/webm";
+    const safeBlob = new Blob([buffer], { type });
+
+    // Always update in-memory cache so playback/export works immediately
+    customAudioBlobs.set(key, safeBlob);
+    const oldUrl = customAudioUrls.get(key);
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    customAudioUrls.set(key, URL.createObjectURL(safeBlob));
+    if (typeof updateStudioExportButton === "function") {
+      updateStudioExportButton();
+    }
+
     const db = await openStudioDb();
-    if (!db) throw new Error("IndexedDB tidak tersedia di browser ini.");
-    return new Promise((resolve, reject) => {
+    if (!db) {
+      return { persisted: false };
+    }
+    return new Promise((resolve) => {
       try {
         const tx = db.transaction(STUDIO_STORE_NAME, "readwrite");
-        tx.objectStore(STUDIO_STORE_NAME).put(blob, key);
-        tx.oncomplete = () => {
-          const oldUrl = customAudioUrls.get(key);
-          if (oldUrl) URL.revokeObjectURL(oldUrl);
-          customAudioUrls.set(key, URL.createObjectURL(blob));
-          if (typeof updateStudioExportButton === "function") {
-            updateStudioExportButton();
-          }
-          resolve();
-        };
-        tx.onerror = () => reject(tx.error || new Error("Gagal menyimpan rekaman."));
-      } catch (err) {
-        reject(err);
+        tx.objectStore(STUDIO_STORE_NAME).put({ buffer, type }, key);
+        tx.oncomplete = () => resolve({ persisted: true });
+        tx.onerror = () => resolve({ persisted: false });
+        tx.onabort = () => resolve({ persisted: false });
+      } catch (_err) {
+        resolve({ persisted: false });
       }
     });
   }
 
   async function getCustomAudioBlob(key) {
+    const mem = customAudioBlobs.get(key);
+    if (mem) return mem;
     const db = await openStudioDb();
     if (!db) return null;
     return new Promise((resolve) => {
       try {
         const tx = db.transaction(STUDIO_STORE_NAME, "readonly");
         const req = tx.objectStore(STUDIO_STORE_NAME).get(key);
-        req.onsuccess = () => resolve(req.result instanceof Blob ? req.result : null);
+        req.onsuccess = () => resolve(recordToBlob(req.result));
         req.onerror = () => resolve(null);
       } catch (_err) {
         resolve(null);
@@ -3130,12 +3389,13 @@
   }
 
   async function deleteCustomAudio(key) {
-    const db = await openStudioDb();
+    customAudioBlobs.delete(key);
     const oldUrl = customAudioUrls.get(key);
     if (oldUrl) {
       URL.revokeObjectURL(oldUrl);
       customAudioUrls.delete(key);
     }
+    const db = await openStudioDb();
     if (!db) {
       if (typeof updateStudioExportButton === "function") {
         updateStudioExportButton();
@@ -3161,26 +3421,30 @@
 
   async function getAllCustomAudioEntries() {
     const db = await openStudioDb();
-    if (!db) return [];
+    if (!db) {
+      return Array.from(customAudioBlobs.entries()).map(([key, blob]) => ({ key, blob }));
+    }
     return new Promise((resolve) => {
-      const items = [];
+      const merged = new Map(customAudioBlobs);
       try {
         const tx = db.transaction(STUDIO_STORE_NAME, "readonly");
         const req = tx.objectStore(STUDIO_STORE_NAME).openCursor();
         req.onsuccess = (event) => {
           const cursor = event.target.result;
           if (cursor) {
-            if (cursor.value instanceof Blob) {
-              items.push({ key: String(cursor.key), blob: cursor.value });
+            const blob = recordToBlob(cursor.value);
+            if (blob && blob.size > 0 && !merged.has(String(cursor.key))) {
+              merged.set(String(cursor.key), blob);
             }
             cursor.continue();
           } else {
-            resolve(items);
+            resolve(Array.from(merged.entries()).map(([key, blob]) => ({ key, blob })));
           }
         };
-        req.onerror = () => resolve(items);
+        req.onerror = () =>
+          resolve(Array.from(merged.entries()).map(([key, blob]) => ({ key, blob })));
       } catch (_err) {
-        resolve(items);
+        resolve(Array.from(merged.entries()).map(([key, blob]) => ({ key, blob })));
       }
     });
   }
@@ -3506,6 +3770,13 @@
     if (studioState.recordingKey === key) {
       studioState.cancelRecording = false;
       if (studioState.mediaRecorder && studioState.mediaRecorder.state !== "inactive") {
+        try {
+          if (typeof studioState.mediaRecorder.requestData === "function") {
+            studioState.mediaRecorder.requestData();
+          }
+        } catch (_err) {
+          // Ignore browsers that reject requestData on stop
+        }
         studioState.mediaRecorder.stop();
       }
       return;
@@ -3529,11 +3800,16 @@
       const stream = await ensureStudioStream();
       startMicMeter(stream);
 
-      const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-        ? "audio/webm;codecs=opus"
-        : MediaRecorder.isTypeSupported("audio/webm")
-        ? "audio/webm"
-        : "";
+      const mimeCandidates = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4",
+        "audio/ogg;codecs=opus",
+      ];
+      const mimeType =
+        typeof MediaRecorder.isTypeSupported === "function"
+          ? mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || ""
+          : "";
       const recorder = mimeType
         ? new MediaRecorder(stream, { mimeType })
         : new MediaRecorder(stream);
@@ -3554,7 +3830,7 @@
         const wasCancelled = studioState.cancelRecording;
         const shouldAdvance = studioState.rapidMode && !wasCancelled;
         const currentIdx = letterIdx;
-        const blobType = recorder.mimeType || "audio/webm";
+        const blobType = recorder.mimeType || mimeType || "audio/webm";
         const blob = new Blob(studioState.chunks, { type: blobType });
 
         studioState.mediaRecorder = null;
@@ -3562,13 +3838,23 @@
         studioState.recordingIndex = -1;
         studioState.chunks = [];
 
-        if (!wasCancelled && blob.size > 0) {
-          try {
-            await saveCustomAudio(key, blob);
-            setStudioStatus(`Rekaman kustom untuk ${letter.sound} (${studioState.mode}) tersimpan!`);
-            audio.playPop();
-          } catch (_err) {
-            setStudioStatus("Gagal menyimpan rekaman ke IndexedDB.", true);
+        if (!wasCancelled) {
+          if (blob.size === 0) {
+            setStudioStatus("Rekaman terlalu singkat — coba bicara 1 detik lalu tekan Stop.", true);
+          } else {
+            try {
+              const result = await saveCustomAudio(key, blob);
+              if (result && result.persisted === false) {
+                setStudioStatus(
+                  `Suara ${letter.sound} (${studioState.mode}) tersimpan untuk sesi ini (penyimpanan browser dibatasi).`
+                );
+              } else {
+                setStudioStatus(`Rekaman kustom untuk ${letter.sound} (${studioState.mode}) tersimpan!`);
+              }
+              audio.playPop();
+            } catch (_err) {
+              setStudioStatus("Gagal menyimpan rekaman. Coba ulangi lagi.", true);
+            }
           }
         }
 
@@ -3604,7 +3890,11 @@
         renderStudioList();
       };
 
-      recorder.start();
+      try {
+        recorder.start(250);
+      } catch (_err) {
+        recorder.start();
+      }
       setStudioStatus(`Sedang merekam ${letter.sound} (${studioState.mode})... tekan Stop jika selesai.`);
       renderStudioList();
     } catch (_err) {
@@ -3691,11 +3981,23 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `${baseLetter.id}.webm`;
+        const ext = getAudioExtensionFromMime(blob.type);
+        link.download = `${baseLetter.id}.${ext}`;
         document.body.appendChild(link);
         link.click();
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      const uploadBtn = document.createElement("button");
+      uploadBtn.type = "button";
+      uploadBtn.className = "studio-btn";
+      uploadBtn.textContent = "📁 Unggah";
+      uploadBtn.title = "Unggah file audio (MP3/M4A/WAV/OGG)";
+      uploadBtn.addEventListener("click", () => {
+        if (window.IqroPlus && typeof window.IqroPlus.triggerSingleUpload === "function") {
+          window.IqroPlus.triggerSingleUpload(key, formatted.sound);
+        }
       });
 
       const resetBtn = document.createElement("button");
@@ -3710,7 +4012,7 @@
         renderStudioList();
       });
 
-      actions.append(playBtn, recBtn, dlBtn, resetBtn);
+      actions.append(playBtn, recBtn, uploadBtn, dlBtn, resetBtn);
       row.append(info, actions);
       fragment.appendChild(row);
     });
@@ -3776,8 +4078,9 @@
         const entries = [];
         for (const item of stored) {
           const buf = await item.blob.arrayBuffer();
+          const ext = getAudioExtensionFromMime(item.blob.type);
           entries.push({
-            name: `assets/audio/${item.key}.webm`,
+            name: `assets/audio/${item.key}.${ext}`,
             data: new Uint8Array(buf),
           });
         }
@@ -3988,6 +4291,9 @@
           spawnShapesConfetti();
           audio.playChime();
           showMascot("happy");
+          if (window.IqroPlus && typeof window.IqroPlus.recordMission === "function") {
+            window.IqroPlus.recordMission("correct");
+          }
           if (shapesDom.drillFeedback) {
             shapesDom.drillFeedback.textContent = `Hebat! Itu adalah bentuk ${posLabels[pos].toLowerCase()} dari huruf ${cName}!`;
           }
@@ -4213,6 +4519,9 @@
           audio.playChime();
           spawnPlayConfetti(playDom.balloonConfetti);
           showMascot("happy");
+          if (window.IqroPlus && typeof window.IqroPlus.recordMission === "function") {
+            window.IqroPlus.recordMission("correct");
+          }
           state.stars += 1;
           saveProgress();
           updateStarUI(true);
@@ -4403,6 +4712,9 @@
       } else {
         audio.playChime();
         showMascot("happy");
+        if (window.IqroPlus && typeof window.IqroPlus.recordMission === "function") {
+          window.IqroPlus.recordMission("correct");
+        }
         if (playDom.memoryStatus) {
           playDom.memoryStatus.textContent = `Pasangan ditemukan: ${playState.memoryMatchedCount}/6`;
         }
@@ -4573,13 +4885,17 @@
       if (notify && typeof showMascot === "function") {
         showMascot("happy", `Stiker baru: ${newlyUnlocked.name}!`);
       }
+      if (notify && window.IqroPlus && typeof window.IqroPlus.queueTreasureChest === "function") {
+        window.IqroPlus.queueTreasureChest(newlyUnlocked);
+      }
     }
   }
 
   const THEMES = [
     { id: "storybook", label: "Buku Cerita", emoji: "📖", minStars: 0 },
     { id: "mint", label: "Taman Mint", emoji: "🌿", minStars: 5 },
-    { id: "lavender", label: "Bintang Senja", emoji: "🌙", minStars: 12 },
+    { id: "lavender", label: "Bintang Senja", emoji: "🌅", minStars: 12 },
+    { id: "night", label: "Ngaji Malam", emoji: "🌙", minStars: 0 },
   ];
 
   const profileState = { avatar: "🧒", name: "Bintang", theme: "storybook" };
@@ -5089,6 +5405,69 @@
       navigator.serviceWorker.register("sw.js").catch(() => {});
     });
   }
+
+  window.IqroApp = {
+    state,
+    audio,
+    FAMILIES,
+    LETTER_NAMES,
+    STICKERS,
+    THEMES,
+    profileState,
+    getLetterStats: () => letterStats,
+    setLetterStats: (next) => {
+      letterStats = next && typeof next === "object" ? next : {};
+      saveLetterStats();
+    },
+    getUnlockedStickers: () => unlockedStickerIds,
+    setUnlockedStickers: (ids) => {
+      unlockedStickerIds = new Set(Array.isArray(ids) ? ids : []);
+      saveUnlockedStickers();
+    },
+    getAllLetters,
+    getAllOrderedLetters,
+    findLetterById,
+    getFormattedLetter,
+    getActiveFamily,
+    switchFamily,
+    switchMode,
+    switchHarakat,
+    updateActiveBanner,
+    renderLetterGrid,
+    renderFocusCard,
+    renderFamilySelectors,
+    renderTrainCars,
+    renderTrainFamilyBar,
+    syncTrainFamilyUI,
+    getTrainSummaryText,
+    trainState,
+    p2Dom,
+    traceState,
+    traceDom,
+    allTraceLetters,
+    saveProgress,
+    saveProfile,
+    applyTheme,
+    renderProfilePill,
+    updateStarUI,
+    updateMasteryUI,
+    showMascot,
+    spawnPlayConfetti,
+    saveCustomAudio,
+    renderStudioList,
+    setStudioStatus,
+    updateStudioExportButton,
+    openParentGate,
+    openParentModal,
+    openRewardsModal,
+    getWeakLetterIds,
+    shuffleArray,
+    STORAGE_KEY,
+    PROFILE_KEY,
+    STATS_KEY,
+    STICKERS_KEY,
+    dom,
+  };
 
   loadProfile();
   loadLetterStats();

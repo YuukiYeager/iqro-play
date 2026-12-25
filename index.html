@@ -138,6 +138,10 @@
           <span class="sub-tab-icon" aria-hidden="true">🧩</span>
           <span>Bentuk Sambung</span>
         </button>
+        <button class="sub-tab-btn" type="button" role="tab" aria-selected="false" data-submode="words">
+          <span class="sub-tab-icon" aria-hidden="true">📚</span>
+          <span>Kata Iqro'</span>
+        </button>
       </div>
 
       <!-- Sub-navigation for Main (Mini-Games Hub) -->
@@ -157,6 +161,14 @@
         <button class="sub-tab-btn" type="button" role="tab" aria-selected="false" data-submode="memory">
           <span class="sub-tab-icon" aria-hidden="true">🃏</span>
           <span>Kartu Memori</span>
+        </button>
+        <button class="sub-tab-btn" type="button" role="tab" aria-selected="false" data-submode="duel">
+          <span class="sub-tab-icon" aria-hidden="true">⚔️</span>
+          <span>Duel 2P</span>
+        </button>
+        <button class="sub-tab-btn" type="button" role="tab" aria-selected="false" data-submode="map">
+          <span class="sub-tab-icon" aria-hidden="true">🗺️</span>
+          <span>Peta Iqro'</span>
         </button>
       </div>
 
@@ -180,6 +192,18 @@
           </div>
         </div>
 
+        <!-- Daily Mission & Streak Bar -->
+        <div id="daily-mission-bar" class="mission-bar">
+          <button id="mission-toggle-btn" class="mission-toggle-btn" type="button" aria-expanded="false" aria-controls="mission-drawer">
+            <span id="streak-badge" class="streak-badge">🔥 1 Hari</span>
+            <span id="mission-summary" class="mission-summary">Misi Hari Ini: 0/3</span>
+            <span class="mission-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="mission-drawer" class="mission-drawer" hidden>
+            <div id="mission-list" class="mission-list"></div>
+          </div>
+        </div>
+
         <div class="harakat-block">
           <div class="harakat-primary-row">
             <div class="harakat-switcher" role="group" aria-label="Pilih harakat">
@@ -188,18 +212,49 @@
               <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="dhommah">Dhommah (u)</button>
               <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="nama">Nama</button>
             </div>
-            <button
-              id="focus-mode-toggle"
-              class="focus-mode-btn"
-              type="button"
-              aria-pressed="false"
-              aria-label="Ubah tampilan antara Grid dan Fokus 1 Huruf"
-            >
-              <span class="seg-opt seg-grid is-active" data-seg="grid">Grid</span>
-              <span class="seg-sep" aria-hidden="true">/</span>
-              <span class="seg-opt seg-focus" data-seg="focus">Fokus</span>
-              <span id="focus-mode-label" class="sr-only">Fokus 1 Huruf</span>
-            </button>
+            <div class="harakat-tools-row">
+              <button
+                id="focus-mode-toggle"
+                class="focus-mode-btn"
+                type="button"
+                aria-pressed="false"
+                aria-label="Ubah tampilan antara Grid dan Fokus 1 Huruf"
+              >
+                <span class="seg-opt seg-grid is-active" data-seg="grid">Grid</span>
+                <span class="seg-sep" aria-hidden="true">/</span>
+                <span class="seg-opt seg-focus" data-seg="focus">Fokus</span>
+                <span id="focus-mode-label" class="sr-only">Fokus 1 Huruf</span>
+              </button>
+              <button
+                id="advanced-harakat-toggle"
+                class="advanced-harakat-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="advanced-harakat-row"
+              >
+                <span class="btn-icon" aria-hidden="true">⭐</span>
+                <span>Lanjutan</span>
+              </button>
+              <button
+                id="karaoke-toggle"
+                class="karaoke-btn"
+                type="button"
+                aria-pressed="false"
+                title="Putar otomatis 28 huruf Alif sampai Ya"
+              >
+                <span class="btn-icon" aria-hidden="true">🎵</span>
+                <span id="karaoke-label">Alif–Ya</span>
+              </button>
+            </div>
+          </div>
+          <div id="advanced-harakat-row" class="harakat-advanced-row" role="group" aria-label="Harakat level lanjutan (visual dan suara kustom)" hidden>
+            <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="fathatain">Fathatain (an)</button>
+            <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="kasratain">Kasratain (in)</button>
+            <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="dhommatain">Dhommatain (un)</button>
+            <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="mad_a">Mad A (2×)</button>
+            <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="mad_i">Mad I (2×)</button>
+            <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="mad_u">Mad U (2×)</button>
+            <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="sukun">Sukun (أَبْ)</button>
           </div>
         </div>
 
@@ -253,16 +308,26 @@
               <div class="banner-top-row">
                 <strong id="banner-sound" class="banner-sound">Dibaca: A</strong>
                 <span id="banner-zone" class="banner-zone">Rongga Mulut</span>
+                <span id="banner-extra-badge" class="banner-extra-badge" hidden></span>
+                <span id="mad-metronome" class="mad-metronome" aria-label="2 ketukan panjang" hidden>
+                  <i class="mad-beat"></i><i class="mad-beat"></i>
+                </span>
               </div>
               <span id="banner-hint" class="banner-hint">Ketuk kartu huruf untuk mendengar!</span>
               <span id="banner-makhroj" class="banner-makhroj">🗣️ Buka mulut rileks, suara keluar bersih dari tenggorokan bawah</span>
             </div>
           </div>
 
-          <button id="replay-btn" class="replay-btn" type="button">
-            <span class="replay-icon" aria-hidden="true">🔁</span>
-            <span>Ulangi Suara</span>
-          </button>
+          <div class="replay-actions-row">
+            <button id="replay-btn" class="replay-btn" type="button">
+              <span class="replay-icon" aria-hidden="true">🔊</span>
+              <span>Ulangi Suara</span>
+            </button>
+            <button id="mimic-btn" class="mimic-btn" type="button" aria-label="Tirukan dan dengar suaramu sendiri">
+              <span class="btn-icon" aria-hidden="true">🎤</span>
+              <span id="mimic-label">Tirukan</span>
+            </button>
+          </div>
         </div>
 
         <div class="compare-panel">
@@ -397,6 +462,19 @@
             >
               🔀 Acak: Keluarga Aktif
             </button>
+            <button
+              id="train-dictate-toggle"
+              class="train-dictate-toggle"
+              type="button"
+              aria-pressed="false"
+            >
+              🎧 Mode Dikte
+            </button>
+          </div>
+
+          <div id="train-dictate-bar" class="train-dictate-bar" hidden>
+            <button id="train-dictate-listen" class="train-dictate-btn" type="button">🔊 Dengar Soal</button>
+            <button id="train-dictate-check" class="train-dictate-btn is-check" type="button">✅ Cek Kereta</button>
           </div>
 
           <div
@@ -574,6 +652,7 @@
         <div id="trace-canvas-wrap" class="trace-canvas-wrap">
           <div id="trace-confetti" class="dots-confetti" aria-hidden="true"></div>
           <span class="trace-rtl-hint" aria-hidden="true">⬅️ Mulai dari kanan</span>
+          <span id="trace-guide-dot" class="trace-guide-dot" aria-hidden="true" hidden></span>
           <canvas
             id="trace-canvas"
             class="trace-canvas"
@@ -592,14 +671,21 @@
           <button class="trace-color-btn" type="button" data-color="#2E86C1" style="--swatch:#2E86C1" aria-label="Biru langit" aria-pressed="false"></button>
           <button class="trace-color-btn" type="button" data-color="#28A977" style="--swatch:#28A977" aria-label="Hijau mint" aria-pressed="false"></button>
           <button class="trace-color-btn" type="button" data-color="#E66442" style="--swatch:#E66442" aria-label="Oranye koral" aria-pressed="false"></button>
+          <button class="trace-color-btn trace-rainbow-swatch" type="button" data-color="rainbow" aria-label="Kuas pelangi" aria-pressed="false">🌈</button>
         </div>
 
         <div class="trace-actions">
           <button id="trace-clear-btn" class="trace-clear-btn" type="button">
             <span>🧹 Hapus</span>
           </button>
+          <button id="trace-demo-btn" class="trace-demo-btn" type="button">
+            <span>✨ Contoh</span>
+          </button>
           <button id="trace-listen-btn" class="trace-listen-btn" type="button">
             <span>🔊 Dengar</span>
+          </button>
+          <button id="trace-save-btn" class="trace-save-btn" type="button">
+            <span>💾 Simpan</span>
           </button>
           <button id="trace-done-btn" class="trace-done-btn" type="button">
             <span>✅ Selesai!</span>
@@ -774,6 +860,79 @@
           </div>
         </div>
       </section>
+
+      <!-- Kata Iqro' (Real Word Practice in Baca tab) -->
+      <section id="panel-words" class="mode-panel" role="tabpanel" hidden>
+        <div class="words-header">
+          <div class="title-group">
+            <h2 class="train-title">📚 Latihan Kata Iqro'</h2>
+            <p class="train-subtitle">Ketuk tiap suku kata dari kanan ke kiri, lalu baca utuh!</p>
+          </div>
+          <div class="words-cats" role="group" aria-label="Pilih jenis kata">
+            <button class="words-cat-btn is-active" type="button" data-word-cat="all" aria-pressed="true">Semua</button>
+            <button class="words-cat-btn" type="button" data-word-cat="two" aria-pressed="false">2 Huruf</button>
+            <button class="words-cat-btn" type="button" data-word-cat="three" aria-pressed="false">3 Huruf</button>
+            <button class="words-cat-btn" type="button" data-word-cat="mixed" aria-pressed="false">Campur</button>
+          </div>
+        </div>
+
+        <div class="words-stage">
+          <div id="words-joined" class="words-joined" lang="ar" dir="rtl">بَتَ</div>
+          <div id="words-latin" class="words-latin">Ba - Ta</div>
+          <div id="words-meaning" class="words-meaning">Latihan sambung Iqro' 2</div>
+          <div id="words-syllables" class="words-syllables" dir="rtl" aria-label="Suku kata dari kanan ke kiri"></div>
+        </div>
+
+        <div class="words-actions">
+          <button id="words-play-btn" class="train-play-btn" type="button">🔊 Baca Semua</button>
+          <button id="words-next-btn" class="train-random-btn" type="button">🎲 Kata Lain</button>
+        </div>
+      </section>
+
+      <!-- Duel 2 Pemain (Parent/Sibling Split Screen) -->
+      <section id="panel-duel" class="mode-panel" role="tabpanel" hidden>
+        <div class="duel-toolbar">
+          <h2 class="train-title">⚔️ Duel 2 Pemain</h2>
+          <div class="duel-toolbar-btns">
+            <button id="duel-flip-toggle" class="train-pool-toggle" type="button" aria-pressed="true">🔄 Putar Atas</button>
+            <button id="duel-reset-btn" class="train-pool-toggle" type="button">↺ Ulangi</button>
+          </div>
+        </div>
+
+        <div class="duel-arena">
+          <div id="duel-p1" class="duel-side duel-p1 is-flipped">
+            <div class="duel-side-head">
+              <span class="duel-player-name">Pemain 1</span>
+              <span id="duel-score-1" class="duel-score">0 / 5</span>
+            </div>
+            <div id="duel-choices-1" class="duel-choices"></div>
+          </div>
+
+          <div class="duel-mid">
+            <button id="duel-listen-btn" class="duel-listen-btn" type="button">🔊 Dengar</button>
+            <span id="duel-status" class="duel-status">Siapa paling cepat? Target 5 poin!</span>
+          </div>
+
+          <div id="duel-p2" class="duel-side duel-p2">
+            <div class="duel-side-head">
+              <span class="duel-player-name">Pemain 2</span>
+              <span id="duel-score-2" class="duel-score">0 / 5</span>
+            </div>
+            <div id="duel-choices-2" class="duel-choices"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Peta Petualangan Iqro' -->
+      <section id="panel-map" class="mode-panel" role="tabpanel" hidden>
+        <div class="map-header">
+          <div class="title-group">
+            <h2 class="train-title">🗺️ Peta Petualangan Iqro'</h2>
+            <p id="map-progress-summary" class="train-subtitle">Kumpulkan bintang di setiap pos keluarga huruf!</p>
+          </div>
+        </div>
+        <div id="map-grid" class="map-grid"></div>
+      </section>
     </main>
   </div>
 
@@ -796,13 +955,31 @@
         <button class="studio-mode-btn" type="button" data-studio-mode="dhommah" aria-pressed="false">Dhommah</button>
       </div>
 
+      <div class="studio-modes-adv" role="group" aria-label="Kategori audio level lanjutan">
+        <button class="studio-mode-btn" type="button" data-studio-mode="fathatain" aria-pressed="false">Fathatain</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="kasratain" aria-pressed="false">Kasratain</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="dhommatain" aria-pressed="false">Dhommatain</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="mad_a" aria-pressed="false">Mad A</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="mad_i" aria-pressed="false">Mad I</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="mad_u" aria-pressed="false">Mad U</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="sukun" aria-pressed="false">Sukun</button>
+      </div>
+
       <div class="studio-toolbar">
         <button id="studio-rapid-toggle" class="studio-rapid-btn" type="button" aria-pressed="false">
           ⚡ Rekam Cepat: Mati
         </button>
-        <button id="studio-export-zip-btn" class="studio-export-btn" type="button" disabled>
-          📦 Ekspor Paket Audio (.zip)
+        <button id="studio-trim-toggle" class="studio-rapid-btn is-active" type="button" aria-pressed="true">
+          ✂️ Auto-Trim: Aktif
         </button>
+        <button id="studio-import-zip-btn" class="studio-import-btn" type="button">
+          📥 Impor (.zip)
+        </button>
+        <button id="studio-export-zip-btn" class="studio-export-btn" type="button" disabled>
+          📦 Ekspor (.zip)
+        </button>
+        <input id="studio-import-zip-input" type="file" accept=".zip,application/zip" hidden>
+        <input id="studio-upload-single-input" type="file" accept="audio/*" hidden>
       </div>
 
       <div id="studio-meter-wrap" class="studio-meter-wrap" aria-hidden="true">
@@ -830,6 +1007,11 @@
           <p class="studio-subtitle">Pilih avatar lucu dan tulis namamu untuk sertifikat Iqro'!</p>
         </div>
         <button id="profile-close-btn" class="studio-close-btn" type="button" aria-label="Tutup Profil">✕</button>
+      </div>
+
+      <div class="profile-multi-section">
+        <div id="profile-switcher-list" class="profile-switcher-list" role="group" aria-label="Pilih profil anak"></div>
+        <button id="profile-add-btn" class="profile-add-btn" type="button">+ Tambah Profil Anak</button>
       </div>
 
       <div id="profile-avatar-grid" class="profile-avatar-grid" role="group" aria-label="Pilih avatar"></div>
@@ -861,6 +1043,11 @@
         <section class="rewards-section">
           <h3 class="rewards-section-title">💎 Koleksi 12 Stiker Harta Karun</h3>
           <div id="sticker-grid" class="sticker-grid"></div>
+        </section>
+
+        <section class="rewards-section">
+          <h3 class="rewards-section-title">🦉 Aksesoris Maskot</h3>
+          <div id="mascot-acc-grid" class="mascot-acc-grid"></div>
         </section>
 
         <section class="rewards-section">
@@ -971,6 +1158,27 @@
 
         <div id="parent-summary" class="parent-summary"></div>
 
+        <section class="parent-extras-section" aria-label="Pengingat, Laporan, dan Cadangan">
+          <div class="screentime-row">
+            <label for="screentime-select" class="screentime-label">⏰ Istirahat Mata:</label>
+            <select id="screentime-select" class="screentime-select">
+              <option value="0">Mati</option>
+              <option value="10">10 Menit</option>
+              <option value="15">15 Menit</option>
+              <option value="20">20 Menit</option>
+            </select>
+            <span id="screentime-status" class="screentime-status"></span>
+          </div>
+          <div class="parent-extras-grid">
+            <button id="parent-report-png-btn" class="parent-extra-btn" type="button">📤 Kartu Laporan (PNG)</button>
+            <button id="parent-backup-btn" class="parent-extra-btn" type="button">💾 Backup (.json)</button>
+            <button id="parent-restore-btn" class="parent-extra-btn" type="button">📥 Pulihkan (.json)</button>
+            <button id="fullscreen-toggle-btn" class="parent-extra-btn" type="button">⛶ Layar Penuh</button>
+            <button id="pwa-install-btn" class="parent-extra-btn is-install" type="button" hidden>📲 Pasang Aplikasi</button>
+            <input id="parent-restore-input" type="file" accept=".json,application/json" hidden>
+          </div>
+        </section>
+
         <div class="heatmap-legend" aria-label="Legenda warna penguasaan">
           <span class="legend-chip legend-mastered">🟢 Lancar (≥80%)</span>
           <span class="legend-chip legend-practice">🟡 Perlu Latihan</span>
@@ -1024,10 +1232,62 @@
       <!-- Feet -->
       <ellipse cx="32" cy="70" rx="5.5" ry="3" fill="#FF8C42" stroke="#9C3F0B" stroke-width="1.5"/>
       <ellipse cx="48" cy="70" rx="5.5" ry="3" fill="#FF8C42" stroke="#9C3F0B" stroke-width="1.5"/>
+      <!-- Unlockable Mascot Accessories -->
+      <g id="mascot-acc-peci" class="mascot-acc" hidden>
+        <path d="M23 23 L26 11 Q40 8 54 11 L57 23 Q40 20 23 23 Z" fill="#2A2A2A" stroke="#111" stroke-width="1.5"/>
+        <path d="M26 14 Q40 11 54 14" fill="none" stroke="#F0B849" stroke-width="1.5"/>
+      </g>
+      <g id="mascot-acc-glasses" class="mascot-acc" hidden>
+        <circle cx="31" cy="37" r="10.2" fill="none" stroke="#2E86C1" stroke-width="2.6"/>
+        <circle cx="49" cy="37" r="10.2" fill="none" stroke="#2E86C1" stroke-width="2.6"/>
+        <line x1="41" y1="37" x2="39" y2="37" stroke="#2E86C1" stroke-width="2.6"/>
+      </g>
+      <g id="mascot-acc-ribbon" class="mascot-acc" hidden>
+        <path d="M31 59 L40 62 L49 59 L47 67 L40 64 L33 67 Z" fill="#FF7B9C" stroke="#B83B5E" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="40" cy="62" r="2.6" fill="#FFD166"/>
+      </g>
+      <g id="mascot-acc-crown" class="mascot-acc" hidden>
+        <path d="M25 22 L28 9 L35 16 L40 6 L45 16 L52 9 L55 22 Z" fill="#FFD23F" stroke="#A66A00" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="40" cy="17" r="2" fill="#FF5D5D"/>
+      </g>
     </svg>
+  </div>
+
+  <!-- Floating Treasure Chest Unlock Alert -->
+  <button id="chest-alert-btn" class="chest-alert-btn" type="button" hidden>
+    🎁 Buka Peti Stiker!
+  </button>
+
+  <!-- Interactive Treasure Chest Modal -->
+  <div id="chest-modal" class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="chest-title" hidden>
+    <div class="studio-backdrop" data-chest-close="true"></div>
+    <div class="studio-dialog chest-dialog">
+      <div id="chest-confetti" class="dots-confetti" aria-hidden="true"></div>
+      <h2 id="chest-title" class="studio-title">🎁 Peti Harta Karun!</h2>
+      <p id="chest-subtitle" class="studio-subtitle">Ketuk peti untuk membuka stiker barumu!</p>
+      <button id="chest-box-btn" class="chest-box-btn" type="button" aria-label="Ketuk untuk membuka peti">
+        <span id="chest-box-emoji" class="chest-box-emoji">🧰</span>
+      </button>
+      <div id="chest-reveal" class="chest-reveal" hidden>
+        <span id="chest-reveal-emoji" class="chest-reveal-emoji">⭐</span>
+        <strong id="chest-reveal-name" class="chest-reveal-name">Bintang Emas</strong>
+      </div>
+      <button id="chest-close-btn" class="rewards-primary-btn" type="button">Mantap!</button>
+    </div>
+  </div>
+
+  <!-- Gentle Screen-Time Rest Overlay -->
+  <div id="sleep-overlay" class="sleep-overlay" role="dialog" aria-modal="true" aria-labelledby="sleep-title" hidden>
+    <div class="sleep-card">
+      <div class="sleep-emoji" aria-hidden="true">😴🦉🌙</div>
+      <h2 id="sleep-title" class="sleep-title">Waktunya Istirahat Mata!</h2>
+      <p class="sleep-desc">MasyaAllah, hari ini sudah hebat sekali belajarnya. Yuk istirahat sebentar dan lanjut besok ya!</p>
+      <button id="sleep-unlock-btn" class="rewards-primary-btn" type="button">🔒 Buka (Orang Tua)</button>
+    </div>
   </div>
 
   <script src="js/zip.js"></script>
   <script src="app.js"></script>
+  <script src="js/iqro-plus.js"></script>
 </body>
 </html>

@@ -121,5 +121,78 @@
     return new Blob([createZipBytes(entries)], { type: "application/zip" });
   }
 
-  return { createZipBytes, createZipBlob };
+  function decodeUtf8(bytes) {
+    if (typeof TextDecoder !== "undefined") {
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+    return Buffer.from(bytes).toString("utf8");
+  }
+
+  async function parseZipBuffer(input) {
+    const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+
+    let eocdOffset = -1;
+    const minOffset = Math.max(0, bytes.length - 65558);
+    for (let i = bytes.length - 22; i >= minOffset; i -= 1) {
+      if (dv.getUint32(i, true) === 0x06054b50) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset < 0) {
+      throw new Error("File ZIP tidak valid (EOCD tidak ditemukan).");
+    }
+
+    const totalEntries = dv.getUint16(eocdOffset + 10, true);
+    let cdOffset = dv.getUint32(eocdOffset + 16, true);
+    const results = [];
+
+    for (let i = 0; i < totalEntries; i += 1) {
+      if (cdOffset + 46 > bytes.length || dv.getUint32(cdOffset, true) !== 0x02014b50) {
+        break;
+      }
+      const method = dv.getUint16(cdOffset + 10, true);
+      const compSize = dv.getUint32(cdOffset + 20, true);
+      const nameLen = dv.getUint16(cdOffset + 28, true);
+      const extraLen = dv.getUint16(cdOffset + 30, true);
+      const commentLen = dv.getUint16(cdOffset + 32, true);
+      const localHeaderOffset = dv.getUint32(cdOffset + 42, true);
+
+      const nameBytes = bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen);
+      const name = decodeUtf8(nameBytes).replace(/\\/g, "/");
+      cdOffset += 46 + nameLen + extraLen + commentLen;
+
+      if (!name || name.endsWith("/")) continue;
+      if (localHeaderOffset + 30 > bytes.length || dv.getUint32(localHeaderOffset, true) !== 0x04034b50) {
+        continue;
+      }
+
+      const lNameLen = dv.getUint16(localHeaderOffset + 26, true);
+      const lExtraLen = dv.getUint16(localHeaderOffset + 28, true);
+      const dataStart = localHeaderOffset + 30 + lNameLen + lExtraLen;
+      const dataEnd = dataStart + compSize;
+      if (dataEnd > bytes.length) continue;
+
+      const rawSlice = bytes.subarray(dataStart, dataEnd);
+      if (method === 0) {
+        results.push({ name, data: rawSlice.slice() });
+      } else if (method === 8 && typeof DecompressionStream !== "undefined") {
+        try {
+          const ds = new DecompressionStream("deflate-raw");
+          const writer = ds.writable.getWriter();
+          writer.write(rawSlice);
+          writer.close();
+          const outBuf = await new Response(ds.readable).arrayBuffer();
+          results.push({ name, data: new Uint8Array(outBuf) });
+        } catch (_err) {
+          // Skip unsupported/corrupt compressed entry
+        }
+      }
+    }
+
+    return results;
+  }
+
+  return { createZipBytes, createZipBlob, parseZipBuffer, crc32 };
 });
