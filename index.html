@@ -211,9 +211,6 @@
             <span class="mission-chevron" aria-hidden="true">▾</span>
           </button>
           <div id="mission-drawer" class="mission-drawer" hidden>
-            <p id="streak-explain" class="streak-explain">
-              🔥 <strong>Api Semangat:</strong> Nyala api bertambah tiap hari kamu belajar! Selesaikan 3 misi di bawah untuk bonus <strong>+3⭐</strong>.
-            </p>
             <div id="mission-list" class="mission-list"></div>
           </div>
         </div>
@@ -1360,148 +1357,22 @@
       </div>
 
       <div class="makhroj-3d-scroll">
+        <div class="makhroj-3d-toolbar" role="group" aria-label="Pilih sudut pandang 3D">
+          <button class="m3d-view-btn is-active" type="button" data-m3d-view="inside">🔬 Dalam</button>
+          <button class="m3d-view-btn" type="button" data-m3d-view="outside">👁️ Luar</button>
+          <button class="m3d-view-btn" type="button" data-m3d-view="top">🔝 Atas</button>
+          <button id="m3d-xray-btn" class="m3d-view-btn is-active" type="button" aria-pressed="true">✨ X-Ray</button>
+        </div>
+
         <div class="makhroj-3d-stage">
-          <div class="makhroj-3d-tilt" id="makhroj-3d-tilt">
-            <svg
-              id="mouth-3d-svg"
-              class="mouth-3d-svg"
-              viewBox="0 0 340 260"
-              role="img"
-              aria-label="Diagram penampang mulut 3D untuk makhroj huruf Hijaiyah"
-            >
-              <defs>
-                <linearGradient id="m3d-skin" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FFEAD2"/>
-                  <stop offset="65%" stop-color="#FAD2AC"/>
-                  <stop offset="100%" stop-color="#E7B385"/>
-                </linearGradient>
-                <radialGradient id="m3d-cavity" cx="48%" cy="46%" r="55%">
-                  <stop offset="0%" stop-color="#8C2F39"/>
-                  <stop offset="70%" stop-color="#621B26"/>
-                  <stop offset="100%" stop-color="#3E0F17"/>
-                </radialGradient>
-                <linearGradient id="m3d-tongue" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FF9494"/>
-                  <stop offset="55%" stop-color="#EE6B73"/>
-                  <stop offset="100%" stop-color="#C94552"/>
-                </linearGradient>
-                <linearGradient id="m3d-tooth" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FFFFFF"/>
-                  <stop offset="100%" stop-color="#E6EDF2"/>
-                </linearGradient>
-                <radialGradient id="m3d-nasal" cx="50%" cy="50%" r="55%">
-                  <stop offset="0%" stop-color="#FFB9A6" stop-opacity="0.9"/>
-                  <stop offset="100%" stop-color="#D97C6C" stop-opacity="0.7"/>
-                </radialGradient>
-                <filter id="m3d-glow" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="3.2" result="blur"/>
-                  <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-                <filter id="m3d-shadow" x="-15%" y="-15%" width="130%" height="130%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5E3A1C" flood-opacity="0.22"/>
-                </filter>
-              </defs>
-
-              <!-- 3D Head Profile Cross-Section (Right-facing mouth so lips are on the right!) -->
-              <path
-                d="M72 246 V176 C68 92 98 30 184 26 C242 24 274 52 284 96 L310 124 C314 130 310 138 300 140 L294 146 L298 158 C301 168 295 178 282 182 L284 198 C282 222 256 238 214 242 L208 250 H72 Z"
-                fill="url(#m3d-skin)"
-                stroke="#B48256"
-                stroke-width="3"
-                stroke-linejoin="round"
-                filter="url(#m3d-shadow)"
-              />
-
-              <!-- Oral + Pharynx Cavity Depth -->
-              <path
-                d="M116 242 V164 C114 114 142 86 196 86 C244 86 276 112 286 146 C276 178 242 192 188 192 C164 192 152 204 150 242 Z"
-                fill="url(#m3d-cavity)"
-              />
-
-              <!-- Nasal Cavity (Khaisyum) -->
-              <path
-                id="m3d-nasal"
-                class="m3d-organ"
-                data-organ="nasal"
-                d="M142 74 C168 48 232 48 264 78 C272 86 266 96 248 96 C214 96 174 96 146 86 C138 83 136 79 142 74 Z"
-                fill="url(#m3d-nasal)"
-                stroke="#B85D50"
-                stroke-width="2"
-              />
-
-              <!-- Throat 3 Zones -->
-              <ellipse id="m3d-throat-top" class="m3d-organ" data-organ="throat-top" cx="128" cy="144" rx="16" ry="15" fill="rgba(255,190,140,0.28)" stroke="#E3A173" stroke-width="1.8"/>
-              <ellipse id="m3d-throat-mid" class="m3d-organ" data-organ="throat-mid" cx="128" cy="182" rx="16" ry="16" fill="rgba(255,190,140,0.28)" stroke="#E3A173" stroke-width="1.8"/>
-              <ellipse id="m3d-throat-low" class="m3d-organ" data-organ="throat-low" cx="131" cy="222" rx="16" ry="16" fill="rgba(255,190,140,0.28)" stroke="#E3A173" stroke-width="1.8"/>
-
-              <!-- Hard & Soft Palate (Langit-langit + Anak Tekak) -->
-              <path
-                id="m3d-palate"
-                class="m3d-organ"
-                data-organ="palate"
-                d="M140 120 C158 94 218 88 264 114 L256 124 C216 104 168 108 150 132 Z"
-                fill="#F7A7A0"
-                stroke="#B55353"
-                stroke-width="1.8"
-              />
-
-              <!-- Upper Molars (Gigi Geraham Atas) -->
-              <g id="m3d-molars" class="m3d-organ" data-organ="molars">
-                <rect x="206" y="116" width="17" height="16" rx="5" fill="url(#m3d-tooth)" stroke="#9BB0C1" stroke-width="1.8"/>
-                <rect x="225" y="118" width="17" height="16" rx="5" fill="url(#m3d-tooth)" stroke="#9BB0C1" stroke-width="1.8"/>
-                <line x1="214" y1="120" x2="214" y2="128" stroke="#C5D5E0" stroke-width="1.4"/>
-                <line x1="233" y1="122" x2="233" y2="130" stroke="#C5D5E0" stroke-width="1.4"/>
-              </g>
-
-              <!-- Upper Front Incisors (Gigi Seri Atas) -->
-              <g id="m3d-upper-incisors" class="m3d-organ" data-organ="upper-incisors">
-                <path d="M258 119 H274 V139 Q266 143 258 139 Z" fill="url(#m3d-tooth)" stroke="#9BB0C1" stroke-width="2"/>
-                <path d="M274 121 H284 V138 Q279 141 274 138 Z" fill="url(#m3d-tooth)" stroke="#9BB0C1" stroke-width="2"/>
-              </g>
-
-              <!-- Lower Front Incisors (Gigi Seri Bawah) -->
-              <g id="m3d-lower-incisors" class="m3d-organ" data-organ="lower-incisors">
-                <path d="M258 164 Q266 160 274 164 V181 H258 Z" fill="url(#m3d-tooth)" stroke="#9BB0C1" stroke-width="2"/>
-                <path d="M274 166 Q279 163 283 166 V181 H274 Z" fill="url(#m3d-tooth)" stroke="#9BB0C1" stroke-width="2"/>
-              </g>
-
-              <!-- 3D Tongue Base Body -->
-              <path
-                d="M150 186 C158 152 198 142 252 152 C264 155 266 168 250 174 C220 184 186 188 150 186 Z"
-                fill="url(#m3d-tongue)"
-                stroke="#A83240"
-                stroke-width="2"
-                filter="url(#m3d-shadow)"
-              />
-              <!-- Tongue Interactive Regions -->
-              <ellipse id="m3d-tongue-back" class="m3d-organ" data-organ="tongue-back" cx="168" cy="166" rx="18" ry="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
-              <ellipse id="m3d-tongue-mid" class="m3d-organ" data-organ="tongue-mid" cx="206" cy="156" rx="19" ry="11" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
-              <ellipse id="m3d-tongue-side" class="m3d-organ" data-organ="tongue-side" cx="222" cy="171" rx="18" ry="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
-              <ellipse id="m3d-tongue-tip" class="m3d-organ" data-organ="tongue-tip" cx="247" cy="160" rx="15" ry="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
-
-              <!-- Upper & Lower Lips (Dua Bibir) -->
-              <g id="m3d-lips" class="m3d-organ" data-organ="lips">
-                <path d="M283 122 C298 122 302 136 286 142 C280 137 280 128 283 122 Z" fill="#F27A7D" stroke="#A63A46" stroke-width="2"/>
-                <path d="M283 160 C298 162 300 178 282 182 C278 175 279 166 283 160 Z" fill="#F27A7D" stroke="#A63A46" stroke-width="2"/>
-              </g>
-
-              <!-- Callout Labels -->
-              <g class="m3d-labels" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="700" fill="#5A422E">
-                <text x="196" y="42" text-anchor="middle">Rongga Hidung</text>
-                <text x="192" y="80" text-anchor="middle">Langit-langit</text>
-                <text x="216" y="110" text-anchor="middle">Geraham</text>
-                <text x="302" y="106" text-anchor="middle">Gigi Seri Atas</text>
-                <text x="314" y="153" text-anchor="middle">Bibir</text>
-                <text x="302" y="198" text-anchor="middle">Gigi Bawah</text>
-                <text x="104" y="147" text-anchor="end">Tenggorokan Atas</text>
-                <text x="104" y="185" text-anchor="end">Tenggorokan Tengah</text>
-                <text x="104" y="225" text-anchor="end">Tenggorokan Bawah</text>
-              </g>
-            </svg>
-          </div>
+          <canvas
+            id="mouth-3d-canvas"
+            class="mouth-3d-canvas"
+            width="520"
+            height="340"
+            aria-label="Model 3D interaktif mulut luar dan dalam — geser untuk memutar"
+          ></canvas>
+          <span class="m3d-drag-hint" aria-hidden="true">↔ Geser untuk putar 3D</span>
         </div>
 
         <div class="makhroj-detail-card">
