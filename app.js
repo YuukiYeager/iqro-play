@@ -12,6 +12,46 @@
     fathah: { id: "fathah", mark: "\u064E", vowel: "a" },
     kasrah: { id: "kasrah", mark: "\u0650", vowel: "i" },
     dhommah: { id: "dhommah", mark: "\u064F", vowel: "u" },
+    nama: { id: "nama", mark: "", vowel: "" },
+  };
+
+  const LETTER_NAMES = {
+    alif: "Alif",
+    ba: "Ba'",
+    ta: "Ta'",
+    tsa: "Tsa'",
+    ja: "Jim",
+    ha: "Ha'",
+    kho: "Kho'",
+    da: "Dal",
+    dza: "Dzal",
+    ro: "Ro'",
+    za: "Zai",
+    sa: "Sin",
+    sya: "Syin",
+    sho: "Shod",
+    dho: "Dhod",
+    tho: "Tho'",
+    zho: "Zho'",
+    ain: "'Ain",
+    gho: "Ghoin",
+    fa: "Fa'",
+    qo: "Qof",
+    ka: "Kaf",
+    la: "Lam",
+    ma: "Mim",
+    na: "Nun",
+    wa: "Waw",
+    ha_besar: "Ha",
+    ya: "Ya'",
+  };
+
+  const MAKHROJ_ZONE_LABELS = {
+    halq: "Tenggorokan",
+    lisan: "Lidah",
+    syafatan: "Bibir",
+    jauf: "Rongga Mulut",
+    khaisyum: "Hidung / Bibir",
   };
 
   const FAMILIES = {
@@ -27,6 +67,7 @@
           sound: "A",
           ttsId: "a",
           clue: "Berdiri lurus seperti tiang",
+          makhrojZone: "jauf",
           makhrojTip: "Buka mulut rileks, suara keluar bersih dari tenggorokan bawah",
           theme: "theme-honey",
         },
@@ -37,6 +78,7 @@
           sound: "Ba",
           ttsId: "ba",
           clue: "Perahu, 1 titik di bawah",
+          makhrojZone: "syafatan",
           makhrojTip: "Rapatkan kedua bibir lalu lepas dengan lembut",
           theme: "theme-sky",
         },
@@ -47,6 +89,7 @@
           sound: "Ta",
           ttsId: "ta",
           clue: "Perahu, 2 titik di atas",
+          makhrojZone: "lisan",
           makhrojTip: "Ujung lidah sentuh pangkal gigi atas, sedikit hembusan",
           theme: "theme-mint",
         },
@@ -57,6 +100,7 @@
           sound: "Tsa",
           ttsId: "sa",
           clue: "Perahu, 3 titik di atas",
+          makhrojZone: "lisan",
           makhrojTip: "Ujung lidah mengintip sedikit di antara gigi",
           theme: "theme-peach",
         },
@@ -74,6 +118,7 @@
           sound: "Ja",
           ttsId: "ja",
           clue: "Perut bulat, 1 titik di dalam",
+          makhrojZone: "lisan",
           makhrojTip: "Tengah lidah menempel ke langit-langit tengah",
           theme: "theme-honey",
         },
@@ -84,6 +129,7 @@
           sound: "Ha",
           ttsId: "ha",
           clue: "Perut bulat, tanpa titik",
+          makhrojZone: "halq",
           makhrojTip: "Napas bersih dari tengah tenggorokan",
           theme: "theme-sky",
         },
@@ -94,6 +140,7 @@
           sound: "Kho",
           ttsId: "kho",
           clue: "Perut bulat, 1 titik di atas",
+          makhrojZone: "halq",
           makhrojTip: "Dari tenggorokan atas, bunyi seperti mendengkur halus",
           theme: "theme-mint",
         },
@@ -111,6 +158,7 @@
           sound: "Da",
           ttsId: "da",
           clue: "Melengkung kecil, tanpa titik",
+          makhrojZone: "lisan",
           makhrojTip: "Ujung lidah mantap di pangkal gigi atas, tanpa desis",
           theme: "theme-honey",
         },
@@ -121,6 +169,7 @@
           sound: "Dza",
           ttsId: "za",
           clue: "Melengkung kecil, 1 titik di atas",
+          makhrojZone: "lisan",
           makhrojTip: "Ujung lidah di antara gigi, suara bergetar lembut",
           theme: "theme-sky",
         },
@@ -138,6 +187,7 @@
           sound: "Ro",
           ttsId: "ro",
           clue: "Seperti sabit, tanpa titik",
+          makhrojZone: "lisan",
           makhrojTip: "Ujung lidah bergetar sekali di gusi atas",
           theme: "theme-mint",
         },
@@ -148,6 +198,7 @@
           sound: "Za",
           ttsId: "za",
           clue: "Seperti sabit, 1 titik di atas",
+          makhrojZone: "lisan",
           makhrojTip: "Ujung lidah dekat gigi bawah, mendengung seperti lebah",
           theme: "theme-peach",
         },
@@ -165,6 +216,7 @@
           sound: "Sa",
           ttsId: "sa",
           clue: "Gigi ombak, tanpa titik",
+          makhrojZone: "lisan",
           makhrojTip: "Desis halus dari ujung lidah di belakang gigi bawah",
           theme: "theme-honey",
         },
@@ -175,6 +227,7 @@
           sound: "Sya",
           ttsId: "sya",
           clue: "Gigi ombak, 3 titik di atas",
+          makhrojZone: "lisan",
           makhrojTip: "Udara menyebar di tengah lidah seperti bunyi 'sy'",
           theme: "theme-sky",
         },
@@ -192,6 +245,7 @@
           sound: "Sho",
           ttsId: "so",
           clue: "Bentuk bulat lonjong, tanpa titik",
+          makhrojZone: "lisan",
           makhrojTip: "Desis tebal dengan pangkal lidah terangkat",
           theme: "theme-mint",
         },
@@ -202,6 +256,7 @@
           sound: "Dho",
           ttsId: "do",
           clue: "Bentuk bulat lonjong, 1 titik di atas",
+          makhrojZone: "lisan",
           makhrojTip: "Sisi lidah menekan geraham atas dengan suara tebal",
           theme: "theme-peach",
         },
@@ -219,6 +274,7 @@
           sound: "Tho",
           ttsId: "to",
           clue: "Ada tiang di atas, tanpa titik",
+          makhrojZone: "lisan",
           makhrojTip: "Pangkal lidah terangkat, bunyi 'to' yang tebal dan mantap",
           theme: "theme-honey",
         },
@@ -229,6 +285,7 @@
           sound: "Zho",
           ttsId: "zo",
           clue: "Ada tiang di atas, 1 titik di atas",
+          makhrojZone: "lisan",
           makhrojTip: "Ujung lidah di antara gigi dengan suara tebal",
           theme: "theme-sky",
         },
@@ -246,6 +303,7 @@
           sound: "‘A",
           ttsId: "ain",
           clue: "Dua lengkung, tanpa titik",
+          makhrojZone: "halq",
           makhrojTip: "Tekan lembut dari tengah tenggorokan",
           theme: "theme-mint",
         },
@@ -256,6 +314,7 @@
           sound: "Gho",
           ttsId: "go",
           clue: "Dua lengkung, 1 titik di atas",
+          makhrojZone: "halq",
           makhrojTip: "Dari tenggorokan atas, seperti berkumur halus",
           theme: "theme-peach",
         },
@@ -273,6 +332,7 @@
           sound: "Fa",
           ttsId: "fa",
           clue: "Kepala bulat, 1 titik di atas",
+          makhrojZone: "syafatan",
           makhrojTip: "Gigi atas menyentuh lembut bibir bawah bagian dalam",
           theme: "theme-honey",
         },
@@ -283,6 +343,7 @@
           sound: "Qo",
           ttsId: "ko",
           clue: "Kepala bulat, 2 titik di atas",
+          makhrojZone: "lisan",
           makhrojTip: "Bunyi tebal dari pangkal lidah",
           theme: "theme-sky",
         },
@@ -300,6 +361,7 @@
           sound: "Ka",
           ttsId: "ka",
           clue: "Huruf Kaf, tanpa titik",
+          makhrojZone: "lisan",
           makhrojTip: "Pangkal lidah sentuh langit-langit agak depan, ringan",
           theme: "theme-honey",
         },
@@ -310,6 +372,7 @@
           sound: "La",
           ttsId: "la",
           clue: "Seperti kail pancing",
+          makhrojZone: "lisan",
           makhrojTip: "Tepi lidah menyentuh gusi atas depan dengan lembut",
           theme: "theme-sky",
         },
@@ -320,6 +383,7 @@
           sound: "Ma",
           ttsId: "ma",
           clue: "Bulat kecil dengan ekor",
+          makhrojZone: "khaisyum",
           makhrojTip: "Rapatkan kedua bibir, suara mendengung ke hidung",
           theme: "theme-mint",
         },
@@ -330,6 +394,7 @@
           sound: "Na",
           ttsId: "na",
           clue: "Mangkuk, 1 titik di atas",
+          makhrojZone: "khaisyum",
           makhrojTip: "Ujung lidah sentuh gusi atas, suara mengalir ke hidung",
           theme: "theme-peach",
         },
@@ -340,6 +405,7 @@
           sound: "Wa",
           ttsId: "wa",
           clue: "Kepala bulat berekor",
+          makhrojZone: "syafatan",
           makhrojTip: "Bulatkan kedua bibir seperti meniup lembut",
           theme: "theme-honey",
         },
@@ -350,6 +416,7 @@
           sound: "Ha",
           ttsId: "ha",
           clue: "Huruf Ha lembut",
+          makhrojZone: "halq",
           makhrojTip: "Hembusan hangat dari pangkal tenggorokan bawah",
           theme: "theme-sky",
         },
@@ -360,6 +427,7 @@
           sound: "Ya",
           ttsId: "ya",
           clue: "2 titik di bawah",
+          makhrojZone: "lisan",
           makhrojTip: "Tengah lidah sedikit naik ke langit-langit mulut",
           theme: "theme-mint",
         },
@@ -379,6 +447,20 @@
   function getFormattedLetter(letter, harakatId = state.harakat) {
     if (!letter) return null;
     const cfg = HARAKAT_CONFIG[harakatId] || HARAKAT_CONFIG.fathah;
+
+    if (cfg.id === "nama") {
+      const arabic = letter.arabic.replace(/[\u064E\u0650\u064F]/g, "");
+      const letterName = LETTER_NAMES[letter.id] || letter.sound;
+      return {
+        ...letter,
+        arabic,
+        speechText: arabic,
+        sound: letterName,
+        ttsId: (letterName || letter.ttsId || "").replace(/['‘’]/g, "").toLowerCase(),
+        harakat: "nama",
+      };
+    }
+
     const arabic = letter.arabic.replace(/\u064E/g, cfg.mark);
 
     const speechText =
@@ -809,7 +891,11 @@
         return this.speakWithSpeechFallback(formattedLetter);
       }
 
-      const src = `assets/audio/${harakat}/${formattedLetter.id}.mp3`;
+      const src =
+        typeof getCustomAudioUrl === "function" &&
+        getCustomAudioUrl(`${harakat}/${formattedLetter.id}`)
+          ? getCustomAudioUrl(`${harakat}/${formattedLetter.id}`)
+          : `assets/audio/${harakat}/${formattedLetter.id}.mp3`;
 
       return new Promise((resolve) => {
         let settled = false;
@@ -885,6 +971,7 @@
       dots: document.getElementById("panel-dots"),
       train: document.getElementById("panel-train"),
       quiz: document.getElementById("panel-quiz"),
+      trace: document.getElementById("panel-trace"),
     },
     backButtons: Array.from(document.querySelectorAll("[data-goto]")),
     familySelector: document.getElementById("family-selector"),
@@ -893,8 +980,10 @@
     letterGrid: document.getElementById("letter-grid"),
     bannerArabic: document.getElementById("banner-arabic"),
     bannerSound: document.getElementById("banner-sound"),
+    bannerZone: document.getElementById("banner-zone"),
     bannerHint: document.getElementById("banner-hint"),
     bannerMakhroj: document.getElementById("banner-makhroj"),
+    makhrojSvg: document.getElementById("makhroj-svg"),
     replayBtn: document.getElementById("replay-btn"),
     starCounter: document.getElementById("star-counter"),
     starText: document.getElementById("star-text"),
@@ -996,8 +1085,21 @@
     if (!letter) return;
     const formatted = getFormattedLetter(letter);
     dom.bannerArabic.textContent = formatted.arabic;
-    dom.bannerSound.textContent = `Dibaca: ${formatted.sound}`;
+    dom.bannerSound.textContent =
+      state.harakat === "nama"
+        ? `Nama huruf: ${formatted.sound}`
+        : `Dibaca: ${formatted.sound}`;
     dom.bannerHint.textContent = letter.clue;
+    if (dom.bannerZone) {
+      const zoneLabel = MAKHROJ_ZONE_LABELS[letter.makhrojZone] || "";
+      dom.bannerZone.textContent = zoneLabel;
+      dom.bannerZone.hidden = !zoneLabel;
+    }
+    if (dom.makhrojSvg) {
+      dom.makhrojSvg.querySelectorAll(".mz-part").forEach((part) => {
+        part.classList.toggle("is-active", part.dataset.zone === letter.makhrojZone);
+      });
+    }
     if (dom.bannerMakhroj) {
       dom.bannerMakhroj.textContent = `🗣️ ${letter.makhrojTip || ""}`;
       dom.bannerMakhroj.hidden = !letter.makhrojTip;
@@ -1881,6 +1983,10 @@
         carEl.setAttribute("aria-label", `Gerbong ${idx + 1} (${positions[idx]}), kosong`);
       }
     });
+
+    if (typeof updateTrainJoinPreview === "function") {
+      updateTrainJoinPreview();
+    }
   }
 
   function renderTrainPalette() {
@@ -2393,11 +2499,654 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Phase 6: Connected Form Preview (Mode 3) & Mode 5 (Tulis Huruf Canvas)
+     ------------------------------------------------------------------------ */
+  const trainJoinDom = {
+    toggle: document.getElementById("train-join-toggle"),
+    box: document.getElementById("train-join-box"),
+    word: document.getElementById("train-join-word"),
+    play: document.getElementById("train-join-play"),
+  };
+
+  let trainJoinVisible = true;
+
+  function updateTrainJoinPreview() {
+    if (!trainJoinDom.word) return;
+    const filled = trainState.cars.filter(Boolean).map((l) => getFormattedLetter(l).arabic);
+    trainJoinDom.word.textContent = filled.length > 0 ? filled.join("") : "—";
+  }
+
+  if (trainJoinDom.toggle && trainJoinDom.box) {
+    trainJoinDom.toggle.addEventListener("click", () => {
+      trainJoinVisible = !trainJoinVisible;
+      trainJoinDom.box.hidden = !trainJoinVisible;
+      trainJoinDom.toggle.setAttribute("aria-expanded", String(trainJoinVisible));
+      trainJoinDom.toggle.textContent = trainJoinVisible ? "Sembunyikan" : "Tampilkan";
+      audio.playTing();
+    });
+  }
+
+  if (trainJoinDom.play) {
+    trainJoinDom.play.addEventListener("click", () => {
+      playAllTrainCars();
+    });
+  }
+
+  // Mode 5: Tulis Huruf
+  const allTraceLetters = getAllLetters();
+  const traceState = {
+    letterIndex: 0,
+    color: "#3E2E20",
+    isDrawing: false,
+    hasStrokes: false,
+    isSolved: false,
+  };
+
+  const traceDom = {
+    prevBtn: document.getElementById("trace-prev-btn"),
+    nextBtn: document.getElementById("trace-next-btn"),
+    label: document.getElementById("trace-letter-label"),
+    canvas: document.getElementById("trace-canvas"),
+    confetti: document.getElementById("trace-confetti"),
+    feedback: document.getElementById("trace-feedback"),
+    colorBtns: Array.from(document.querySelectorAll(".trace-color-btn")),
+    clearBtn: document.getElementById("trace-clear-btn"),
+    listenBtn: document.getElementById("trace-listen-btn"),
+    doneBtn: document.getElementById("trace-done-btn"),
+  };
+
+  const traceCtx = traceDom.canvas ? traceDom.canvas.getContext("2d") : null;
+
+  function drawTraceGuide() {
+    if (!traceCtx || !traceDom.canvas) return;
+    const w = traceDom.canvas.width;
+    const h = traceDom.canvas.height;
+    const baseLetter = allTraceLetters[traceState.letterIndex] || allTraceLetters[0];
+    const formatted = getFormattedLetter(baseLetter);
+
+    traceCtx.clearRect(0, 0, w, h);
+
+    // Subtle lined writing guide
+    traceCtx.save();
+    traceCtx.strokeStyle = "rgba(102, 184, 238, 0.25)";
+    traceCtx.lineWidth = 2;
+    traceCtx.setLineDash([8, 8]);
+    traceCtx.beginPath();
+    traceCtx.moveTo(28, h * 0.68);
+    traceCtx.lineTo(w - 28, h * 0.68);
+    traceCtx.stroke();
+    traceCtx.restore();
+
+    // Translucent dotted outline + faint fill of target Arabic letter
+    traceCtx.save();
+    traceCtx.textAlign = "center";
+    traceCtx.textBaseline = "middle";
+    traceCtx.font = '700 186px "Noto Naskh Arabic", "Traditional Arabic", "Amiri", serif';
+    traceCtx.fillStyle = "rgba(62, 46, 32, 0.11)";
+    traceCtx.fillText(formatted.arabic, w / 2, h / 2 + 6);
+    traceCtx.setLineDash([6, 6]);
+    traceCtx.lineWidth = 3;
+    traceCtx.strokeStyle = "rgba(62, 46, 32, 0.34)";
+    traceCtx.strokeText(formatted.arabic, w / 2, h / 2 + 6);
+    traceCtx.restore();
+
+    if (traceDom.label) {
+      traceDom.label.textContent = `${formatted.arabic} • ${formatted.sound}`;
+    }
+    traceState.hasStrokes = false;
+    traceState.isSolved = false;
+  }
+
+  function getTracePoint(event) {
+    const rect = traceDom.canvas.getBoundingClientRect();
+    const scaleX = traceDom.canvas.width / rect.width;
+    const scaleY = traceDom.canvas.height / rect.height;
+    return {
+      x: (event.clientX - rect.left) * scaleX,
+      y: (event.clientY - rect.top) * scaleY,
+    };
+  }
+
+  function spawnTraceConfetti() {
+    if (!traceDom.confetti) return;
+    traceDom.confetti.innerHTML = "";
+    const symbols = ["⭐", "✨", "🌟", "💛", "🎉", "⭐", "💚", "⭐"];
+    symbols.forEach((symbol, index) => {
+      const piece = document.createElement("span");
+      const angle = (index / symbols.length) * Math.PI * 2;
+      const dist = 95 + (index % 3) * 35;
+      piece.className = "confetti-piece";
+      piece.textContent = symbol;
+      piece.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);
+      piece.style.setProperty("--ty", `${Math.round(Math.sin(angle) * dist - 16)}px`);
+      piece.style.setProperty("--rot", `${(index % 2 === 0 ? 1 : -1) * (110 + index * 18)}deg`);
+      traceDom.confetti.appendChild(piece);
+    });
+    window.setTimeout(() => {
+      if (traceDom.confetti) traceDom.confetti.innerHTML = "";
+    }, 900);
+  }
+
+  if (traceDom.canvas && traceCtx) {
+    traceDom.canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      traceDom.canvas.setPointerCapture(e.pointerId);
+      const pt = getTracePoint(e);
+      traceState.isDrawing = true;
+      traceState.hasStrokes = true;
+      traceCtx.save();
+      traceCtx.strokeStyle = traceState.color;
+      traceCtx.lineWidth = 14;
+      traceCtx.lineCap = "round";
+      traceCtx.lineJoin = "round";
+      traceCtx.setLineDash([]);
+      traceCtx.beginPath();
+      traceCtx.moveTo(pt.x, pt.y);
+      traceCtx.lineTo(pt.x + 0.1, pt.y + 0.1);
+      traceCtx.stroke();
+      traceCtx.restore();
+    });
+
+    traceDom.canvas.addEventListener("pointermove", (e) => {
+      if (!traceState.isDrawing) return;
+      e.preventDefault();
+      const pt = getTracePoint(e);
+      traceCtx.save();
+      traceCtx.strokeStyle = traceState.color;
+      traceCtx.lineWidth = 14;
+      traceCtx.lineCap = "round";
+      traceCtx.lineJoin = "round";
+      traceCtx.setLineDash([]);
+      traceCtx.lineTo(pt.x, pt.y);
+      traceCtx.stroke();
+      traceCtx.restore();
+    });
+
+    const endTrace = () => {
+      traceState.isDrawing = false;
+    };
+    traceDom.canvas.addEventListener("pointerup", endTrace);
+    traceDom.canvas.addEventListener("pointercancel", endTrace);
+  }
+
+  traceDom.colorBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      traceState.color = btn.dataset.color || "#3E2E20";
+      traceDom.colorBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      audio.playPop();
+    });
+  });
+
+  if (traceDom.prevBtn) {
+    traceDom.prevBtn.addEventListener("click", () => {
+      traceState.letterIndex =
+        (traceState.letterIndex - 1 + allTraceLetters.length) % allTraceLetters.length;
+      audio.playTing();
+      drawTraceGuide();
+      if (traceDom.feedback) {
+        traceDom.feedback.textContent = "Tebalkan huruf baru ini dari kanan ke kiri!";
+      }
+    });
+  }
+
+  if (traceDom.nextBtn) {
+    traceDom.nextBtn.addEventListener("click", () => {
+      traceState.letterIndex = (traceState.letterIndex + 1) % allTraceLetters.length;
+      audio.playTing();
+      drawTraceGuide();
+      if (traceDom.feedback) {
+        traceDom.feedback.textContent = "Tebalkan huruf baru ini dari kanan ke kiri!";
+      }
+    });
+  }
+
+  if (traceDom.clearBtn) {
+    traceDom.clearBtn.addEventListener("click", () => {
+      audio.playTing();
+      drawTraceGuide();
+      if (traceDom.feedback) {
+        traceDom.feedback.textContent = "Kanvas sudah bersih! Yuk coba tulis lagi.";
+      }
+    });
+  }
+
+  if (traceDom.listenBtn) {
+    traceDom.listenBtn.addEventListener("click", () => {
+      const baseLetter = allTraceLetters[traceState.letterIndex] || allTraceLetters[0];
+      audio.unlockAudio();
+      audio.speakArabic(getFormattedLetter(baseLetter));
+    });
+  }
+
+  if (traceDom.doneBtn) {
+    traceDom.doneBtn.addEventListener("click", () => {
+      if (!traceState.hasStrokes) {
+        audio.playBoing();
+        if (traceDom.feedback) {
+          traceDom.feedback.textContent = "Yuk coret dan ikuti garis hurufnya dulu!";
+        }
+        return;
+      }
+
+      const baseLetter = allTraceLetters[traceState.letterIndex] || allTraceLetters[0];
+      const formatted = getFormattedLetter(baseLetter);
+      spawnTraceConfetti();
+      audio.playChime();
+
+      if (!traceState.isSolved) {
+        traceState.isSolved = true;
+        state.stars += 1;
+        saveProgress();
+        updateStarUI(true);
+      }
+      if (traceDom.feedback) {
+        traceDom.feedback.textContent = `Bagus sekali! Kamu berhasil menulis ${formatted.arabic} (${formatted.sound})!`;
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Studio Suara Guru / Orang Tua (IndexedDB Custom Audio Overrides)
+     ------------------------------------------------------------------------ */
+  const STUDIO_DB_NAME = "iqro_play_studio_v1";
+  const STUDIO_STORE_NAME = "overrides";
+  const customAudioUrls = new Map();
+  let studioDbPromise = null;
+
+  function openStudioDb() {
+    if (studioDbPromise) return studioDbPromise;
+    if (typeof window === "undefined" || !("indexedDB" in window)) {
+      return Promise.resolve(null);
+    }
+    studioDbPromise = new Promise((resolve) => {
+      try {
+        const req = window.indexedDB.open(STUDIO_DB_NAME, 1);
+        req.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STUDIO_STORE_NAME)) {
+            db.createObjectStore(STUDIO_STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_err) {
+        resolve(null);
+      }
+    });
+    return studioDbPromise;
+  }
+
+  function getCustomAudioUrl(key) {
+    return customAudioUrls.get(key) || null;
+  }
+
+  async function loadAllCustomAudio() {
+    const db = await openStudioDb();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STUDIO_STORE_NAME, "readonly");
+        const store = tx.objectStore(STUDIO_STORE_NAME);
+        const req = store.openCursor();
+        req.onsuccess = (event) => {
+          const cursor = event.target.result;
+          if (cursor) {
+            if (cursor.value instanceof Blob) {
+              const oldUrl = customAudioUrls.get(cursor.key);
+              if (oldUrl) URL.revokeObjectURL(oldUrl);
+              customAudioUrls.set(cursor.key, URL.createObjectURL(cursor.value));
+            }
+            cursor.continue();
+          } else {
+            resolve();
+          }
+        };
+        req.onerror = () => resolve();
+      } catch (_err) {
+        resolve();
+      }
+    });
+  }
+
+  async function saveCustomAudio(key, blob) {
+    const db = await openStudioDb();
+    if (!db) throw new Error("IndexedDB tidak tersedia di browser ini.");
+    return new Promise((resolve, reject) => {
+      try {
+        const tx = db.transaction(STUDIO_STORE_NAME, "readwrite");
+        tx.objectStore(STUDIO_STORE_NAME).put(blob, key);
+        tx.oncomplete = () => {
+          const oldUrl = customAudioUrls.get(key);
+          if (oldUrl) URL.revokeObjectURL(oldUrl);
+          customAudioUrls.set(key, URL.createObjectURL(blob));
+          resolve();
+        };
+        tx.onerror = () => reject(tx.error || new Error("Gagal menyimpan rekaman."));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  async function getCustomAudioBlob(key) {
+    const db = await openStudioDb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STUDIO_STORE_NAME, "readonly");
+        const req = tx.objectStore(STUDIO_STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result instanceof Blob ? req.result : null);
+        req.onerror = () => resolve(null);
+      } catch (_err) {
+        resolve(null);
+      }
+    });
+  }
+
+  async function deleteCustomAudio(key) {
+    const db = await openStudioDb();
+    const oldUrl = customAudioUrls.get(key);
+    if (oldUrl) {
+      URL.revokeObjectURL(oldUrl);
+      customAudioUrls.delete(key);
+    }
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STUDIO_STORE_NAME, "readwrite");
+        tx.objectStore(STUDIO_STORE_NAME).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (_err) {
+        resolve();
+      }
+    });
+  }
+
+  const studioState = {
+    mode: "fathah",
+    recordingKey: null,
+    mediaRecorder: null,
+    mediaStream: null,
+    chunks: [],
+  };
+
+  const studioDom = {
+    openBtn: document.getElementById("studio-open-btn"),
+    modal: document.getElementById("studio-modal"),
+    closeBtn: document.getElementById("studio-close-btn"),
+    backdrop: document.querySelector("[data-studio-close]"),
+    modeBtns: Array.from(document.querySelectorAll(".studio-mode-btn")),
+    status: document.getElementById("studio-status"),
+    list: document.getElementById("studio-list"),
+  };
+
+  function setStudioStatus(msg, isError = false) {
+    if (!studioDom.status) return;
+    studioDom.status.textContent = msg;
+    studioDom.status.classList.toggle("is-error", isError);
+  }
+
+  function stopActiveRecording() {
+    if (studioState.mediaRecorder && studioState.mediaRecorder.state !== "inactive") {
+      try {
+        studioState.mediaRecorder.stop();
+      } catch (_err) {
+        // Ignore stop errors
+      }
+    }
+    if (studioState.mediaStream) {
+      studioState.mediaStream.getTracks().forEach((track) => track.stop());
+      studioState.mediaStream = null;
+    }
+    studioState.mediaRecorder = null;
+    studioState.recordingKey = null;
+    studioState.chunks = [];
+  }
+
+  async function toggleStudioRecording(letter, key) {
+    if (studioState.recordingKey === key) {
+      if (studioState.mediaRecorder && studioState.mediaRecorder.state !== "inactive") {
+        studioState.mediaRecorder.stop();
+      }
+      return;
+    }
+
+    if (studioState.recordingKey) {
+      stopActiveRecording();
+    }
+
+    if (
+      !navigator.mediaDevices ||
+      typeof navigator.mediaDevices.getUserMedia !== "function" ||
+      typeof window.MediaRecorder === "undefined"
+    ) {
+      setStudioStatus("Browser ini belum mendukung perekaman suara (MediaRecorder).", true);
+      return;
+    }
+
+    try {
+      audio.stopAllSpeech();
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : MediaRecorder.isTypeSupported("audio/webm")
+        ? "audio/webm"
+        : "";
+      const recorder = mimeType
+        ? new MediaRecorder(stream, { mimeType })
+        : new MediaRecorder(stream);
+
+      studioState.mediaStream = stream;
+      studioState.mediaRecorder = recorder;
+      studioState.recordingKey = key;
+      studioState.chunks = [];
+
+      recorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) {
+          studioState.chunks.push(event.data);
+        }
+      };
+
+      recorder.onstop = async () => {
+        const blobType = recorder.mimeType || "audio/webm";
+        const blob = new Blob(studioState.chunks, { type: blobType });
+        if (studioState.mediaStream) {
+          studioState.mediaStream.getTracks().forEach((track) => track.stop());
+          studioState.mediaStream = null;
+        }
+        studioState.mediaRecorder = null;
+        studioState.recordingKey = null;
+        studioState.chunks = [];
+
+        if (blob.size > 0) {
+          try {
+            await saveCustomAudio(key, blob);
+            setStudioStatus(`Rekaman kustom untuk ${letter.sound} (${studioState.mode}) tersimpan!`);
+            audio.playChime();
+          } catch (_err) {
+            setStudioStatus("Gagal menyimpan rekaman ke IndexedDB.", true);
+          }
+        }
+        renderStudioList();
+      };
+
+      recorder.start();
+      setStudioStatus(`Sedang merekam ${letter.sound} (${studioState.mode})... tekan Stop jika selesai.`);
+      renderStudioList();
+    } catch (_err) {
+      stopActiveRecording();
+      setStudioStatus(
+        "Izin mikrofon ditolak atau mikrofon tidak tersedia. Rekaman dibatalkan.",
+        true
+      );
+      renderStudioList();
+    }
+  }
+
+  function renderStudioList() {
+    if (!studioDom.list) return;
+    studioDom.list.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+    const letters = getAllLetters();
+
+    letters.forEach((baseLetter) => {
+      const formatted = getFormattedLetter(baseLetter, studioState.mode);
+      const key = `${studioState.mode}/${baseLetter.id}`;
+      const hasCustom = Boolean(getCustomAudioUrl(key));
+      const isRecording = studioState.recordingKey === key;
+
+      const row = document.createElement("div");
+      row.className = "studio-row";
+      if (hasCustom) row.classList.add("has-custom");
+
+      const info = document.createElement("div");
+      info.className = "studio-letter-info";
+
+      const arabic = document.createElement("span");
+      arabic.className = "studio-arabic";
+      arabic.lang = "ar";
+      arabic.dir = "rtl";
+      arabic.textContent = formatted.arabic;
+
+      const labelWrap = document.createElement("div");
+      labelWrap.className = "studio-label-wrap";
+
+      const label = document.createElement("span");
+      label.className = "studio-label";
+      label.textContent = formatted.sound;
+      labelWrap.appendChild(label);
+
+      if (hasCustom) {
+        const badge = document.createElement("span");
+        badge.className = "studio-badge";
+        badge.textContent = "Kustom";
+        labelWrap.appendChild(badge);
+      }
+
+      info.append(arabic, labelWrap);
+
+      const actions = document.createElement("div");
+      actions.className = "studio-row-actions";
+
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "studio-btn studio-btn-play";
+      playBtn.textContent = "▶️ Tes";
+      playBtn.addEventListener("click", () => {
+        audio.unlockAudio();
+        audio.speakArabic(formatted);
+      });
+
+      const recBtn = document.createElement("button");
+      recBtn.type = "button";
+      recBtn.className = "studio-btn studio-btn-rec";
+      if (isRecording) recBtn.classList.add("is-recording");
+      recBtn.textContent = isRecording ? "⏹️ Stop" : "🎙️ Rekam";
+      recBtn.addEventListener("click", () => toggleStudioRecording(formatted, key));
+
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "studio-btn";
+      dlBtn.textContent = "💾 Unduh";
+      dlBtn.disabled = !hasCustom;
+      dlBtn.addEventListener("click", async () => {
+        const blob = await getCustomAudioBlob(key);
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${baseLetter.id}.webm`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "studio-btn";
+      resetBtn.textContent = "↺ Reset";
+      resetBtn.disabled = !hasCustom;
+      resetBtn.addEventListener("click", async () => {
+        await deleteCustomAudio(key);
+        setStudioStatus(`Suara ${formatted.sound} (${studioState.mode}) dikembalikan ke bawaan.`);
+        audio.playTing();
+        renderStudioList();
+      });
+
+      actions.append(playBtn, recBtn, dlBtn, resetBtn);
+      row.append(info, actions);
+      fragment.appendChild(row);
+    });
+
+    studioDom.list.appendChild(fragment);
+  }
+
+  function openStudioModal() {
+    if (!studioDom.modal) return;
+    audio.stopAllSpeech();
+    studioState.mode = state.harakat;
+    studioDom.modeBtns.forEach((btn) => {
+      const active = btn.dataset.studioMode === studioState.mode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    setStudioStatus(
+      "Ketuk Tes untuk mendengar atau Rekam untuk mengganti audio huruf."
+    );
+    renderStudioList();
+    studioDom.modal.hidden = false;
+  }
+
+  function closeStudioModal() {
+    if (!studioDom.modal) return;
+    stopActiveRecording();
+    audio.stopAllSpeech();
+    studioDom.modal.hidden = true;
+  }
+
+  if (studioDom.openBtn) {
+    studioDom.openBtn.addEventListener("click", openStudioModal);
+  }
+  if (studioDom.closeBtn) {
+    studioDom.closeBtn.addEventListener("click", closeStudioModal);
+  }
+  if (studioDom.backdrop) {
+    studioDom.backdrop.addEventListener("click", closeStudioModal);
+  }
+  studioDom.modeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      stopActiveRecording();
+      studioState.mode = btn.dataset.studioMode || "fathah";
+      studioDom.modeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      renderStudioList();
+    });
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && studioDom.modal && !studioDom.modal.hidden) {
+      closeStudioModal();
+    }
+  });
+
+  loadAllCustomAudio();
   setupHorizontalScrollers();
   renderDotsChallenge();
   renderTrainFamilyBar();
   syncTrainFamilyUI();
   renderTrainCars();
+  updateTrainJoinPreview();
   setupQuizRound(false);
+  drawTraceGuide();
   window.requestAnimationFrame(updateAllScrollers);
 })();

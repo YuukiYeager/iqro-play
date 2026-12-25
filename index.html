@@ -71,6 +71,19 @@
           <span class="tab-icon" aria-hidden="true">👂</span>
           <span class="tab-label">Tebak Suara</span>
         </button>
+
+        <button
+          id="tab-trace"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-trace"
+          data-mode="trace"
+        >
+          <span class="tab-icon" aria-hidden="true">✏️</span>
+          <span class="tab-label">Tulis Huruf</span>
+        </button>
       </nav>
 
       <div class="top-controls">
@@ -104,6 +117,16 @@
           title="Ulangi progres belajar"
         >
           <span aria-hidden="true">↺</span>
+        </button>
+
+        <button
+          id="studio-open-btn"
+          class="studio-open-btn"
+          type="button"
+          aria-label="Buka Studio Suara Guru dan Orang Tua"
+          title="Studio Suara Guru / Orang Tua"
+        >
+          <span aria-hidden="true">🎙️</span>
         </button>
 
         <button
@@ -146,6 +169,7 @@
           <button class="harakat-pill is-active" type="button" aria-pressed="true" data-harakat="fathah">Fathah (a)</button>
           <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="kasrah">Kasrah (i)</button>
           <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="dhommah">Dhommah (u)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="nama">Nama</button>
         </div>
 
         <!-- Letter Cards Grid -->
@@ -158,9 +182,35 @@
         <!-- Active Letter Feedback + Replay Action -->
         <div class="action-dock">
           <div id="active-banner" class="active-banner" aria-live="polite">
+            <svg
+              id="makhroj-svg"
+              class="makhroj-svg"
+              viewBox="0 0 64 64"
+              width="64"
+              height="64"
+              role="img"
+              aria-label="Ilustrasi zona makhroj"
+            >
+              <!-- Soft rounded head silhouette -->
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="#FFF4E3" stroke="#EAD4B0" stroke-width="2.5"/>
+              <path d="M18 54 V40 C18 22 25 13 38 14 C48 15 52 22 50 30 L55 34 L49 38 C49 45 45 50 36 52 L34 56 H18 Z" fill="#FFE6CC" stroke="#9C7A56" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Throat / Al-Halq -->
+              <ellipse class="mz-part" data-zone="halq" cx="25" cy="46" rx="5" ry="7"/>
+              <!-- Oral cavity / Al-Jauf -->
+              <ellipse class="mz-part" data-zone="jauf" cx="34" cy="33" rx="7" ry="5"/>
+              <!-- Nasal / Al-Khaisyum -->
+              <ellipse class="mz-part" data-zone="khaisyum" cx="42" cy="24" rx="5" ry="3.5"/>
+              <!-- Tongue / Al-Lisan -->
+              <path class="mz-part" data-zone="lisan" d="M27 39 Q36 33 44 37 Q39 42 29 42 Z"/>
+              <!-- Lips / Asy-Syafatan -->
+              <ellipse class="mz-part" data-zone="syafatan" cx="48.5" cy="36.5" rx="3.5" ry="4"/>
+            </svg>
             <span id="banner-arabic" class="banner-arabic" lang="ar" dir="rtl">اَ</span>
             <div class="banner-info">
-              <strong id="banner-sound" class="banner-sound">Dibaca: A</strong>
+              <div class="banner-top-row">
+                <strong id="banner-sound" class="banner-sound">Dibaca: A</strong>
+                <span id="banner-zone" class="banner-zone">Rongga Mulut</span>
+              </div>
               <span id="banner-hint" class="banner-hint">Ketuk kartu huruf untuk mendengar!</span>
               <span id="banner-makhroj" class="banner-makhroj">🗣️ Buka mulut rileks, suara keluar bersih dari tenggorokan bawah</span>
             </div>
@@ -268,6 +318,7 @@
           <button class="harakat-pill is-active" type="button" aria-pressed="true" data-harakat="fathah">Fathah (a)</button>
           <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="kasrah">Kasrah (i)</button>
           <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="dhommah">Dhommah (u)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="nama">Nama</button>
         </div>
 
         <div class="train-stage">
@@ -334,6 +385,32 @@
           <p id="train-status" class="train-status" role="status" aria-live="polite">
             Ketuk huruf di bawah untuk mengisi gerbong kanan dulu!
           </p>
+
+          <div class="train-join-panel">
+            <div class="train-join-header">
+              <span class="train-join-title">🔗 Bentuk Sambung (Iqro' 2)</span>
+              <button
+                id="train-join-toggle"
+                class="train-join-toggle"
+                type="button"
+                aria-expanded="true"
+                aria-controls="train-join-box"
+              >
+                Sembunyikan
+              </button>
+            </div>
+            <div id="train-join-box" class="train-join-box">
+              <span id="train-join-word" class="train-join-word" lang="ar" dir="rtl">—</span>
+              <button
+                id="train-join-play"
+                class="train-join-play"
+                type="button"
+                aria-label="Putar bunyi bentuk sambung"
+              >
+                🔊 Baca
+              </button>
+            </div>
+          </div>
         </div>
 
         <div
@@ -379,6 +456,7 @@
           <button class="harakat-pill is-active" type="button" aria-pressed="true" data-harakat="fathah">Fathah (a)</button>
           <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="kasrah">Kasrah (i)</button>
           <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="dhommah">Dhommah (u)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="nama">Nama</button>
         </div>
 
         <div id="quiz-stage" class="quiz-stage">
@@ -407,7 +485,91 @@
           </button>
         </div>
       </section>
+
+      <!-- Mode 5: Tulis Huruf (Interactive Canvas Tracing) -->
+      <section
+        id="panel-trace"
+        class="mode-panel"
+        role="tabpanel"
+        aria-labelledby="tab-trace"
+        hidden
+      >
+        <div class="trace-header">
+          <div class="trace-title-box">
+            <h2 class="trace-title">✏️ Tulis Huruf</h2>
+            <p class="trace-subtitle">Ikuti garis huruf dari kanan ke kiri!</p>
+          </div>
+
+          <div class="trace-nav">
+            <button id="trace-prev-btn" class="trace-nav-btn" type="button" aria-label="Huruf sebelumnya">‹</button>
+            <span id="trace-letter-label" class="trace-letter-label">اَ • A</span>
+            <button id="trace-next-btn" class="trace-nav-btn" type="button" aria-label="Huruf berikutnya">›</button>
+          </div>
+        </div>
+
+        <div id="trace-canvas-wrap" class="trace-canvas-wrap">
+          <div id="trace-confetti" class="dots-confetti" aria-hidden="true"></div>
+          <span class="trace-rtl-hint" aria-hidden="true">⬅️ Mulai dari kanan</span>
+          <canvas
+            id="trace-canvas"
+            class="trace-canvas"
+            width="520"
+            height="320"
+            aria-label="Kanvas latihan menulis huruf hijaiyah"
+          ></canvas>
+        </div>
+
+        <p id="trace-feedback" class="trace-feedback" role="status" aria-live="polite">
+          Pilih warna krayon lalu tebalkan huruf di atas!
+        </p>
+
+        <div class="trace-colors" role="group" aria-label="Pilih warna krayon">
+          <button class="trace-color-btn is-active" type="button" data-color="#3E2E20" style="--swatch:#3E2E20" aria-label="Coklat tua" aria-pressed="true"></button>
+          <button class="trace-color-btn" type="button" data-color="#2E86C1" style="--swatch:#2E86C1" aria-label="Biru langit" aria-pressed="false"></button>
+          <button class="trace-color-btn" type="button" data-color="#28A977" style="--swatch:#28A977" aria-label="Hijau mint" aria-pressed="false"></button>
+          <button class="trace-color-btn" type="button" data-color="#E66442" style="--swatch:#E66442" aria-label="Oranye koral" aria-pressed="false"></button>
+        </div>
+
+        <div class="trace-actions">
+          <button id="trace-clear-btn" class="trace-clear-btn" type="button">
+            <span>🧹 Hapus</span>
+          </button>
+          <button id="trace-listen-btn" class="trace-listen-btn" type="button">
+            <span>🔊 Dengar</span>
+          </button>
+          <button id="trace-done-btn" class="trace-done-btn" type="button">
+            <span>✅ Selesai!</span>
+          </button>
+        </div>
+      </section>
     </main>
+  </div>
+
+  <!-- Studio Suara Guru / Orang Tua Modal -->
+  <div id="studio-modal" class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title" hidden>
+    <div class="studio-backdrop" data-studio-close="true"></div>
+    <div class="studio-dialog">
+      <div class="studio-header">
+        <div>
+          <h2 id="studio-modal-title" class="studio-title">🎙️ Studio Suara Guru / Orang Tua</h2>
+          <p class="studio-subtitle">Periksa pelafalan atau rekam suara kustom (tersimpan di browser ini).</p>
+        </div>
+        <button id="studio-close-btn" class="studio-close-btn" type="button" aria-label="Tutup Studio Suara">✕</button>
+      </div>
+
+      <div class="studio-modes" role="group" aria-label="Pilih kategori audio">
+        <button class="studio-mode-btn is-active" type="button" data-studio-mode="fathah" aria-pressed="true">Fathah</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="kasrah" aria-pressed="false">Kasrah</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="dhommah" aria-pressed="false">Dhommah</button>
+        <button class="studio-mode-btn" type="button" data-studio-mode="nama" aria-pressed="false">Nama</button>
+      </div>
+
+      <p id="studio-status" class="studio-status" role="status" aria-live="polite">
+        Ketuk <strong>Tes</strong> untuk mendengar atau <strong>Rekam</strong> untuk mengganti audio huruf.
+      </p>
+
+      <div id="studio-list" class="studio-list" aria-label="Daftar 28 huruf Hijaiyah"></div>
+    </div>
   </div>
 
   <script src="app.js"></script>
