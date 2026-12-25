@@ -8,11 +8,51 @@
 
   const STORAGE_KEY = "iqro_play_progress_v1";
 
+  const BUNDLED_MP3_MODES = new Set(["fathah", "kasrah", "dhommah", "nama"]);
+
   const HARAKAT_CONFIG = {
     fathah: { id: "fathah", mark: "\u064E", vowel: "a" },
     kasrah: { id: "kasrah", mark: "\u0650", vowel: "i" },
     dhommah: { id: "dhommah", mark: "\u064F", vowel: "u" },
     nama: { id: "nama", mark: "", vowel: "" },
+    fathatain: { id: "fathatain", mark: "\u064B", vowel: "an", advanced: true },
+    kasratain: { id: "kasratain", mark: "\u064D", vowel: "in", advanced: true },
+    dhommatain: { id: "dhommatain", mark: "\u064C", vowel: "un", advanced: true },
+    mad_a: { id: "mad_a", mark: "\u064E\u0627", vowel: "aa", advanced: true },
+    mad_i: { id: "mad_i", mark: "\u0650\u064A", vowel: "ii", advanced: true },
+    mad_u: { id: "mad_u", mark: "\u064F\u0648", vowel: "uu", advanced: true },
+    sukun: { id: "sukun", mark: "\u0652", vowel: "", advanced: true },
+  };
+
+  const SUKUN_SOUNDS = {
+    alif: "A'",
+    ba: "Ab",
+    ta: "At",
+    tsa: "Ats",
+    ja: "Aj",
+    ha: "Ah",
+    kho: "Akh",
+    da: "Ad",
+    dza: "Adz",
+    ro: "Ar",
+    za: "Az",
+    sa: "As",
+    sya: "Asy",
+    sho: "Ash",
+    dho: "Adh",
+    tho: "Ath",
+    zho: "Azh",
+    ain: "A‘",
+    gho: "Agh",
+    fa: "Af",
+    qo: "Aq",
+    ka: "Ak",
+    la: "Al",
+    ma: "Am",
+    na: "An",
+    wa: "Aw",
+    ha_besar: "Ah",
+    ya: "Ay",
   };
 
   const LETTER_NAMES = {
@@ -447,18 +487,118 @@
   function getFormattedLetter(letter, harakatId = state.harakat) {
     if (!letter) return null;
     const cfg = HARAKAT_CONFIG[harakatId] || HARAKAT_CONFIG.fathah;
+    const rawBase = letter.arabic.replace(/[\u064E\u0650\u064F\u064B\u064D\u064C\u0652]/g, "");
 
     if (cfg.id === "nama") {
-      const arabic = letter.arabic.replace(/[\u064E\u0650\u064F]/g, "");
       const letterName = LETTER_NAMES[letter.id] || letter.sound;
       return {
         ...letter,
-        arabic,
-        speechText: arabic,
+        arabic: rawBase,
+        speechText: rawBase,
         sound: letterName,
         ttsId: (letterName || letter.ttsId || "").replace(/['‘’]/g, "").toLowerCase(),
         harakat: "nama",
       };
+    }
+
+    if (cfg.advanced) {
+      const kasrahSound = letter.sound.replace(/[aoAO]$/, (m) => (m === m.toUpperCase() ? "I" : "i"));
+      const dhommahSound = letter.sound.replace(/[aoAO]$/, (m) => (m === m.toUpperCase() ? "U" : "u"));
+      const kasrahTts = letter.id === "ain" ? "i" : (letter.ttsId || "").replace(/[ao]$/, "i");
+      const dhommahTts = letter.id === "ain" ? "u" : (letter.ttsId || "").replace(/[ao]$/, "u");
+
+      if (cfg.id === "fathatain") {
+        const arabic = letter.id === "alif" ? "أً" : `${rawBase}\u064B`;
+        const ttsId = letter.id === "ain" ? "an" : `${letter.ttsId}n`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${letter.sound}n`,
+          ttsId,
+          harakat: "fathatain",
+          badge: "Tanwin • Fathatain",
+        };
+      }
+      if (cfg.id === "kasratain") {
+        const arabic = letter.id === "alif" ? "إٍ" : `${rawBase}\u064D`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${kasrahSound}n`,
+          ttsId: `${kasrahTts}n`,
+          harakat: "kasratain",
+          badge: "Tanwin • Kasratain",
+        };
+      }
+      if (cfg.id === "dhommatain") {
+        const arabic = letter.id === "alif" ? "أٌ" : `${rawBase}\u064C`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${dhommahSound}n`,
+          ttsId: `${dhommahTts}n`,
+          harakat: "dhommatain",
+          badge: "Tanwin • Dhommatain",
+        };
+      }
+      if (cfg.id === "mad_a") {
+        const arabic = letter.id === "alif" ? "آ" : `${rawBase}\u064Eا`;
+        const tail = (letter.sound.slice(-1) || "a").toLowerCase();
+        const ttsTail = letter.id === "ain" ? "a" : (letter.ttsId || "a").slice(-1);
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${letter.sound}${tail}`,
+          ttsId: letter.id === "ain" ? "aa" : `${letter.ttsId}${ttsTail}`,
+          harakat: "mad_a",
+          badge: "⏱️ Mad Thabi'i (2 harakat)",
+          cardTag: "2×",
+        };
+      }
+      if (cfg.id === "mad_i") {
+        const arabic = letter.id === "alif" ? "إِي" : `${rawBase}\u0650ي`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${kasrahSound}i`,
+          ttsId: `${kasrahTts}i`,
+          harakat: "mad_i",
+          badge: "⏱️ Mad Thabi'i (2 harakat)",
+          cardTag: "2×",
+        };
+      }
+      if (cfg.id === "mad_u") {
+        const arabic = letter.id === "alif" ? "أُو" : `${rawBase}\u064Fو`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: `${dhommahSound}u`,
+          ttsId: `${dhommahTts}u`,
+          harakat: "mad_u",
+          badge: "⏱️ Mad Thabi'i (2 harakat)",
+          cardTag: "2×",
+        };
+      }
+      if (cfg.id === "sukun") {
+        const arabic = letter.id === "alif" ? "أَءْ" : `أَ${rawBase}\u0652`;
+        const sukunSound = SUKUN_SOUNDS[letter.id] || `A${letter.id}`;
+        return {
+          ...letter,
+          arabic,
+          speechText: arabic,
+          sound: sukunSound,
+          ttsId: sukunSound.replace(/['‘’]/g, "").toLowerCase(),
+          harakat: "sukun",
+          badge: "🎯 Tes Makhroj Sukun",
+          cardTag: "Sukun",
+        };
+      }
     }
 
     const arabic = letter.arabic.replace(/\u064E/g, cfg.mark);
@@ -508,6 +648,7 @@
       this.audioSafetyTimerId = null;
       this.activeResolve = null;
       this.audioUnlocked = false;
+      this.playbackRate = 1.0;
       this.audioEl = typeof Audio === "function" ? new Audio() : null;
       if (this.audioEl) {
         this.audioEl.preload = "auto";
@@ -571,6 +712,27 @@
       this.isMuted = Boolean(muted);
       if (this.isMuted) {
         this.stopAllSpeech();
+      }
+    }
+
+    setPlaybackRate(rate) {
+      const next = Number(rate);
+      this.playbackRate = Number.isFinite(next) && next > 0 ? next : 1.0;
+      if (this.audioEl) {
+        try {
+          this.audioEl.playbackRate = this.playbackRate;
+          if ("preservesPitch" in this.audioEl) {
+            this.audioEl.preservesPitch = true;
+          }
+          if ("mozPreservesPitch" in this.audioEl) {
+            this.audioEl.mozPreservesPitch = true;
+          }
+          if ("webkitPreservesPitch" in this.audioEl) {
+            this.audioEl.webkitPreservesPitch = true;
+          }
+        } catch (_err) {
+          // Ignore browsers rejecting playbackRate before load
+        }
       }
     }
 
@@ -846,14 +1008,14 @@
 
           if (useFallbackId) {
             utterance.lang = "id-ID";
-            utterance.rate = 0.88;
+            utterance.rate = Math.max(0.5, 0.88 * this.playbackRate);
             utterance.pitch = 1.05;
             if (this.indonesianVoice) {
               utterance.voice = this.indonesianVoice;
             }
           } else {
             utterance.lang = "ar-SA";
-            utterance.rate = 0.85;
+            utterance.rate = Math.max(0.5, 0.85 * this.playbackRate);
             utterance.pitch = 1.05;
             utterance.voice = this.arabicVoice;
           }
@@ -891,11 +1053,16 @@
         return this.speakWithSpeechFallback(formattedLetter);
       }
 
-      const src =
-        typeof getCustomAudioUrl === "function" &&
-        getCustomAudioUrl(`${harakat}/${formattedLetter.id}`)
+      const customUrl =
+        typeof getCustomAudioUrl === "function"
           ? getCustomAudioUrl(`${harakat}/${formattedLetter.id}`)
-          : `assets/audio/${harakat}/${formattedLetter.id}.mp3`;
+          : null;
+
+      if (!customUrl && !BUNDLED_MP3_MODES.has(harakat)) {
+        return this.speakWithSpeechFallback(formattedLetter);
+      }
+
+      const src = customUrl || `assets/audio/${harakat}/${formattedLetter.id}.mp3`;
 
       return new Promise((resolve) => {
         let settled = false;
@@ -936,9 +1103,19 @@
         this.activeResolve = finish;
         this.audioEl.muted = false;
         this.audioEl.src = src;
+        this.audioEl.playbackRate = this.playbackRate;
+        if ("preservesPitch" in this.audioEl) {
+          this.audioEl.preservesPitch = true;
+        }
+        if ("mozPreservesPitch" in this.audioEl) {
+          this.audioEl.mozPreservesPitch = true;
+        }
+        if ("webkitPreservesPitch" in this.audioEl) {
+          this.audioEl.webkitPreservesPitch = true;
+        }
         this.audioEl.onended = () => finish(true);
         this.audioEl.onerror = () => fallback();
-        this.audioSafetyTimerId = window.setTimeout(() => finish(false), 4000);
+        this.audioSafetyTimerId = window.setTimeout(() => finish(false), 5000);
 
         try {
           const playPromise = this.audioEl.play();
@@ -972,15 +1149,20 @@
       train: document.getElementById("panel-train"),
       quiz: document.getElementById("panel-quiz"),
       trace: document.getElementById("panel-trace"),
+      shapes: document.getElementById("panel-shapes"),
+      play: document.getElementById("panel-play"),
     },
     backButtons: Array.from(document.querySelectorAll("[data-goto]")),
     familySelector: document.getElementById("family-selector"),
     familyButtons: [],
     harakatButtons: Array.from(document.querySelectorAll(".harakat-pill")),
+    advancedHarakatToggle: document.getElementById("advanced-harakat-toggle"),
+    advancedHarakatRow: document.getElementById("advanced-harakat-row"),
     letterGrid: document.getElementById("letter-grid"),
     bannerArabic: document.getElementById("banner-arabic"),
     bannerSound: document.getElementById("banner-sound"),
     bannerZone: document.getElementById("banner-zone"),
+    bannerExtraBadge: document.getElementById("banner-extra-badge"),
     bannerHint: document.getElementById("banner-hint"),
     bannerMakhroj: document.getElementById("banner-makhroj"),
     makhrojSvg: document.getElementById("makhroj-svg"),
@@ -1095,6 +1277,10 @@
       dom.bannerZone.textContent = zoneLabel;
       dom.bannerZone.hidden = !zoneLabel;
     }
+    if (dom.bannerExtraBadge) {
+      dom.bannerExtraBadge.textContent = formatted.badge || "";
+      dom.bannerExtraBadge.hidden = !formatted.badge;
+    }
     if (dom.makhrojSvg) {
       dom.makhrojSvg.querySelectorAll(".mz-part").forEach((part) => {
         part.classList.toggle("is-active", part.dataset.zone === letter.makhrojZone);
@@ -1114,6 +1300,9 @@
   }
 
   function handleLetterClick(letter, cardEl) {
+    if (typeof stopComparePlayback === "function") {
+      stopComparePlayback();
+    }
     const formatted = getFormattedLetter(letter);
     state.selectedLetterId = letter.id;
 
@@ -1216,6 +1405,13 @@
       badge.setAttribute("aria-hidden", "true");
       badge.textContent = "⭐";
 
+      if (formatted.cardTag) {
+        const tag = document.createElement("span");
+        tag.className = "letter-card-tag";
+        tag.textContent = formatted.cardTag;
+        card.appendChild(tag);
+      }
+
       const arabic = document.createElement("span");
       arabic.className = "letter-arabic";
       arabic.lang = "ar";
@@ -1259,6 +1455,12 @@
     syncTrainFamilyUI();
     renderTrainCars();
     p2Dom.trainStatus.textContent = getTrainSummaryText();
+    if (typeof stopComparePlayback === "function") {
+      stopComparePlayback();
+    }
+    if (typeof renderComparePills === "function") {
+      renderComparePills();
+    }
     if (typeof refreshQuizHarakatUI === "function") {
       refreshQuizHarakatUI();
     }
@@ -1302,6 +1504,9 @@
     });
 
     audio.stopAllSpeech();
+    if (typeof stopComparePlayback === "function") {
+      stopComparePlayback();
+    }
     audio.playTing();
     handlePhase2ModeChange(mode);
     window.requestAnimationFrame(updateAllScrollers);
@@ -1312,6 +1517,9 @@
     audio.setMuted(nextMuted);
     if (nextMuted) {
       stopPhase2SpeechTimers();
+      if (typeof stopComparePlayback === "function") {
+        stopComparePlayback();
+      }
     }
 
     dom.muteToggle.classList.toggle("is-muted", nextMuted);
@@ -1345,6 +1553,19 @@
   dom.harakatButtons.forEach((btn) => {
     btn.addEventListener("click", () => switchHarakat(btn.dataset.harakat));
   });
+
+  if (dom.advancedHarakatToggle && dom.advancedHarakatRow) {
+    dom.advancedHarakatToggle.addEventListener("click", () => {
+      const willOpen = dom.advancedHarakatRow.hidden;
+      dom.advancedHarakatRow.hidden = !willOpen;
+      dom.advancedHarakatToggle.classList.toggle("is-active", willOpen);
+      dom.advancedHarakatToggle.setAttribute("aria-expanded", String(willOpen));
+      audio.playTing();
+      if (!willOpen && HARAKAT_CONFIG[state.harakat]?.advanced) {
+        switchHarakat("fathah");
+      }
+    });
+  }
 
   if (dom.resetProgressBtn) {
     dom.resetProgressBtn.addEventListener("click", () => {
@@ -1755,6 +1976,11 @@
     if (mode === "quiz" && typeof onEnterQuizMode === "function") {
       onEnterQuizMode();
     }
+    if (mode === "play" && typeof onEnterPlayMode === "function") {
+      onEnterPlayMode();
+    } else if (typeof clearPlayTimers === "function") {
+      clearPlayTimers();
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1891,6 +2117,9 @@
         updateStarUI(true);
         p2Dom.dotsNextBtn.textContent = "➡️ Soal Berikutnya";
       }
+      if (typeof recordLetterStat === "function") {
+        recordLetterStat(ch.id, true);
+      }
 
       dotsState.rewardTimerId = window.setTimeout(() => {
         dotsState.rewardTimerId = null;
@@ -1909,6 +2138,9 @@
     }
 
     audio.playBoing();
+    if (typeof recordLetterStat === "function") {
+      recordLetterStat(ch.id, false);
+    }
     triggerShake(p2Dom.dotsStage);
     p2Dom.dotsFeedback.textContent =
       "Ups, belum tepat! Coba ketuk kotak Atas atau Bawah lagi ya!";
@@ -2392,18 +2624,29 @@
     }
 
     const group = QUIZ_GROUPS[quizState.groupIndex] || QUIZ_GROUPS[0];
-    const targetId = group.ids[Math.floor(Math.random() * group.ids.length)];
-    let choiceIds = group.ids.slice();
+    let targetId;
+    let choiceIds;
 
-    if (choiceIds.length > 3) {
-      const distractors = shuffleArray(choiceIds.filter((id) => id !== targetId)).slice(0, 2);
+    if (quizState.focusWeakIds && quizState.focusWeakIds.length > 0) {
+      targetId = quizState.focusWeakIds[Math.floor(Math.random() * quizState.focusWeakIds.length)];
+      const distractors = shuffleArray(
+        getAllLetters().map((l) => l.id).filter((id) => id !== targetId)
+      ).slice(0, 2);
       choiceIds = shuffleArray([targetId, ...distractors]);
-    } else if (choiceIds.length === 2) {
-      const extraPool = group.extraPool || ["fa"];
-      const extra = extraPool[Math.floor(Math.random() * extraPool.length)];
-      choiceIds = shuffleArray([...choiceIds, extra]);
     } else {
-      choiceIds = shuffleArray(choiceIds);
+      targetId = group.ids[Math.floor(Math.random() * group.ids.length)];
+      choiceIds = group.ids.slice();
+
+      if (choiceIds.length > 3) {
+        const distractors = shuffleArray(choiceIds.filter((id) => id !== targetId)).slice(0, 2);
+        choiceIds = shuffleArray([targetId, ...distractors]);
+      } else if (choiceIds.length === 2) {
+        const extraPool = group.extraPool || ["fa"];
+        const extra = extraPool[Math.floor(Math.random() * extraPool.length)];
+        choiceIds = shuffleArray([...choiceIds, extra]);
+      } else {
+        choiceIds = shuffleArray(choiceIds);
+      }
     }
 
     quizState.targetId = targetId;
@@ -2458,10 +2701,16 @@
         saveProgress();
         updateStarUI(true);
       }
+      if (typeof recordLetterStat === "function") {
+        recordLetterStat(target.id, true);
+      }
       return;
     }
 
     audio.playBoing();
+    if (typeof recordLetterStat === "function") {
+      recordLetterStat(target.id, false);
+    }
     cardEl.classList.remove("is-wrong");
     void cardEl.offsetWidth;
     cardEl.classList.add("is-wrong");
@@ -2803,6 +3052,9 @@
             }
             cursor.continue();
           } else {
+            if (typeof updateStudioExportButton === "function") {
+              updateStudioExportButton();
+            }
             resolve();
           }
         };
@@ -2824,6 +3076,9 @@
           const oldUrl = customAudioUrls.get(key);
           if (oldUrl) URL.revokeObjectURL(oldUrl);
           customAudioUrls.set(key, URL.createObjectURL(blob));
+          if (typeof updateStudioExportButton === "function") {
+            updateStudioExportButton();
+          }
           resolve();
         };
         tx.onerror = () => reject(tx.error || new Error("Gagal menyimpan rekaman."));
@@ -2855,12 +3110,22 @@
       URL.revokeObjectURL(oldUrl);
       customAudioUrls.delete(key);
     }
-    if (!db) return;
+    if (!db) {
+      if (typeof updateStudioExportButton === "function") {
+        updateStudioExportButton();
+      }
+      return;
+    }
     return new Promise((resolve) => {
       try {
         const tx = db.transaction(STUDIO_STORE_NAME, "readwrite");
         tx.objectStore(STUDIO_STORE_NAME).delete(key);
-        tx.oncomplete = () => resolve();
+        tx.oncomplete = () => {
+          if (typeof updateStudioExportButton === "function") {
+            updateStudioExportButton();
+          }
+          resolve();
+        };
         tx.onerror = () => resolve();
       } catch (_err) {
         resolve();
@@ -2868,12 +3133,220 @@
     });
   }
 
+  async function getAllCustomAudioEntries() {
+    const db = await openStudioDb();
+    if (!db) return [];
+    return new Promise((resolve) => {
+      const items = [];
+      try {
+        const tx = db.transaction(STUDIO_STORE_NAME, "readonly");
+        const req = tx.objectStore(STUDIO_STORE_NAME).openCursor();
+        req.onsuccess = (event) => {
+          const cursor = event.target.result;
+          if (cursor) {
+            if (cursor.value instanceof Blob) {
+              items.push({ key: String(cursor.key), blob: cursor.value });
+            }
+            cursor.continue();
+          } else {
+            resolve(items);
+          }
+        };
+        req.onerror = () => resolve(items);
+      } catch (_err) {
+        resolve(items);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Phase 7: Speed Toggle & Mode 1 A/B Makhroj Comparator
+     ------------------------------------------------------------------------ */
+  const speedDom = {
+    toggle: document.getElementById("speed-toggle"),
+    label: document.getElementById("speed-label"),
+  };
+
+  if (speedDom.toggle) {
+    speedDom.toggle.addEventListener("click", () => {
+      const nextSlow = audio.playbackRate >= 0.99;
+      const nextRate = nextSlow ? 0.78 : 1.0;
+      audio.setPlaybackRate(nextRate);
+      speedDom.toggle.classList.toggle("is-slow", nextSlow);
+      speedDom.toggle.setAttribute("aria-pressed", String(nextSlow));
+      speedDom.toggle.setAttribute(
+        "aria-label",
+        nextSlow ? "Ubah kecepatan suara ke normal" : "Ubah kecepatan suara ke pelan"
+      );
+      speedDom.toggle.title = nextSlow
+        ? "Kecepatan suara: Pelan (0.78x)"
+        : "Kecepatan suara: Normal (1.0x)";
+      if (speedDom.label) {
+        speedDom.label.textContent = nextSlow ? "🐢 0.78x" : "🐇 1.0x";
+      }
+      audio.playTing();
+    });
+  }
+
+  const COMPARE_GROUPS = [
+    ["ha", "ha_besar"],
+    ["alif", "ain"],
+    ["tsa", "sa", "sho"],
+    ["dza", "za", "zho"],
+    ["da", "dho"],
+    ["ta", "tho"],
+    ["ka", "qo"],
+  ];
+
+  const compareState = {
+    token: 0,
+    timerId: null,
+    timerResolve: null,
+    visible: true,
+  };
+
+  const compareDom = {
+    toggle: document.getElementById("compare-toggle"),
+    pills: document.getElementById("compare-pills"),
+    banner: document.getElementById("active-banner"),
+  };
+
+  function waitCompareStep(ms, token) {
+    return new Promise((resolve) => {
+      if (token !== compareState.token) {
+        resolve();
+        return;
+      }
+      const done = () => {
+        if (compareState.timerId !== null) {
+          window.clearTimeout(compareState.timerId);
+          compareState.timerId = null;
+        }
+        if (compareState.timerResolve === done) {
+          compareState.timerResolve = null;
+        }
+        resolve();
+      };
+      compareState.timerResolve = done;
+      compareState.timerId = window.setTimeout(done, ms);
+    });
+  }
+
+  function stopComparePlayback() {
+    compareState.token += 1;
+    if (compareState.timerId !== null) {
+      window.clearTimeout(compareState.timerId);
+      compareState.timerId = null;
+    }
+    if (compareState.timerResolve) {
+      const done = compareState.timerResolve;
+      compareState.timerResolve = null;
+      done();
+    }
+    if (compareDom.pills) {
+      compareDom.pills.querySelectorAll(".compare-pill").forEach((el) => {
+        el.classList.remove("is-playing");
+      });
+    }
+    if (compareDom.banner) {
+      compareDom.banner.classList.remove("is-comparing");
+    }
+  }
+
+  async function playCompareGroup(ids, pillEl) {
+    stopComparePlayback();
+    audio.stopAllSpeech();
+    audio.unlockAudio();
+
+    const token = compareState.token;
+    if (pillEl) pillEl.classList.add("is-playing");
+    if (compareDom.banner) compareDom.banner.classList.add("is-comparing");
+
+    for (let i = 0; i < ids.length; i += 1) {
+      if (token !== compareState.token || state.activeMode !== "board") {
+        break;
+      }
+      const base = findLetterById(ids[i]);
+      if (!base) continue;
+
+      state.selectedLetterId = base.id;
+      updateActiveBanner(base);
+
+      // Highlight card in Mode 1 grid if currently visible
+      if (dom.letterGrid) {
+        dom.letterGrid.querySelectorAll(".letter-card").forEach((btn) => {
+          const isSelected = btn.dataset.letterId === base.id;
+          btn.classList.toggle("is-selected", isSelected);
+          btn.setAttribute("aria-pressed", String(isSelected));
+        });
+      }
+
+      if (audio.isMuted) {
+        await waitCompareStep(600, token);
+      } else {
+        await audio.speakArabic(getFormattedLetter(base));
+      }
+
+      if (token !== compareState.token || state.activeMode !== "board") {
+        break;
+      }
+
+      if (i < ids.length - 1) {
+        await waitCompareStep(450, token);
+      }
+    }
+
+    if (token === compareState.token) {
+      if (pillEl) pillEl.classList.remove("is-playing");
+      if (compareDom.banner) compareDom.banner.classList.remove("is-comparing");
+    }
+  }
+
+  function renderComparePills() {
+    if (!compareDom.pills) return;
+    compareDom.pills.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    COMPARE_GROUPS.forEach((ids) => {
+      const formattedList = ids.map((id) => getFormattedLetter(findLetterById(id))).filter(Boolean);
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "compare-pill";
+      pill.setAttribute(
+        "aria-label",
+        `Bandingkan ${formattedList.map((item) => item.sound).join(", ")}`
+      );
+      pill.textContent = formattedList.map((item) => item.arabic).join(" ⇄ ");
+      pill.addEventListener("click", () => playCompareGroup(ids, pill));
+      fragment.appendChild(pill);
+    });
+
+    compareDom.pills.appendChild(fragment);
+  }
+
+  if (compareDom.toggle && compareDom.pills) {
+    compareDom.toggle.addEventListener("click", () => {
+      compareState.visible = !compareState.visible;
+      compareDom.pills.hidden = !compareState.visible;
+      compareDom.toggle.setAttribute("aria-expanded", String(compareState.visible));
+      compareDom.toggle.textContent = compareState.visible ? "Sembunyikan" : "Tampilkan";
+      audio.playTing();
+    });
+  }
+
   const studioState = {
     mode: "fathah",
     recordingKey: null,
+    recordingIndex: -1,
     mediaRecorder: null,
     mediaStream: null,
     chunks: [],
+    rapidMode: false,
+    rapidAdvanceTimerId: null,
+    cancelRecording: false,
+    meterRafId: null,
+    meterSource: null,
+    meterAnalyser: null,
   };
 
   const studioDom = {
@@ -2882,9 +3355,71 @@
     closeBtn: document.getElementById("studio-close-btn"),
     backdrop: document.querySelector("[data-studio-close]"),
     modeBtns: Array.from(document.querySelectorAll(".studio-mode-btn")),
+    rapidToggle: document.getElementById("studio-rapid-toggle"),
+    exportZipBtn: document.getElementById("studio-export-zip-btn"),
+    meterFill: document.getElementById("studio-meter-fill"),
     status: document.getElementById("studio-status"),
     list: document.getElementById("studio-list"),
   };
+
+  function updateStudioExportButton() {
+    if (!studioDom.exportZipBtn) return;
+    const count = customAudioUrls.size;
+    studioDom.exportZipBtn.disabled = count === 0;
+    studioDom.exportZipBtn.textContent =
+      count > 0 ? `📦 Ekspor Paket Audio (.zip) (${count})` : "📦 Ekspor Paket Audio (.zip)";
+  }
+
+  function stopMicMeter() {
+    if (studioState.meterRafId !== null) {
+      window.cancelAnimationFrame(studioState.meterRafId);
+      studioState.meterRafId = null;
+    }
+    if (studioState.meterSource) {
+      try {
+        studioState.meterSource.disconnect();
+      } catch (_err) {
+        // Ignore disconnect errors
+      }
+      studioState.meterSource = null;
+    }
+    studioState.meterAnalyser = null;
+    if (studioDom.meterFill) {
+      studioDom.meterFill.style.width = "0%";
+    }
+  }
+
+  function startMicMeter(stream) {
+    stopMicMeter();
+    if (!stream || !studioDom.meterFill) return;
+    const ctx = audio.ensureContext();
+    if (!ctx || typeof ctx.createAnalyser !== "function") return;
+    try {
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      studioState.meterSource = source;
+      studioState.meterAnalyser = analyser;
+
+      const tick = () => {
+        if (!studioState.meterAnalyser) return;
+        analyser.getByteTimeDomainData(data);
+        let peak = 0;
+        for (let i = 0; i < data.length; i += 1) {
+          const dev = Math.abs(data[i] - 128) / 128;
+          if (dev > peak) peak = dev;
+        }
+        const pct = Math.min(100, Math.round(peak * 185));
+        studioDom.meterFill.style.width = `${pct}%`;
+        studioState.meterRafId = window.requestAnimationFrame(tick);
+      };
+      tick();
+    } catch (_err) {
+      stopMicMeter();
+    }
+  }
 
   function setStudioStatus(msg, isError = false) {
     if (!studioDom.status) return;
@@ -2892,7 +3427,22 @@
     studioDom.status.classList.toggle("is-error", isError);
   }
 
-  function stopActiveRecording() {
+  function releaseMediaStream() {
+    stopMicMeter();
+    if (studioState.mediaStream) {
+      studioState.mediaStream.getTracks().forEach((track) => track.stop());
+      studioState.mediaStream = null;
+    }
+  }
+
+  function stopActiveRecording(keepStream = false) {
+    if (studioState.rapidAdvanceTimerId !== null) {
+      window.clearTimeout(studioState.rapidAdvanceTimerId);
+      studioState.rapidAdvanceTimerId = null;
+    }
+    if (!keepStream) {
+      studioState.cancelRecording = true;
+    }
     if (studioState.mediaRecorder && studioState.mediaRecorder.state !== "inactive") {
       try {
         studioState.mediaRecorder.stop();
@@ -2900,17 +3450,30 @@
         // Ignore stop errors
       }
     }
-    if (studioState.mediaStream) {
-      studioState.mediaStream.getTracks().forEach((track) => track.stop());
-      studioState.mediaStream = null;
+    if (!keepStream) {
+      releaseMediaStream();
     }
     studioState.mediaRecorder = null;
     studioState.recordingKey = null;
+    studioState.recordingIndex = -1;
     studioState.chunks = [];
   }
 
-  async function toggleStudioRecording(letter, key) {
+  async function ensureStudioStream() {
+    if (studioState.mediaStream) {
+      const alive = studioState.mediaStream
+        .getAudioTracks()
+        .some((track) => track.readyState === "live");
+      if (alive) return studioState.mediaStream;
+    }
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    studioState.mediaStream = stream;
+    return stream;
+  }
+
+  async function toggleStudioRecording(letter, key, letterIdx) {
     if (studioState.recordingKey === key) {
+      studioState.cancelRecording = false;
       if (studioState.mediaRecorder && studioState.mediaRecorder.state !== "inactive") {
         studioState.mediaRecorder.stop();
       }
@@ -2918,7 +3481,7 @@
     }
 
     if (studioState.recordingKey) {
-      stopActiveRecording();
+      stopActiveRecording(false);
     }
 
     if (
@@ -2932,7 +3495,9 @@
 
     try {
       audio.stopAllSpeech();
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await ensureStudioStream();
+      startMicMeter(stream);
+
       const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
         ? "audio/webm;codecs=opus"
         : MediaRecorder.isTypeSupported("audio/webm")
@@ -2942,9 +3507,10 @@
         ? new MediaRecorder(stream, { mimeType })
         : new MediaRecorder(stream);
 
-      studioState.mediaStream = stream;
       studioState.mediaRecorder = recorder;
       studioState.recordingKey = key;
+      studioState.recordingIndex = letterIdx;
+      studioState.cancelRecording = false;
       studioState.chunks = [];
 
       recorder.ondataavailable = (event) => {
@@ -2954,24 +3520,55 @@
       };
 
       recorder.onstop = async () => {
+        const wasCancelled = studioState.cancelRecording;
+        const shouldAdvance = studioState.rapidMode && !wasCancelled;
+        const currentIdx = letterIdx;
         const blobType = recorder.mimeType || "audio/webm";
         const blob = new Blob(studioState.chunks, { type: blobType });
-        if (studioState.mediaStream) {
-          studioState.mediaStream.getTracks().forEach((track) => track.stop());
-          studioState.mediaStream = null;
-        }
+
         studioState.mediaRecorder = null;
         studioState.recordingKey = null;
+        studioState.recordingIndex = -1;
         studioState.chunks = [];
 
-        if (blob.size > 0) {
+        if (!wasCancelled && blob.size > 0) {
           try {
             await saveCustomAudio(key, blob);
             setStudioStatus(`Rekaman kustom untuk ${letter.sound} (${studioState.mode}) tersimpan!`);
-            audio.playChime();
+            audio.playPop();
           } catch (_err) {
             setStudioStatus("Gagal menyimpan rekaman ke IndexedDB.", true);
           }
+        }
+
+        const letters = getAllLetters();
+        if (shouldAdvance && currentIdx + 1 < letters.length && studioDom.modal && !studioDom.modal.hidden) {
+          renderStudioList();
+          const nextIdx = currentIdx + 1;
+          const nextBase = letters[nextIdx];
+          const nextFormatted = getFormattedLetter(nextBase, studioState.mode);
+          const nextKey = `${studioState.mode}/${nextBase.id}`;
+          const nextRow = studioDom.list ? studioDom.list.querySelector(`[data-studio-idx="${nextIdx}"]`) : null;
+          if (nextRow) {
+            nextRow.classList.add("is-rapid-target");
+            nextRow.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          setStudioStatus(`Rekam Cepat: bersiap ke ${nextFormatted.sound} (${nextIdx + 1}/${letters.length})...`);
+          studioState.rapidAdvanceTimerId = window.setTimeout(() => {
+            studioState.rapidAdvanceTimerId = null;
+            if (studioState.rapidMode && studioDom.modal && !studioDom.modal.hidden) {
+              toggleStudioRecording(nextFormatted, nextKey, nextIdx);
+            }
+          }, 350);
+          return;
+        }
+
+        if (!shouldAdvance) {
+          releaseMediaStream();
+        } else if (currentIdx + 1 >= letters.length) {
+          releaseMediaStream();
+          setStudioStatus(`Selesai! Semua ${letters.length} huruf di kategori ${studioState.mode} telah direkam.`);
+          audio.playChime();
         }
         renderStudioList();
       };
@@ -2980,7 +3577,7 @@
       setStudioStatus(`Sedang merekam ${letter.sound} (${studioState.mode})... tekan Stop jika selesai.`);
       renderStudioList();
     } catch (_err) {
-      stopActiveRecording();
+      stopActiveRecording(false);
       setStudioStatus(
         "Izin mikrofon ditolak atau mikrofon tidak tersedia. Rekaman dibatalkan.",
         true
@@ -2995,7 +3592,7 @@
     const fragment = document.createDocumentFragment();
     const letters = getAllLetters();
 
-    letters.forEach((baseLetter) => {
+    letters.forEach((baseLetter, letterIdx) => {
       const formatted = getFormattedLetter(baseLetter, studioState.mode);
       const key = `${studioState.mode}/${baseLetter.id}`;
       const hasCustom = Boolean(getCustomAudioUrl(key));
@@ -3003,7 +3600,9 @@
 
       const row = document.createElement("div");
       row.className = "studio-row";
+      row.dataset.studioIdx = String(letterIdx);
       if (hasCustom) row.classList.add("has-custom");
+      if (isRecording) row.classList.add("is-rapid-target");
 
       const info = document.createElement("div");
       info.className = "studio-letter-info";
@@ -3048,7 +3647,7 @@
       recBtn.className = "studio-btn studio-btn-rec";
       if (isRecording) recBtn.classList.add("is-recording");
       recBtn.textContent = isRecording ? "⏹️ Stop" : "🎙️ Rekam";
-      recBtn.addEventListener("click", () => toggleStudioRecording(formatted, key));
+      recBtn.addEventListener("click", () => toggleStudioRecording(formatted, key, letterIdx));
 
       const dlBtn = document.createElement("button");
       dlBtn.type = "button";
@@ -3100,15 +3699,72 @@
     setStudioStatus(
       "Ketuk Tes untuk mendengar atau Rekam untuk mengganti audio huruf."
     );
+    updateStudioExportButton();
     renderStudioList();
     studioDom.modal.hidden = false;
   }
 
   function closeStudioModal() {
     if (!studioDom.modal) return;
-    stopActiveRecording();
+    stopActiveRecording(false);
     audio.stopAllSpeech();
     studioDom.modal.hidden = true;
+  }
+
+  if (studioDom.rapidToggle) {
+    studioDom.rapidToggle.addEventListener("click", () => {
+      studioState.rapidMode = !studioState.rapidMode;
+      studioDom.rapidToggle.classList.toggle("is-active", studioState.rapidMode);
+      studioDom.rapidToggle.setAttribute("aria-pressed", String(studioState.rapidMode));
+      studioDom.rapidToggle.textContent = studioState.rapidMode
+        ? "⚡ Rekam Cepat: Aktif"
+        : "⚡ Rekam Cepat: Mati";
+      if (!studioState.rapidMode && studioState.rapidAdvanceTimerId !== null) {
+        window.clearTimeout(studioState.rapidAdvanceTimerId);
+        studioState.rapidAdvanceTimerId = null;
+        if (!studioState.recordingKey) {
+          releaseMediaStream();
+        }
+      }
+      audio.playTing();
+    });
+  }
+
+  if (studioDom.exportZipBtn) {
+    studioDom.exportZipBtn.addEventListener("click", async () => {
+      if (!window.IqroZip || typeof window.IqroZip.createZipBlob !== "function") {
+        setStudioStatus("Modul ZIP (js/zip.js) belum dimuat.", true);
+        return;
+      }
+      try {
+        const stored = await getAllCustomAudioEntries();
+        if (stored.length === 0) {
+          setStudioStatus("Belum ada rekaman kustom untuk diekspor.", true);
+          return;
+        }
+        const entries = [];
+        for (const item of stored) {
+          const buf = await item.blob.arrayBuffer();
+          entries.push({
+            name: `assets/audio/${item.key}.webm`,
+            data: new Uint8Array(buf),
+          });
+        }
+        const zipBlob = window.IqroZip.createZipBlob(entries);
+        const url = URL.createObjectURL(zipBlob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "iqro-play-custom-audio.zip";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+        setStudioStatus(`Berhasil mengekspor ${entries.length} rekaman ke iqro-play-custom-audio.zip!`);
+        audio.playChime();
+      } catch (_err) {
+        setStudioStatus("Gagal membuat file ZIP.", true);
+      }
+    });
   }
 
   if (studioDom.openBtn) {
@@ -3122,7 +3778,7 @@
   }
   studioDom.modeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      stopActiveRecording();
+      stopActiveRecording(false);
       studioState.mode = btn.dataset.studioMode || "fathah";
       studioDom.modeBtns.forEach((b) => {
         const active = b === btn;
@@ -3139,8 +3795,1089 @@
     }
   });
 
+  /* ------------------------------------------------------------------------
+     Phase 8: Mode 6 — Bentuk Sambung (Iqro' Jilid 2 Positional ZWJ Forms)
+     ------------------------------------------------------------------------ */
+  const NON_CONNECTING_IDS = new Set(["alif", "da", "dza", "ro", "za", "wa"]);
+  const ZWJ = "\u200D";
+
+  function getPositionalForms(letter) {
+    const base = letter.arabic.replace(/[\u064E\u0650\u064F\u064B\u064D\u064C\u0652]/g, "");
+    const isNonConnecting = NON_CONNECTING_IDS.has(letter.id);
+    return {
+      base,
+      isolated: base,
+      initial: isNonConnecting ? base : `${base}${ZWJ}`,
+      medial: isNonConnecting ? `${ZWJ}${base}` : `${ZWJ}${base}${ZWJ}`,
+      final: `${ZWJ}${base}`,
+      isNonConnecting,
+    };
+  }
+
+  const shapesLetters = getAllLetters();
+  const shapesState = {
+    letterIndex: 0,
+    drillTargetId: null,
+    drillPos: "medial",
+    drillChoiceIds: [],
+    drillSolved: false,
+  };
+
+  const shapesDom = {
+    prevBtn: document.getElementById("shapes-prev-btn"),
+    nextBtn: document.getElementById("shapes-next-btn"),
+    label: document.getElementById("shapes-letter-label"),
+    listenBtn: document.getElementById("shapes-listen-btn"),
+    nonConnBadge: document.getElementById("shapes-nonconn-badge"),
+    isolated: document.getElementById("shape-isolated"),
+    initial: document.getElementById("shape-initial"),
+    initialNote: document.getElementById("shape-initial-note"),
+    medial: document.getElementById("shape-medial"),
+    medialNote: document.getElementById("shape-medial-note"),
+    final: document.getElementById("shape-final"),
+    cards: Array.from(document.querySelectorAll(".shape-card")),
+    confetti: document.getElementById("shapes-confetti"),
+    drillPos: document.getElementById("shapes-drill-pos"),
+    drillPrompt: document.getElementById("shapes-drill-prompt"),
+    drillFeedback: document.getElementById("shapes-drill-feedback"),
+    drillChoices: document.getElementById("shapes-drill-choices"),
+    drillNext: document.getElementById("shapes-drill-next"),
+  };
+
+  function renderShapesView() {
+    const baseLetter = shapesLetters[shapesState.letterIndex] || shapesLetters[0];
+    const forms = getPositionalForms(baseLetter);
+    const name = LETTER_NAMES[baseLetter.id] || baseLetter.sound;
+
+    if (shapesDom.label) {
+      shapesDom.label.textContent = `${forms.base} • ${name}`;
+    }
+    if (shapesDom.isolated) shapesDom.isolated.textContent = forms.isolated;
+    if (shapesDom.initial) shapesDom.initial.textContent = forms.initial;
+    if (shapesDom.medial) shapesDom.medial.textContent = forms.medial;
+    if (shapesDom.final) shapesDom.final.textContent = forms.final;
+    if (shapesDom.nonConnBadge) {
+      shapesDom.nonConnBadge.hidden = !forms.isNonConnecting;
+    }
+    if (shapesDom.initialNote) {
+      shapesDom.initialNote.textContent = forms.isNonConnecting
+        ? "Tetap terpisah"
+        : "Sambung ke kiri";
+    }
+    if (shapesDom.medialNote) {
+      shapesDom.medialNote.textContent = forms.isNonConnecting
+        ? "Sambung kanan saja"
+        : "Sambung kanan & kiri";
+    }
+  }
+
+  function spawnShapesConfetti() {
+    if (!shapesDom.confetti) return;
+    shapesDom.confetti.innerHTML = "";
+    const symbols = ["⭐", "✨", "🌟", "💛", "🎉", "⭐", "💚", "⭐"];
+    symbols.forEach((symbol, index) => {
+      const piece = document.createElement("span");
+      const angle = (index / symbols.length) * Math.PI * 2;
+      const dist = 88 + (index % 3) * 32;
+      piece.className = "confetti-piece";
+      piece.textContent = symbol;
+      piece.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);
+      piece.style.setProperty("--ty", `${Math.round(Math.sin(angle) * dist - 14)}px`);
+      piece.style.setProperty("--rot", `${(index % 2 === 0 ? 1 : -1) * (110 + index * 18)}deg`);
+      shapesDom.confetti.appendChild(piece);
+    });
+    window.setTimeout(() => {
+      if (shapesDom.confetti) shapesDom.confetti.innerHTML = "";
+    }, 900);
+  }
+
+  function setupShapesDrill() {
+    if (!shapesDom.drillChoices || !shapesDom.drillPrompt) return;
+    const posLabels = { initial: "Awal", medial: "Tengah", final: "Akhir" };
+    const target = shapesLetters[Math.floor(Math.random() * shapesLetters.length)];
+    const forms = getPositionalForms(target);
+    const allowedPos = forms.isNonConnecting
+      ? ["medial", "final"]
+      : ["initial", "medial", "final"];
+    const pos = allowedPos[Math.floor(Math.random() * allowedPos.length)];
+
+    const distractors = shuffleArray(
+      shapesLetters.filter((l) => l.id !== target.id)
+    ).slice(0, 2);
+    const choices = shuffleArray([target, ...distractors]);
+
+    shapesState.drillTargetId = target.id;
+    shapesState.drillPos = pos;
+    shapesState.drillChoiceIds = choices.map((c) => c.id);
+    shapesState.drillSolved = false;
+
+    if (shapesDom.drillPos) {
+      shapesDom.drillPos.textContent = `Posisi: ${posLabels[pos]}`;
+    }
+    shapesDom.drillPrompt.textContent = forms[pos];
+    if (shapesDom.drillFeedback) {
+      shapesDom.drillFeedback.textContent = "Pilih huruf tunggal yang cocok dengan bentuk di atas!";
+    }
+    if (shapesDom.confetti) {
+      shapesDom.confetti.innerHTML = "";
+    }
+
+    const themes = ["theme-honey", "theme-sky", "theme-mint"];
+    shapesDom.drillChoices.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    choices.forEach((choiceLetter, idx) => {
+      const cForms = getPositionalForms(choiceLetter);
+      const cName = LETTER_NAMES[choiceLetter.id] || choiceLetter.sound;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `shapes-choice-btn ${themes[idx % themes.length]}`;
+      btn.setAttribute("aria-label", `Huruf ${cName}`);
+
+      const ar = document.createElement("span");
+      ar.className = "shapes-choice-arabic";
+      ar.lang = "ar";
+      ar.dir = "rtl";
+      ar.textContent = cForms.base;
+
+      const nm = document.createElement("span");
+      nm.className = "shapes-choice-name";
+      nm.textContent = cName;
+
+      btn.append(ar, nm);
+      btn.addEventListener("click", () => {
+        if (choiceLetter.id === shapesState.drillTargetId) {
+          btn.classList.remove("is-wrong");
+          btn.classList.add("is-correct");
+          spawnShapesConfetti();
+          audio.playChime();
+          if (shapesDom.drillFeedback) {
+            shapesDom.drillFeedback.textContent = `Hebat! Itu adalah bentuk ${posLabels[pos].toLowerCase()} dari huruf ${cName}!`;
+          }
+          if (!shapesState.drillSolved) {
+            shapesState.drillSolved = true;
+            state.stars += 1;
+            saveProgress();
+            updateStarUI(true);
+          }
+          if (typeof recordLetterStat === "function") {
+            recordLetterStat(shapesState.drillTargetId, true);
+          }
+          window.setTimeout(() => {
+            audio.speakArabic(getFormattedLetter(choiceLetter, "nama"));
+          }, 320);
+        } else {
+          audio.playBoing();
+          if (typeof recordLetterStat === "function") {
+            recordLetterStat(shapesState.drillTargetId, false);
+          }
+          btn.classList.remove("is-wrong");
+          void btn.offsetWidth;
+          btn.classList.add("is-wrong");
+          if (shapesDom.drillFeedback) {
+            shapesDom.drillFeedback.textContent = "Belum tepat, yuk perhatikan bentuk sambungnya lagi!";
+          }
+        }
+      });
+      fragment.appendChild(btn);
+    });
+
+    shapesDom.drillChoices.appendChild(fragment);
+  }
+
+  if (shapesDom.prevBtn) {
+    shapesDom.prevBtn.addEventListener("click", () => {
+      shapesState.letterIndex =
+        (shapesState.letterIndex - 1 + shapesLetters.length) % shapesLetters.length;
+      audio.playTing();
+      renderShapesView();
+    });
+  }
+
+  if (shapesDom.nextBtn) {
+    shapesDom.nextBtn.addEventListener("click", () => {
+      shapesState.letterIndex = (shapesState.letterIndex + 1) % shapesLetters.length;
+      audio.playTing();
+      renderShapesView();
+    });
+  }
+
+  if (shapesDom.listenBtn) {
+    shapesDom.listenBtn.addEventListener("click", () => {
+      const baseLetter = shapesLetters[shapesState.letterIndex] || shapesLetters[0];
+      audio.unlockAudio();
+      audio.speakArabic(getFormattedLetter(baseLetter, "nama"));
+    });
+  }
+
+  shapesDom.cards.forEach((cardEl) => {
+    cardEl.addEventListener("click", () => {
+      const baseLetter = shapesLetters[shapesState.letterIndex] || shapesLetters[0];
+      triggerBounce(cardEl);
+      audio.playPop();
+      audio.unlockAudio();
+      audio.speakArabic(getFormattedLetter(baseLetter, "nama"));
+    });
+  });
+
+  if (shapesDom.drillNext) {
+    shapesDom.drillNext.addEventListener("click", () => {
+      audio.playTing();
+      setupShapesDrill();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Phase 9: Mode 7 — Main (Balon Huruf & Kartu Memori Bunyi)
+     ------------------------------------------------------------------------ */
+  const playDom = {
+    tabBalloon: document.getElementById("play-tab-balloon"),
+    tabMemory: document.getElementById("play-tab-memory"),
+    panelBalloon: document.getElementById("play-game-balloon"),
+    panelMemory: document.getElementById("play-game-memory"),
+
+    balloonFeedback: document.getElementById("balloon-feedback"),
+    balloonPoolToggle: document.getElementById("balloon-pool-toggle"),
+    balloonListenBtn: document.getElementById("balloon-listen-btn"),
+    balloonLayer: document.getElementById("balloon-layer"),
+    balloonConfetti: document.getElementById("balloon-confetti"),
+    balloonNextBtn: document.getElementById("balloon-next-btn"),
+
+    memoryStatus: document.getElementById("memory-status"),
+    memoryDiffBtns: Array.from(document.querySelectorAll(".memory-diff-btn")),
+    memoryResetBtn: document.getElementById("memory-reset-btn"),
+    memoryGrid: document.getElementById("memory-grid"),
+    memoryConfetti: document.getElementById("memory-confetti"),
+  };
+
+  const playState = {
+    activeGame: "balloon",
+    balloonAllPool: true,
+    balloonTargetId: null,
+    balloonLocked: false,
+    balloonTimerId: null,
+    balloonAudioTimerId: null,
+
+    memoryMode: "same",
+    memoryCards: [],
+    memoryFlipped: [],
+    memoryMatchedCount: 0,
+    memoryLocked: false,
+    memoryTimerId: null,
+    memoryCelebrated: false,
+  };
+
+  function clearPlayTimers() {
+    if (playState.balloonTimerId !== null) {
+      window.clearTimeout(playState.balloonTimerId);
+      playState.balloonTimerId = null;
+    }
+    if (playState.balloonAudioTimerId !== null) {
+      window.clearTimeout(playState.balloonAudioTimerId);
+      playState.balloonAudioTimerId = null;
+    }
+    if (playState.memoryTimerId !== null) {
+      window.clearTimeout(playState.memoryTimerId);
+      playState.memoryTimerId = null;
+    }
+  }
+
+  function spawnPlayConfetti(containerEl) {
+    if (!containerEl) return;
+    containerEl.innerHTML = "";
+    const symbols = ["⭐", "✨", "🌟", "💛", "🎉", "⭐", "💚", "🎈"];
+    symbols.forEach((symbol, index) => {
+      const piece = document.createElement("span");
+      const angle = (index / symbols.length) * Math.PI * 2;
+      const dist = 95 + (index % 3) * 36;
+      piece.className = "confetti-piece";
+      piece.textContent = symbol;
+      piece.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);
+      piece.style.setProperty("--ty", `${Math.round(Math.sin(angle) * dist - 18)}px`);
+      piece.style.setProperty("--rot", `${(index % 2 === 0 ? 1 : -1) * (110 + index * 18)}deg`);
+      containerEl.appendChild(piece);
+    });
+    window.setTimeout(() => {
+      if (containerEl) containerEl.innerHTML = "";
+    }, 900);
+  }
+
+  function playBalloonTargetAudio() {
+    if (!playState.balloonTargetId || audio.isMuted) return;
+    const base = findLetterById(playState.balloonTargetId);
+    if (!base) return;
+    audio.unlockAudio();
+    audio.speakArabic(getFormattedLetter(base));
+  }
+
+  function setupBalloonRound(autoPlay = false) {
+    if (!playDom.balloonLayer) return;
+    if (playState.balloonTimerId !== null) {
+      window.clearTimeout(playState.balloonTimerId);
+      playState.balloonTimerId = null;
+    }
+    if (playState.balloonAudioTimerId !== null) {
+      window.clearTimeout(playState.balloonAudioTimerId);
+      playState.balloonAudioTimerId = null;
+    }
+
+    const sourcePool = playState.balloonAllPool
+      ? getAllLetters()
+      : getActiveFamily().letters;
+    const targetCount = Math.min(5, Math.max(sourcePool.length, 4));
+    let roundPool = shuffleArray(sourcePool).slice(0, targetCount);
+
+    // If active family has fewer than 4 letters, top up with gentle extras
+    if (roundPool.length < 4) {
+      const used = new Set(roundPool.map((l) => l.id));
+      const extras = shuffleArray(getAllLetters().filter((l) => !used.has(l.id)));
+      roundPool = [...roundPool, ...extras.slice(0, 4 - roundPool.length)];
+    }
+
+    const target = roundPool[Math.floor(Math.random() * roundPool.length)];
+    playState.balloonTargetId = target.id;
+    playState.balloonLocked = false;
+
+    if (playDom.balloonFeedback) {
+      playDom.balloonFeedback.textContent = "Dengarkan suaranya, lalu pecahkan balon yang tepat!";
+    }
+
+    const colors = ["b-honey", "b-sky", "b-mint", "b-peach", "b-lav"];
+    const step = 100 / roundPool.length;
+    playDom.balloonLayer.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    roundPool.forEach((baseLetter, idx) => {
+      const formatted = getFormattedLetter(baseLetter);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `balloon-btn ${colors[idx % colors.length]}`;
+      btn.style.left = `calc(${(idx * step + step * 0.5).toFixed(1)}% - clamp(36px, 9.5vw, 54px))`;
+      btn.style.setProperty("--float-dur", `${(6.2 + (idx % 3) * 1.1).toFixed(1)}s`);
+      btn.style.setProperty("--float-delay", `${(-idx * 1.3).toFixed(1)}s`);
+      btn.setAttribute("aria-label", `Balon huruf ${formatted.sound}`);
+
+      const ar = document.createElement("span");
+      ar.className = "balloon-arabic";
+      ar.lang = "ar";
+      ar.dir = "rtl";
+      ar.textContent = formatted.arabic;
+
+      btn.appendChild(ar);
+      btn.addEventListener("click", () => {
+        if (playState.balloonLocked) return;
+        audio.unlockAudio();
+
+        if (baseLetter.id === playState.balloonTargetId) {
+          playState.balloonLocked = true;
+          btn.classList.add("is-popped");
+          audio.playPop();
+          audio.playChime();
+          spawnPlayConfetti(playDom.balloonConfetti);
+          state.stars += 1;
+          saveProgress();
+          updateStarUI(true);
+          if (typeof recordLetterStat === "function") {
+            recordLetterStat(baseLetter.id, true);
+          }
+          if (playDom.balloonFeedback) {
+            playDom.balloonFeedback.textContent = `Yay! Balon ${formatted.arabic} (${formatted.sound}) pecah! +1 bintang!`;
+          }
+          playState.balloonTimerId = window.setTimeout(() => {
+            playState.balloonTimerId = null;
+            if (state.activeMode === "play" && playState.activeGame === "balloon") {
+              setupBalloonRound(true);
+            }
+          }, 950);
+          return;
+        }
+
+        btn.classList.remove("is-wobble");
+        void btn.offsetWidth;
+        btn.classList.add("is-wobble");
+        audio.playBoing();
+        if (typeof recordLetterStat === "function") {
+          recordLetterStat(playState.balloonTargetId, false);
+        }
+        if (playDom.balloonFeedback) {
+          playDom.balloonFeedback.textContent = `Itu huruf ${formatted.arabic} (${formatted.sound}). Yuk coba balon lain!`;
+        }
+        if (!audio.isMuted) {
+          playState.balloonAudioTimerId = window.setTimeout(() => {
+            playState.balloonAudioTimerId = null;
+            audio.speakArabic(formatted);
+          }, 180);
+        }
+      });
+
+      fragment.appendChild(btn);
+    });
+
+    playDom.balloonLayer.appendChild(fragment);
+
+    if (autoPlay && state.activeMode === "play" && playState.activeGame === "balloon" && !audio.isMuted) {
+      playState.balloonAudioTimerId = window.setTimeout(() => {
+        playState.balloonAudioTimerId = null;
+        if (state.activeMode === "play" && playState.activeGame === "balloon" && !audio.isMuted) {
+          playBalloonTargetAudio();
+        }
+      }, 260);
+    }
+  }
+
+  function setupMemoryGame() {
+    if (!playDom.memoryGrid) return;
+    if (playState.memoryTimerId !== null) {
+      window.clearTimeout(playState.memoryTimerId);
+      playState.memoryTimerId = null;
+    }
+
+    const picked = shuffleArray(getAllLetters()).slice(0, 6);
+    const deck = [];
+
+    picked.forEach((baseLetter) => {
+      if (playState.memoryMode === "sambung") {
+        const pf = getPositionalForms(baseLetter);
+        const name = LETTER_NAMES[baseLetter.id] || baseLetter.sound;
+        deck.push({
+          letterId: baseLetter.id,
+          display: pf.base,
+          sub: name,
+          matched: false,
+          flipped: false,
+        });
+        deck.push({
+          letterId: baseLetter.id,
+          display: pf.medial,
+          sub: pf.isNonConnecting ? "Sambung kanan" : "Tengah",
+          matched: false,
+          flipped: false,
+        });
+      } else {
+        const formatted = getFormattedLetter(baseLetter);
+        deck.push({
+          letterId: baseLetter.id,
+          display: formatted.arabic,
+          sub: formatted.sound,
+          matched: false,
+          flipped: false,
+        });
+        deck.push({
+          letterId: baseLetter.id,
+          display: formatted.arabic,
+          sub: formatted.sound,
+          matched: false,
+          flipped: false,
+        });
+      }
+    });
+
+    playState.memoryCards = shuffleArray(deck);
+    playState.memoryFlipped = [];
+    playState.memoryMatchedCount = 0;
+    playState.memoryLocked = false;
+    playState.memoryCelebrated = false;
+
+    if (playDom.memoryStatus) {
+      playDom.memoryStatus.textContent = "Pasangan ditemukan: 0/6";
+    }
+    if (playDom.memoryConfetti) {
+      playDom.memoryConfetti.innerHTML = "";
+    }
+
+    playDom.memoryGrid.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    playState.memoryCards.forEach((cardData, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "memory-card";
+      btn.dataset.memIdx = String(idx);
+      btn.setAttribute("aria-label", `Kartu ${idx + 1}, tertutup`);
+
+      const front = document.createElement("span");
+      front.className = "memory-face memory-front";
+      front.setAttribute("aria-hidden", "true");
+      front.textContent = "🌟";
+
+      const back = document.createElement("span");
+      back.className = "memory-face memory-back";
+
+      const ar = document.createElement("span");
+      ar.className = "memory-arabic";
+      ar.lang = "ar";
+      ar.dir = "rtl";
+      ar.textContent = cardData.display;
+
+      const sub = document.createElement("span");
+      sub.className = "memory-sub";
+      sub.textContent = cardData.sub;
+
+      back.append(ar, sub);
+      btn.append(front, back);
+      btn.addEventListener("click", () => handleMemoryFlip(idx, btn));
+      fragment.appendChild(btn);
+    });
+
+    playDom.memoryGrid.appendChild(fragment);
+  }
+
+  function handleMemoryFlip(idx, btnEl) {
+    const card = playState.memoryCards[idx];
+    if (!card || card.matched || card.flipped || playState.memoryLocked) return;
+
+    card.flipped = true;
+    btnEl.classList.add("is-flipped");
+    btnEl.setAttribute("aria-label", `Kartu huruf ${card.sub}`);
+    playState.memoryFlipped.push({ idx, btnEl, card });
+
+    const base = findLetterById(card.letterId);
+    if (base) {
+      audio.unlockAudio();
+      const mode = playState.memoryMode === "sambung" ? "nama" : state.harakat;
+      audio.speakArabic(getFormattedLetter(base, mode));
+    }
+
+    if (playState.memoryFlipped.length < 2) return;
+
+    const [first, second] = playState.memoryFlipped;
+    if (first.card.letterId === second.card.letterId) {
+      first.card.matched = true;
+      second.card.matched = true;
+      first.btnEl.classList.add("is-matched");
+      second.btnEl.classList.add("is-matched");
+      playState.memoryFlipped = [];
+      playState.memoryMatchedCount += 1;
+
+      if (playState.memoryMatchedCount === 6 && !playState.memoryCelebrated) {
+        playState.memoryCelebrated = true;
+        state.stars += 2;
+        saveProgress();
+        updateStarUI(true);
+        spawnPlayConfetti(playDom.memoryConfetti);
+        audio.playChime();
+        if (playDom.memoryStatus) {
+          playDom.memoryStatus.textContent = "🎉 Semua 6 pasangan cocok! Hebat! +2 bintang!";
+        }
+      } else {
+        audio.playChime();
+        if (playDom.memoryStatus) {
+          playDom.memoryStatus.textContent = `Pasangan ditemukan: ${playState.memoryMatchedCount}/6`;
+        }
+      }
+      return;
+    }
+
+    playState.memoryLocked = true;
+    audio.playBoing();
+    playState.memoryTimerId = window.setTimeout(() => {
+      playState.memoryTimerId = null;
+      first.card.flipped = false;
+      second.card.flipped = false;
+      first.btnEl.classList.remove("is-flipped");
+      second.btnEl.classList.remove("is-flipped");
+      first.btnEl.setAttribute("aria-label", `Kartu ${first.idx + 1}, tertutup`);
+      second.btnEl.setAttribute("aria-label", `Kartu ${second.idx + 1}, tertutup`);
+      playState.memoryFlipped = [];
+      playState.memoryLocked = false;
+    }, 780);
+  }
+
+  function switchPlayGame(game) {
+    playState.activeGame = game;
+    clearPlayTimers();
+    audio.stopAllSpeech();
+    audio.playTing();
+
+    const isBalloon = game === "balloon";
+    if (playDom.tabBalloon) {
+      playDom.tabBalloon.classList.toggle("is-active", isBalloon);
+      playDom.tabBalloon.setAttribute("aria-selected", String(isBalloon));
+    }
+    if (playDom.tabMemory) {
+      playDom.tabMemory.classList.toggle("is-active", !isBalloon);
+      playDom.tabMemory.setAttribute("aria-selected", String(!isBalloon));
+    }
+    if (playDom.panelBalloon) playDom.panelBalloon.hidden = !isBalloon;
+    if (playDom.panelMemory) playDom.panelMemory.hidden = isBalloon;
+
+    if (isBalloon) {
+      setupBalloonRound(true);
+    }
+  }
+
+  function onEnterPlayMode() {
+    if (playState.activeGame === "balloon") {
+      if (!playState.balloonTargetId) {
+        setupBalloonRound(true);
+      } else {
+        playBalloonTargetAudio();
+      }
+    }
+  }
+
+  if (playDom.tabBalloon) {
+    playDom.tabBalloon.addEventListener("click", () => switchPlayGame("balloon"));
+  }
+  if (playDom.tabMemory) {
+    playDom.tabMemory.addEventListener("click", () => switchPlayGame("memory"));
+  }
+  if (playDom.balloonListenBtn) {
+    playDom.balloonListenBtn.addEventListener("click", () => playBalloonTargetAudio());
+  }
+  if (playDom.balloonNextBtn) {
+    playDom.balloonNextBtn.addEventListener("click", () => {
+      audio.playTing();
+      setupBalloonRound(true);
+    });
+  }
+  if (playDom.balloonPoolToggle) {
+    playDom.balloonPoolToggle.addEventListener("click", () => {
+      playState.balloonAllPool = !playState.balloonAllPool;
+      playDom.balloonPoolToggle.classList.toggle("is-family", !playState.balloonAllPool);
+      playDom.balloonPoolToggle.setAttribute("aria-pressed", String(playState.balloonAllPool));
+      playDom.balloonPoolToggle.textContent = playState.balloonAllPool
+        ? "🌐 Semua 28 Huruf"
+        : `⛵ Keluarga: ${getActiveFamily().name}`;
+      audio.playTing();
+      setupBalloonRound(true);
+    });
+  }
+  playDom.memoryDiffBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      playState.memoryMode = btn.dataset.memoryMode || "same";
+      playDom.memoryDiffBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      audio.playTing();
+      setupMemoryGame();
+    });
+  });
+  if (playDom.memoryResetBtn) {
+    playDom.memoryResetBtn.addEventListener("click", () => {
+      audio.playTing();
+      setupMemoryGame();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Phase 10: Profile, Sticker Album, Themes, Certificate, Parent Heatmap, PWA
+     ------------------------------------------------------------------------ */
+  const PROFILE_KEY = "iqro_play_profile_v1";
+  const STATS_KEY = "iqro_play_stats_v1";
+  const AVATARS = ["🧒", "👧", "👦", "🧕", "🦁", "🐱", "🐼", "🚀"];
+
+  const STICKERS = [
+    { stars: 3, emoji: "⭐", label: "3 Bintang" },
+    { stars: 6, emoji: "🌙", label: "6 Bintang" },
+    { stars: 10, emoji: "🎈", label: "10 Bintang" },
+    { stars: 15, emoji: "🦋", label: "15 Bintang" },
+    { stars: 20, emoji: "🌈", label: "20 Bintang" },
+    { stars: 26, emoji: "🚀", label: "26 Bintang" },
+    { stars: 32, emoji: "🎨", label: "32 Bintang" },
+    { stars: 40, emoji: "🐬", label: "40 Bintang" },
+    { stars: 50, emoji: "🏅", label: "50 Bintang" },
+    { stars: 60, emoji: "🕌", label: "60 Bintang" },
+    { stars: 75, emoji: "👑", label: "75 Bintang" },
+    { stars: 90, emoji: "🏆", label: "90 Bintang" },
+  ];
+
+  const THEMES = [
+    { id: "storybook", label: "Buku Cerita", emoji: "📖", minStars: 0 },
+    { id: "mint", label: "Taman Mint", emoji: "🌿", minStars: 5 },
+    { id: "lavender", label: "Bintang Senja", emoji: "🌙", minStars: 12 },
+  ];
+
+  const profileState = { avatar: "🧒", name: "Bintang", theme: "storybook" };
+  let letterStats = {};
+
+  function loadProfile() {
+    try {
+      const raw = window.localStorage.getItem(PROFILE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (AVATARS.includes(parsed.avatar)) profileState.avatar = parsed.avatar;
+          if (typeof parsed.name === "string" && parsed.name.trim()) {
+            profileState.name = parsed.name.trim().slice(0, 24);
+          }
+          if (THEMES.some((t) => t.id === parsed.theme)) profileState.theme = parsed.theme;
+        }
+      }
+    } catch (_err) {
+      // Ignore storage errors
+    }
+    applyTheme(profileState.theme);
+  }
+
+  function saveProfile() {
+    try {
+      window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profileState));
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
+  function applyTheme(themeId) {
+    const valid = THEMES.some((t) => t.id === themeId) ? themeId : "storybook";
+    profileState.theme = valid;
+    if (valid === "storybook") {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.dataset.theme = valid;
+    }
+  }
+
+  function loadLetterStats() {
+    try {
+      const raw = window.localStorage.getItem(STATS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          letterStats = parsed;
+        }
+      }
+    } catch (_err) {
+      letterStats = {};
+    }
+  }
+
+  function saveLetterStats() {
+    try {
+      window.localStorage.setItem(STATS_KEY, JSON.stringify(letterStats));
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
+  function recordLetterStat(letterId, isCorrect) {
+    if (!letterId || !findLetterById(letterId)) return;
+    const prev = letterStats[letterId] || { attempts: 0, correct: 0, lastPracticed: 0 };
+    letterStats[letterId] = {
+      attempts: prev.attempts + 1,
+      correct: prev.correct + (isCorrect ? 1 : 0),
+      lastPracticed: Date.now(),
+    };
+    saveLetterStats();
+  }
+
+  const p10Dom = {
+    profileOpenBtn: document.getElementById("profile-open-btn"),
+    profileAvatarDisplay: document.getElementById("profile-avatar-display"),
+    profileNameDisplay: document.getElementById("profile-name-display"),
+    profileModal: document.getElementById("profile-modal"),
+    profileCloseBtn: document.getElementById("profile-close-btn"),
+    profileBackdrop: document.querySelector("[data-profile-close]"),
+    profileAvatarGrid: document.getElementById("profile-avatar-grid"),
+    profileNameInput: document.getElementById("profile-name-input"),
+    profileSaveBtn: document.getElementById("profile-save-btn"),
+
+    rewardsOpenBtn: document.getElementById("rewards-open-btn"),
+    rewardsModal: document.getElementById("rewards-modal"),
+    rewardsCloseBtn: document.getElementById("rewards-close-btn"),
+    rewardsBackdrop: document.querySelector("[data-rewards-close]"),
+    rewardsSummary: document.getElementById("rewards-summary"),
+    stickerGrid: document.getElementById("sticker-grid"),
+    themeGrid: document.getElementById("theme-grid"),
+    certCanvas: document.getElementById("certificate-canvas"),
+    certDownloadBtn: document.getElementById("cert-download-btn"),
+
+    parentOpenBtn: document.getElementById("parent-open-btn"),
+    parentModal: document.getElementById("parent-modal"),
+    parentCloseBtn: document.getElementById("parent-close-btn"),
+    parentBackdrop: document.querySelector("[data-parent-close]"),
+    parentSummary: document.getElementById("parent-summary"),
+    parentHeatmap: document.getElementById("parent-heatmap"),
+    parentPracticeWeakBtn: document.getElementById("parent-practice-weak-btn"),
+  };
+
+  function renderProfilePill() {
+    if (p10Dom.profileAvatarDisplay) p10Dom.profileAvatarDisplay.textContent = profileState.avatar;
+    if (p10Dom.profileNameDisplay) p10Dom.profileNameDisplay.textContent = profileState.name;
+  }
+
+  function openProfileModal() {
+    if (!p10Dom.profileModal || !p10Dom.profileAvatarGrid) return;
+    let draftAvatar = profileState.avatar;
+    if (p10Dom.profileNameInput) p10Dom.profileNameInput.value = profileState.name;
+    p10Dom.profileAvatarGrid.innerHTML = "";
+    AVATARS.forEach((emoji) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "avatar-choice-btn";
+      if (emoji === draftAvatar) btn.classList.add("is-active");
+      btn.textContent = emoji;
+      btn.addEventListener("click", () => {
+        draftAvatar = emoji;
+        p10Dom.profileAvatarGrid.querySelectorAll(".avatar-choice-btn").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+        audio.playPop();
+      });
+      p10Dom.profileAvatarGrid.appendChild(btn);
+    });
+    p10Dom.profileModal.dataset.draftAvatar = draftAvatar;
+    if (p10Dom.profileSaveBtn) {
+      p10Dom.profileSaveBtn.onclick = () => {
+        const activeBtn = p10Dom.profileAvatarGrid.querySelector(".avatar-choice-btn.is-active");
+        profileState.avatar = activeBtn ? activeBtn.textContent : draftAvatar;
+        const cleanName = (p10Dom.profileNameInput?.value || "").trim().slice(0, 24);
+        profileState.name = cleanName || "Bintang";
+        saveProfile();
+        renderProfilePill();
+        audio.playChime();
+        p10Dom.profileModal.hidden = true;
+      };
+    }
+    p10Dom.profileModal.hidden = false;
+  }
+
+  function renderCertificateCanvas() {
+    const canvas = p10Dom.certCanvas;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Background cream card
+    ctx.fillStyle = "#FFF9F0";
+    ctx.fillRect(0, 0, w, h);
+
+    // Double ornamental border
+    ctx.strokeStyle = "#F0B849";
+    ctx.lineWidth = 18;
+    ctx.strokeRect(24, 24, w - 48, h - 48);
+    ctx.strokeStyle = "#5BC996";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(48, 48, w - 96, h - 96);
+
+    // Header badge
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#D99B26";
+    ctx.font = '700 30px "Fredoka", system-ui, sans-serif';
+    ctx.fillText("⭐  SERTIFIKAT BELAJAR IQRO' PLAY  ⭐", w / 2, 130);
+
+    ctx.fillStyle = "#76614D";
+    ctx.font = '600 24px "Fredoka", system-ui, sans-serif';
+    ctx.fillText("Diberikan dengan bangga kepada:", w / 2, 195);
+
+    // Avatar + Name
+    ctx.font = '700 72px system-ui, sans-serif';
+    ctx.fillText(profileState.avatar, w / 2, 285);
+
+    ctx.fillStyle = "#3E2E20";
+    ctx.font = '700 58px "Fredoka", system-ui, sans-serif';
+    ctx.fillText(profileState.name, w / 2, 365);
+
+    // Underline
+    ctx.strokeStyle = "#F0B849";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(260, 388);
+    ctx.lineTo(w - 260, 388);
+    ctx.stroke();
+
+    // Stats boxes
+    ctx.fillStyle = "#FFEFC2";
+    ctx.fillRect(190, 425, 280, 110);
+    ctx.fillStyle = "#DDF7EA";
+    ctx.fillRect(530, 425, 280, 110);
+
+    ctx.fillStyle = "#6B4700";
+    ctx.font = '700 42px "Fredoka", system-ui, sans-serif';
+    ctx.fillText(`⭐ ${state.stars}`, 330, 480);
+    ctx.font = '600 20px "Fredoka", system-ui, sans-serif';
+    ctx.fillText("Total Bintang", 330, 514);
+
+    ctx.fillStyle = "#164F36";
+    ctx.font = '700 42px "Fredoka", system-ui, sans-serif';
+    ctx.fillText(`${state.exploredIds.size}/${TOTAL_LETTERS}`, 670, 480);
+    ctx.font = '600 20px "Fredoka", system-ui, sans-serif';
+    ctx.fillText("Huruf Dipelajari", 670, 514);
+
+    // Footer date
+    const dateStr = new Date().toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+    ctx.fillStyle = "#76614D";
+    ctx.font = '600 22px "Fredoka", system-ui, sans-serif';
+    ctx.fillText(`Terus semangat belajar Al-Qur'an! • ${dateStr}`, w / 2, 608);
+  }
+
+  function openRewardsModal() {
+    if (!p10Dom.rewardsModal) return;
+    const unlockedCount = STICKERS.filter((s) => state.stars >= s.stars).length;
+    if (p10Dom.rewardsSummary) {
+      p10Dom.rewardsSummary.textContent = `Kamu punya ⭐ ${state.stars} bintang • ${unlockedCount}/${STICKERS.length} stiker terbuka!`;
+    }
+
+    if (p10Dom.stickerGrid) {
+      p10Dom.stickerGrid.innerHTML = "";
+      STICKERS.forEach((st) => {
+        const unlocked = state.stars >= st.stars;
+        const card = document.createElement("div");
+        card.className = `sticker-card ${unlocked ? "is-unlocked" : "is-locked"}`;
+        card.innerHTML = `<span class="sticker-emoji">${st.emoji}</span><span class="sticker-label">${unlocked ? "Terbuka!" : st.label}</span>`;
+        p10Dom.stickerGrid.appendChild(card);
+      });
+    }
+
+    if (p10Dom.themeGrid) {
+      p10Dom.themeGrid.innerHTML = "";
+      THEMES.forEach((t) => {
+        const unlocked = state.stars >= t.minStars;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theme-card-btn";
+        if (profileState.theme === t.id) btn.classList.add("is-active");
+        btn.disabled = !unlocked;
+        btn.innerHTML = `<span>${t.emoji}</span><span>${t.label}</span><small>${unlocked ? (profileState.theme === t.id ? "Aktif" : "Pakai") : `⭐ ${t.minStars}`}</small>`;
+        btn.addEventListener("click", () => {
+          applyTheme(t.id);
+          saveProfile();
+          audio.playTing();
+          openRewardsModal();
+        });
+        p10Dom.themeGrid.appendChild(btn);
+      });
+    }
+
+    renderCertificateCanvas();
+    p10Dom.rewardsModal.hidden = false;
+  }
+
+  function getWeakLetterIds() {
+    const scored = getAllLetters()
+      .map((l) => {
+        const st = letterStats[l.id];
+        if (!st || st.attempts === 0) return { id: l.id, acc: -1, attempts: 0 };
+        return { id: l.id, acc: st.correct / st.attempts, attempts: st.attempts };
+      })
+      .filter((x) => x.attempts > 0 && x.acc < 0.8)
+      .sort((a, b) => a.acc - b.acc);
+    return scored.map((x) => x.id);
+  }
+
+  function openParentModal() {
+    if (!p10Dom.parentModal || !p10Dom.parentHeatmap) return;
+    const letters = getAllLetters();
+    let totalAttempts = 0;
+    let totalCorrect = 0;
+    let masteredCount = 0;
+
+    p10Dom.parentHeatmap.innerHTML = "";
+    letters.forEach((letter) => {
+      const st = letterStats[letter.id];
+      const cell = document.createElement("div");
+      cell.className = "hm-cell";
+      let accText = "—";
+
+      if (st && st.attempts > 0) {
+        totalAttempts += st.attempts;
+        totalCorrect += st.correct;
+        const pct = Math.round((st.correct / st.attempts) * 100);
+        accText = `${pct}%`;
+        if (pct >= 80) {
+          cell.classList.add("is-mastered");
+          masteredCount += 1;
+        } else {
+          cell.classList.add("is-practice");
+        }
+      }
+
+      const ar = document.createElement("span");
+      ar.className = "hm-arabic";
+      ar.textContent = letter.arabic;
+      const nm = document.createElement("span");
+      nm.className = "hm-name";
+      nm.textContent = LETTER_NAMES[letter.id] || letter.sound;
+      const ac = document.createElement("span");
+      ac.className = "hm-acc";
+      ac.textContent = accText;
+
+      cell.append(ar, nm, ac);
+      p10Dom.parentHeatmap.appendChild(cell);
+    });
+
+    if (p10Dom.parentSummary) {
+      const avg = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+      p10Dom.parentSummary.innerHTML = `
+        <div class="parent-stat-card"><strong>${totalAttempts}</strong><span>Total Latihan</span></div>
+        <div class="parent-stat-card"><strong>${avg}%</strong><span>Akurasi</span></div>
+        <div class="parent-stat-card"><strong>${masteredCount}/28</strong><span>Huruf Lancar</span></div>
+      `;
+    }
+
+    p10Dom.parentModal.hidden = false;
+  }
+
+  if (p10Dom.profileOpenBtn) p10Dom.profileOpenBtn.addEventListener("click", openProfileModal);
+  if (p10Dom.profileCloseBtn) p10Dom.profileCloseBtn.addEventListener("click", () => { p10Dom.profileModal.hidden = true; });
+  if (p10Dom.profileBackdrop) p10Dom.profileBackdrop.addEventListener("click", () => { p10Dom.profileModal.hidden = true; });
+
+  if (p10Dom.rewardsOpenBtn) p10Dom.rewardsOpenBtn.addEventListener("click", openRewardsModal);
+  if (p10Dom.rewardsCloseBtn) p10Dom.rewardsCloseBtn.addEventListener("click", () => { p10Dom.rewardsModal.hidden = true; });
+  if (p10Dom.rewardsBackdrop) p10Dom.rewardsBackdrop.addEventListener("click", () => { p10Dom.rewardsModal.hidden = true; });
+
+  if (p10Dom.certDownloadBtn && p10Dom.certCanvas) {
+    p10Dom.certDownloadBtn.addEventListener("click", () => {
+      renderCertificateCanvas();
+      const link = document.createElement("a");
+      const safeName = profileState.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "anak";
+      link.download = `sertifikat-iqro-${safeName}.png`;
+      link.href = p10Dom.certCanvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      audio.playChime();
+    });
+  }
+
+  if (p10Dom.parentOpenBtn) p10Dom.parentOpenBtn.addEventListener("click", openParentModal);
+  if (p10Dom.parentCloseBtn) p10Dom.parentCloseBtn.addEventListener("click", () => { p10Dom.parentModal.hidden = true; });
+  if (p10Dom.parentBackdrop) p10Dom.parentBackdrop.addEventListener("click", () => { p10Dom.parentModal.hidden = true; });
+
+  if (p10Dom.parentPracticeWeakBtn) {
+    p10Dom.parentPracticeWeakBtn.addEventListener("click", () => {
+      const weak = getWeakLetterIds();
+      quizState.focusWeakIds = weak.length > 0 ? weak : null;
+      p10Dom.parentModal.hidden = true;
+      switchMode("quiz");
+      setupQuizRound(true);
+      if (quizDom.groupBadge) {
+        quizDom.groupBadge.textContent =
+          weak.length > 0
+            ? `🎯 Latihan Khusus: ${weak.length} huruf`
+            : "Grup mirip: semua huruf";
+      }
+    });
+  }
+
+  // Register Service Worker safely over HTTPS or localhost
+  if (
+    "serviceWorker" in navigator &&
+    (window.location.protocol === "https:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+  ) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  loadProfile();
+  loadLetterStats();
+  renderProfilePill();
   loadAllCustomAudio();
   setupHorizontalScrollers();
+  renderComparePills();
   renderDotsChallenge();
   renderTrainFamilyBar();
   syncTrainFamilyUI();
@@ -3148,5 +4885,9 @@
   updateTrainJoinPreview();
   setupQuizRound(false);
   drawTraceGuide();
+  renderShapesView();
+  setupShapesDrill();
+  setupBalloonRound(false);
+  setupMemoryGame();
   window.requestAnimationFrame(updateAllScrollers);
 })();

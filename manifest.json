@@ -1,0 +1,20 @@
+{
+  "name": "Iqro' Play — Papan Bunyi Hijaiyah",
+  "short_name": "Iqro' Play",
+  "description": "Aplikasi belajar huruf Hijaiyah & Iqro' yang hangat dan interaktif untuk anak.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF9F0",
+  "theme_color": "#FFF9F0",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
