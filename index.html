@@ -1047,7 +1047,56 @@
 
         <section class="rewards-section">
           <h3 class="rewards-section-title">🦉 Aksesoris Maskot</h3>
-          <div id="mascot-acc-grid" class="mascot-acc-grid"></div>
+          <div class="mascot-dressup-row">
+            <div class="mascot-preview-card" aria-label="Pratinjau maskot">
+              <svg
+                id="mascot-preview-svg"
+                class="mascot-preview-svg"
+                viewBox="0 0 80 80"
+                width="76"
+                height="76"
+                role="img"
+                aria-label="Pratinjau burung hantu"
+              >
+                <path d="M18 28 L24 10 L36 22 Z" fill="#F0B849" stroke="#784F00" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M62 28 L56 10 L44 22 Z" fill="#F0B849" stroke="#784F00" stroke-width="2.5" stroke-linejoin="round"/>
+                <ellipse cx="40" cy="46" rx="26" ry="25" fill="#FFE6A3" stroke="#784F00" stroke-width="2.5"/>
+                <ellipse cx="40" cy="54" rx="16" ry="13" fill="#FFF9F0"/>
+                <path d="M15 44 Q7 52 16 60 Q22 57 20 46 Z" fill="#5BC996" stroke="#1E6B47" stroke-width="2"/>
+                <path d="M65 44 Q73 52 64 60 Q58 57 60 46 Z" fill="#5BC996" stroke="#1E6B47" stroke-width="2"/>
+                <circle cx="31" cy="37" r="8.5" fill="#FFFFFF" stroke="#784F00" stroke-width="2"/>
+                <circle cx="49" cy="37" r="8.5" fill="#FFFFFF" stroke="#784F00" stroke-width="2"/>
+                <circle cx="32" cy="37" r="4" fill="#3E2E20"/>
+                <circle cx="48" cy="37" r="4" fill="#3E2E20"/>
+                <circle cx="33.5" cy="35.5" r="1.4" fill="#FFFFFF"/>
+                <circle cx="49.5" cy="35.5" r="1.4" fill="#FFFFFF"/>
+                <ellipse cx="22" cy="45" rx="4" ry="2.5" fill="#FFA48E" opacity="0.75"/>
+                <ellipse cx="58" cy="45" rx="4" ry="2.5" fill="#FFA48E" opacity="0.75"/>
+                <path d="M36 43 L44 43 L40 49 Z" fill="#FF8C42" stroke="#9C3F0B" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="40" cy="21" r="3" fill="#58AEE8"/>
+                <ellipse cx="32" cy="70" rx="5.5" ry="3" fill="#FF8C42" stroke="#9C3F0B" stroke-width="1.5"/>
+                <ellipse cx="48" cy="70" rx="5.5" ry="3" fill="#FF8C42" stroke="#9C3F0B" stroke-width="1.5"/>
+                <g class="mascot-acc js-acc-peci" hidden>
+                  <path d="M23 23 L26 11 Q40 8 54 11 L57 23 Q40 20 23 23 Z" fill="#2A2A2A" stroke="#111" stroke-width="1.5"/>
+                  <path d="M26 14 Q40 11 54 14" fill="none" stroke="#F0B849" stroke-width="1.5"/>
+                </g>
+                <g class="mascot-acc js-acc-glasses" hidden>
+                  <circle cx="31" cy="37" r="10.2" fill="none" stroke="#2E86C1" stroke-width="2.6"/>
+                  <circle cx="49" cy="37" r="10.2" fill="none" stroke="#2E86C1" stroke-width="2.6"/>
+                  <line x1="41" y1="37" x2="39" y2="37" stroke="#2E86C1" stroke-width="2.6"/>
+                </g>
+                <g class="mascot-acc js-acc-ribbon" hidden>
+                  <path d="M31 59 L40 62 L49 59 L47 67 L40 64 L33 67 Z" fill="#FF7B9C" stroke="#B83B5E" stroke-width="1.5" stroke-linejoin="round"/>
+                  <circle cx="40" cy="62" r="2.6" fill="#FFD166"/>
+                </g>
+                <g class="mascot-acc js-acc-crown" hidden>
+                  <path d="M25 22 L28 9 L35 16 L40 6 L45 16 L52 9 L55 22 Z" fill="#FFD23F" stroke="#A66A00" stroke-width="1.6" stroke-linejoin="round"/>
+                  <circle cx="40" cy="17" r="2" fill="#FF5D5D"/>
+                </g>
+              </svg>
+            </div>
+            <div id="mascot-acc-grid" class="mascot-acc-grid"></div>
+          </div>
         </section>
 
         <section class="rewards-section">
@@ -1233,20 +1282,20 @@
       <ellipse cx="32" cy="70" rx="5.5" ry="3" fill="#FF8C42" stroke="#9C3F0B" stroke-width="1.5"/>
       <ellipse cx="48" cy="70" rx="5.5" ry="3" fill="#FF8C42" stroke="#9C3F0B" stroke-width="1.5"/>
       <!-- Unlockable Mascot Accessories -->
-      <g id="mascot-acc-peci" class="mascot-acc" hidden>
+      <g id="mascot-acc-peci" class="mascot-acc js-acc-peci" hidden>
         <path d="M23 23 L26 11 Q40 8 54 11 L57 23 Q40 20 23 23 Z" fill="#2A2A2A" stroke="#111" stroke-width="1.5"/>
         <path d="M26 14 Q40 11 54 14" fill="none" stroke="#F0B849" stroke-width="1.5"/>
       </g>
-      <g id="mascot-acc-glasses" class="mascot-acc" hidden>
+      <g id="mascot-acc-glasses" class="mascot-acc js-acc-glasses" hidden>
         <circle cx="31" cy="37" r="10.2" fill="none" stroke="#2E86C1" stroke-width="2.6"/>
         <circle cx="49" cy="37" r="10.2" fill="none" stroke="#2E86C1" stroke-width="2.6"/>
         <line x1="41" y1="37" x2="39" y2="37" stroke="#2E86C1" stroke-width="2.6"/>
       </g>
-      <g id="mascot-acc-ribbon" class="mascot-acc" hidden>
+      <g id="mascot-acc-ribbon" class="mascot-acc js-acc-ribbon" hidden>
         <path d="M31 59 L40 62 L49 59 L47 67 L40 64 L33 67 Z" fill="#FF7B9C" stroke="#B83B5E" stroke-width="1.5" stroke-linejoin="round"/>
         <circle cx="40" cy="62" r="2.6" fill="#FFD166"/>
       </g>
-      <g id="mascot-acc-crown" class="mascot-acc" hidden>
+      <g id="mascot-acc-crown" class="mascot-acc js-acc-crown" hidden>
         <path d="M25 22 L28 9 L35 16 L40 6 L45 16 L52 9 L55 22 Z" fill="#FFD23F" stroke="#A66A00" stroke-width="1.6" stroke-linejoin="round"/>
         <circle cx="40" cy="17" r="2" fill="#FF5D5D"/>
       </g>

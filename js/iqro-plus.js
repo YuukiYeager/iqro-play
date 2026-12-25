@@ -196,9 +196,16 @@
       missionDom.list.innerHTML = "";
       goals.forEach((g) => {
         const done = g.cur >= g.target;
+        const pct = Math.round((g.cur / g.target) * 100);
         const row = document.createElement("div");
         row.className = `mission-item ${done ? "is-done" : ""}`;
-        row.innerHTML = `<span>${done ? "✅" : "⭕"} ${g.label}</span><strong>${g.cur}/${g.target}</strong>`;
+        row.innerHTML = `
+          <div class="mission-item-top">
+            <span class="mission-item-label">${done ? "✅" : "⭕"} ${g.label}</span>
+            <span class="mission-item-count">${g.cur}/${g.target}</span>
+          </div>
+          <div class="mission-prog-track"><div class="mission-prog-fill" style="width:${pct}%"></div></div>
+        `;
         missionDom.list.appendChild(row);
       });
     }
@@ -822,9 +829,17 @@
     activeAcc = MASCOT_ACCS.some((a) => a.id === id) ? id : "none";
     writeJson(ACC_KEY, activeAcc);
     ["peci", "glasses", "ribbon", "crown"].forEach((k) => {
-      const el = document.getElementById(`mascot-acc-${k}`);
-      if (el) el.hidden = activeAcc !== k;
+      document.querySelectorAll(`.js-acc-${k}`).forEach((el) => {
+        el.hidden = activeAcc !== k;
+        el.style.display = activeAcc === k ? "inline" : "none";
+      });
     });
+    const preview = document.getElementById("mascot-preview-svg");
+    if (preview) {
+      preview.classList.remove("is-hop");
+      void preview.offsetWidth;
+      preview.classList.add("is-hop");
+    }
   }
 
   function renderMascotAccGrid() {
