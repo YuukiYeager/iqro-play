@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9F0">
+  <title>Papan Bunyi Hijaiyah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="top-bar" aria-label="Navigasi Utama">
+      <nav class="mode-tabs" role="tablist" aria-label="Pilih Mode Belajar">
+        <button
+          id="tab-board"
+          class="tab-btn is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-board"
+          data-mode="board"
+        >
+          <span class="tab-icon" aria-hidden="true">🔊</span>
+          <span class="tab-label">Papan Bunyi</span>
+        </button>
+
+        <button
+          id="tab-dots"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-dots"
+          data-mode="dots"
+        >
+          <span class="tab-icon" aria-hidden="true">✨</span>
+          <span class="tab-label">Sulap Titik</span>
+        </button>
+
+        <button
+          id="tab-train"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-train"
+          data-mode="train"
+        >
+          <span class="tab-icon" aria-hidden="true">🚂</span>
+          <span class="tab-label">Kereta Iqro'</span>
+        </button>
+      </nav>
+
+      <div class="top-controls">
+        <div
+          id="star-counter"
+          class="star-pill"
+          role="status"
+          aria-live="polite"
+          aria-label="Progres bintang: 0 dari 5"
+        >
+          <span class="star-icon" aria-hidden="true">⭐</span>
+          <span id="star-text" class="star-text">0/5</span>
+        </div>
+
+        <button
+          id="mute-toggle"
+          class="mute-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Matikan suara"
+          title="Matikan atau nyalakan suara"
+        >
+          <span id="mute-icon" class="mute-icon" aria-hidden="true">🔊</span>
+          <span id="mute-label" class="mute-label">Suara</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Single-Screen Area -->
+    <main class="main-content">
+      <!-- Mode 1: Papan Bunyi Kembar -->
+      <section
+        id="panel-board"
+        class="mode-panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-board"
+      >
+        <div class="panel-header">
+          <div class="title-group">
+            <h1 class="app-title">Papan Bunyi Hijaiyah</h1>
+            <p class="app-subtitle">Ketuk kartu huruf lalu dengarkan bunyinya!</p>
+          </div>
+
+          <div class="family-selector" role="group" aria-label="Pilih keluarga huruf">
+            <button
+              id="family-perahu"
+              class="family-btn is-active"
+              type="button"
+              aria-pressed="true"
+              data-family="perahu"
+            >
+              <span class="family-emoji" aria-hidden="true">⛵</span>
+              <span class="family-text">
+                <strong>Perahu</strong>
+                <small>اَ بَ تَ ثَ</small>
+              </span>
+            </button>
+
+            <button
+              id="family-perut"
+              class="family-btn"
+              type="button"
+              aria-pressed="false"
+              data-family="perut"
+            >
+              <span class="family-emoji" aria-hidden="true">🫧</span>
+              <span class="family-text">
+                <strong>Perut</strong>
+                <small>جَ حَ خَ</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Letter Cards Grid -->
+        <div
+          id="letter-grid"
+          class="letter-grid"
+          aria-live="polite"
+        ></div>
+
+        <!-- Active Letter Feedback + Replay Action -->
+        <div class="action-dock">
+          <div id="active-banner" class="active-banner" aria-live="polite">
+            <span id="banner-arabic" class="banner-arabic" lang="ar" dir="rtl">اَ</span>
+            <div class="banner-info">
+              <strong id="banner-sound" class="banner-sound">Dibaca: A</strong>
+              <span id="banner-hint" class="banner-hint">Ketuk kartu huruf untuk mendengar!</span>
+            </div>
+          </div>
+
+          <button id="replay-btn" class="replay-btn" type="button">
+            <span class="replay-icon" aria-hidden="true">🔁</span>
+            <span>Ulangi Suara</span>
+          </button>
+        </div>
+
+        <p id="audio-notice" class="audio-notice" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <!-- Mode 2: Sulap Titik -->
+      <section
+        id="panel-dots"
+        class="mode-panel"
+        role="tabpanel"
+        aria-labelledby="tab-dots"
+        hidden
+      >
+        <div class="dots-header">
+          <div class="dots-prompt-box">
+            <h2 id="dots-prompt-text" class="dots-prompt-text">Ayo buat huruf TA!</h2>
+            <p id="dots-feedback" class="dots-feedback" role="status" aria-live="polite">
+              Ketuk kotak Atas atau Bawah untuk menaruh titik!
+            </p>
+          </div>
+
+          <button
+            id="dots-listen-btn"
+            class="dots-listen-btn"
+            type="button"
+            aria-label="Dengar instruksi soal"
+          >
+            <span aria-hidden="true">🔊</span>
+            <span>Dengar Soal</span>
+          </button>
+        </div>
+
+        <div class="dots-stage-wrap">
+          <div id="dots-stage" class="dots-stage">
+            <div id="dots-confetti" class="dots-confetti" aria-hidden="true"></div>
+
+            <button
+              id="dots-zone-top"
+              class="dot-zone dot-zone-top"
+              type="button"
+              aria-label="Zona titik atas, 0 titik"
+            >
+              <span class="dot-zone-label">Atas</span>
+              <span id="dots-render-top" class="dot-cluster" aria-hidden="true"></span>
+              <span id="dots-count-top" class="dot-zone-count">0 titik</span>
+            </button>
+
+            <div id="dots-base-letter" class="dots-base-letter" lang="ar" dir="rtl">ٮ</div>
+
+            <button
+              id="dots-zone-bottom"
+              class="dot-zone dot-zone-bottom"
+              type="button"
+              aria-label="Zona titik bawah, 0 titik"
+            >
+              <span id="dots-render-bottom" class="dot-cluster" aria-hidden="true"></span>
+              <span id="dots-zone-bottom-label" class="dot-zone-label">Bawah</span>
+              <span id="dots-count-bottom" class="dot-zone-count">0 titik</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dots-actions">
+          <button id="dots-check-btn" class="dots-check-btn" type="button">
+            <span aria-hidden="true">✅</span>
+            <span>Cek Jawaban</span>
+          </button>
+          <button id="dots-next-btn" class="dots-next-btn" type="button">
+            <span>🎲 Soal Lain</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Mode 3: Kereta Iqro' -->
+      <section
+        id="panel-train"
+        class="mode-panel"
+        role="tabpanel"
+        aria-labelledby="tab-train"
+        hidden
+      >
+        <div class="train-header">
+          <div class="title-group">
+            <h2 class="train-title">Kereta Iqro'</h2>
+            <p class="train-subtitle">Susun 3 gerbong dari kanan ke kiri, lalu mainkan!</p>
+          </div>
+
+          <div class="train-family-bar" role="group" aria-label="Pilih keluarga huruf kereta">
+            <button
+              class="train-family-btn is-active"
+              type="button"
+              aria-pressed="true"
+              data-train-family="perahu"
+            >
+              <span aria-hidden="true">⛵</span>
+              <span>Perahu</span>
+            </button>
+            <button
+              class="train-family-btn"
+              type="button"
+              aria-pressed="false"
+              data-train-family="perut"
+            >
+              <span aria-hidden="true">🫧</span>
+              <span>Perut</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="train-stage">
+          <div class="rtl-badge">⬅️ Arah baca Iqro': Kanan ke Kiri</div>
+
+          <div
+            id="train-track"
+            class="train-track"
+            dir="rtl"
+            aria-label="Kereta Iqro tiga gerbong dari kanan ke kiri"
+          >
+            <button
+              class="train-car"
+              type="button"
+              data-car-index="0"
+              aria-label="Gerbong 1 (kanan), kosong"
+            >
+              <span class="car-number">1</span>
+              <span class="car-letter" lang="ar" dir="rtl">+</span>
+              <span class="car-sound">Kosong</span>
+              <span class="car-wheels" aria-hidden="true"><i></i><i></i></span>
+            </button>
+
+            <button
+              class="train-car"
+              type="button"
+              data-car-index="1"
+              aria-label="Gerbong 2 (tengah), kosong"
+            >
+              <span class="car-number">2</span>
+              <span class="car-letter" lang="ar" dir="rtl">+</span>
+              <span class="car-sound">Kosong</span>
+              <span class="car-wheels" aria-hidden="true"><i></i><i></i></span>
+            </button>
+
+            <button
+              class="train-car"
+              type="button"
+              data-car-index="2"
+              aria-label="Gerbong 3 (kiri), kosong"
+            >
+              <span class="car-number">3</span>
+              <span class="car-letter" lang="ar" dir="rtl">+</span>
+              <span class="car-sound">Kosong</span>
+              <span class="car-wheels" aria-hidden="true"><i></i><i></i></span>
+            </button>
+
+            <div class="train-engine" aria-hidden="true">
+              <span class="train-engine-icon">🚂</span>
+            </div>
+          </div>
+
+          <p id="train-status" class="train-status" role="status" aria-live="polite">
+            Ketuk huruf di bawah untuk mengisi gerbong kanan dulu!
+          </p>
+        </div>
+
+        <div
+          id="train-palette"
+          class="train-palette"
+          aria-label="Pilih huruf untuk mengisi gerbong"
+        ></div>
+
+        <div class="train-actions">
+          <button id="train-play-btn" class="train-play-btn" type="button">
+            <span>▶️ Mainkan Semua</span>
+          </button>
+          <button id="train-reset-btn" class="train-reset-btn" type="button">
+            <span>🔄 Reset Kereta</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
