@@ -3778,7 +3778,7 @@ button:focus-visible {
 }
 
 .rewards-primary-btn {
-  min-height: 54px;
+  min-height: 52px;
   padding: 10px 20px;
   border-radius: var(--radius-pill);
   background: var(--mint-bg);
@@ -3788,6 +3788,13 @@ button:focus-visible {
   font-size: 1rem;
   font-weight: 700;
   width: 100%;
+  flex-shrink: 0;
+  margin-bottom: 4px;
+}
+
+.parent-footer-cta {
+  margin-top: 2px;
+  margin-bottom: 0;
 }
 
 .rewards-primary-btn:active {
@@ -4265,10 +4272,18 @@ button:focus-visible {
 
 .parent-scroll {
   overflow-y: auto;
+  min-height: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-right: 4px;
+  padding: 2px 6px 12px 2px;
+}
+
+.rewards-scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  padding: 2px 6px 14px 2px;
 }
 
 .parent-tools-section {
@@ -5689,27 +5704,47 @@ button:focus-visible {
   display: none !important;
 }
 
-/* Compare Pills: never clip/overflow even on 3-letter Mad I/U/A or Sukun! */
+/* Compare Pills: compact dot-separated chips, never clip or bloat */
 .compare-pills {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
 .compare-pill {
-  width: 100%;
+  width: auto;
   max-width: 100%;
-  min-height: 48px;
-  padding: 8px 14px;
-  font-size: clamp(1.02rem, 3.6vw, 1.24rem);
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.98rem, 3.2vw, 1.18rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
 }
 
-/* Triple pairs (e.g., ثِي ⇄ سِي ⇄ صِي) always get generous room */
 .compare-pill.is-triple {
-  grid-column: 1 / -1;
+  grid-column: auto;
+}
+
+.cmp-item {
+  display: inline-block;
+  padding: 0 2px;
+  line-height: 1.2;
+}
+
+.cmp-sep {
+  opacity: 0.45;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0 1px;
 }
 
 @media (min-width: 768px) {
@@ -5717,16 +5752,15 @@ button:focus-visible {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .compare-pill,
   .compare-pill.is-triple {
     width: auto;
     flex: 0 0 auto;
-    grid-column: auto;
-    padding: 8px 18px;
-    font-size: 1.24rem;
+    padding: 7px 14px;
+    font-size: 1.18rem;
   }
 }
 

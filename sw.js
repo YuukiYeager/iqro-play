@@ -1,4 +1,4 @@
-const CACHE_NAME = "iqro-play-v6";
+const CACHE_NAME = "iqro-play-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -37,16 +37,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first strategy for audio MP3s and core app assets
+  // Cache-first for heavy audio MP3s & static SVG icons
   if (
     url.pathname.includes("/assets/audio/") ||
     url.pathname.endsWith(".mp3") ||
-    url.pathname.endsWith(".css") ||
-    url.pathname.endsWith(".js") ||
-    url.pathname.endsWith(".svg") ||
-    url.pathname.endsWith(".json") ||
-    url.pathname.endsWith(".html") ||
-    url.pathname.endsWith("/")
+    url.pathname.endsWith(".svg")
   ) {
     event.respondWith(
       caches.match(req).then((cached) => {
@@ -59,6 +54,28 @@ self.addEventListener("fetch", (event) => {
           return response;
         });
       })
+    );
+    return;
+  }
+
+  // Network-first for HTML/CSS/JS/JSON so every deploy updates UI automatically
+  if (
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".json") ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/")
+  ) {
+    event.respondWith(
+      fetch(req)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(req))
     );
   }
 });

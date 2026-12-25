@@ -3608,7 +3608,9 @@
         "aria-label",
         `Bandingkan ${formattedList.map((item) => item.sound).join(", ")}`
       );
-      pill.textContent = formattedList.map((item) => item.arabic).join(" ⇄ ");
+      pill.innerHTML = formattedList
+        .map((item) => `<span class="cmp-item">${item.arabic}</span>`)
+        .join('<span class="cmp-sep" aria-hidden="true">·</span>');
       pill.addEventListener("click", () => playCompareGroup(ids, pill));
       fragment.appendChild(pill);
     });
