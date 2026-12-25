@@ -255,16 +255,11 @@
   const streakHeaderBtn = document.getElementById("streak-header-btn");
   if (streakHeaderBtn) {
     streakHeaderBtn.addEventListener("click", () => {
-      if (app.state.activeMode !== "board") {
-        app.switchMode("board");
-      }
-      if (missionDom.drawer && missionDom.drawer.hidden) {
-        missionDom.drawer.hidden = false;
-        missionDom.toggle?.setAttribute("aria-expanded", "true");
-      }
-      document.getElementById("daily-mission-bar")?.scrollIntoView({ behavior: "smooth", block: "center" });
       app.audio.playTing();
-      app.showMascot("happy", `Api Semangat ${missionState.streak} hari! Belajar tiap hari ya!`);
+      app.showMascot(
+        "happy",
+        `🔥 Api Semangat ${missionState.streak} hari! Belajar tiap hari ya!`
+      );
     });
   }
 

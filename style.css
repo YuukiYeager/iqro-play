@@ -6278,6 +6278,139 @@ body.has-modal-open {
 [data-theme="night"] .m3d-labels text {
   fill: #e8dcc8;
 }
+
+/* ==========================================================================
+   Phase 17: Optical Arabic Centering + Complete Night Mode Text Contrast
+   ========================================================================== */
+
+.banner-arabic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-top: 8px;
+}
+
+.makhroj-detail-arabic {
+  line-height: 1;
+  padding-top: 6px;
+}
+
+/* High-contrast readable text across ALL components in Night Mode */
+[data-theme="night"] .harakat-pill.is-active,
+[data-theme="night"] .nav-tab-btn.is-active,
+[data-theme="night"] .words-cat-btn.is-active,
+[data-theme="night"] .profile-chip.is-active,
+[data-theme="night"] .studio-mode-btn.is-active,
+[data-theme="night"] .train-dictate-btn,
+[data-theme="night"] .makhroj-chip.is-picked,
+[data-theme="night"] .star-pill {
+  color: #ffe8a3 !important;
+}
+
+[data-theme="night"] .streak-pill,
+[data-theme="night"] .streak-badge,
+[data-theme="night"] .advanced-harakat-btn,
+[data-theme="night"] .letter-card-tag.is-silent,
+[data-theme="night"] .focus-audio-tag,
+[data-theme="night"] .banner-audio-badge,
+[data-theme="night"] .makhroj-chip.is-lit,
+[data-theme="night"] .parent-gate-trigger {
+  color: #ffd599 !important;
+}
+
+[data-theme="night"] .streak-pill,
+[data-theme="night"] .streak-badge {
+  background: #4f3119;
+  border-color: #d98a36;
+}
+
+[data-theme="night"] .streak-explain {
+  background: #3d2c1c;
+  border-color: #d98a36;
+  color: #ffe4bd;
+}
+
+[data-theme="night"] .mission-item.is-done,
+[data-theme="night"] .focus-mode-btn .seg-opt.is-active,
+[data-theme="night"] .mimic-btn,
+[data-theme="night"] .train-dictate-btn.is-check,
+[data-theme="night"] .rewards-primary-btn,
+[data-theme="night"] .makhroj-letter-pill.is-active,
+[data-theme="night"] .studio-export-btn,
+[data-theme="night"] .parent-tool-btn.speed-btn.is-slow,
+[data-theme="night"] .parent-extra-btn.is-install,
+[data-theme="night"] .hm-cell.is-mastered {
+  color: #b7f5d8 !important;
+}
+
+[data-theme="night"] .focus-mode-btn .seg-opt {
+  color: #8fd9b6;
+}
+
+[data-theme="night"] .mission-item-count {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f7efe2;
+}
+
+[data-theme="night"] .karaoke-btn,
+[data-theme="night"] .mute-btn,
+[data-theme="night"] .sub-tab-btn.is-active,
+[data-theme="night"] .makhroj-link-btn,
+[data-theme="night"] .banner-extra-badge,
+[data-theme="night"] .train-dictate-toggle,
+[data-theme="night"] .word-syl-card,
+[data-theme="night"] .trace-demo-btn,
+[data-theme="night"] .trace-save-btn,
+[data-theme="night"] .map-go-btn,
+[data-theme="night"] .profile-add-btn,
+[data-theme="night"] .studio-status,
+[data-theme="night"] .studio-import-btn,
+[data-theme="night"] .parent-tool-btn.speed-btn,
+[data-theme="night"] .makhroj-letter-pill {
+  color: #b8e3ff !important;
+}
+
+[data-theme="night"] .karaoke-btn.is-active,
+[data-theme="night"] .replay-btn {
+  color: #ffffff !important;
+}
+
+[data-theme="night"] .banner-makhroj {
+  color: #b7f5d8;
+}
+
+[data-theme="night"] .banner-zone {
+  color: #ffd599;
+}
+
+[data-theme="night"] .makhroj-detail-parts {
+  color: #ffab8c;
+}
+
+[data-theme="night"] .parent-tool-btn.studio-open-btn {
+  color: #decbff !important;
+}
+
+[data-theme="night"] .parent-tool-btn.reset-progress-btn {
+  color: #ffc2b5 !important;
+}
+
+[data-theme="night"] .hm-cell.is-practice {
+  color: #ffe8a3 !important;
+}
+
+[data-theme="night"] .focus-counter {
+  background: rgba(0, 0, 0, 0.35);
+  color: #f7efe2;
+}
+
+[data-theme="night"] .replay-btn.is-silent,
+[data-theme="night"] .rewards-primary-btn.is-silent {
+  background: #3a3248;
+  border-color: #6b5f80;
+  color: #e6dcf2 !important;
+}
 @media (min-width: 700px) {
   .mascot-acc-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
