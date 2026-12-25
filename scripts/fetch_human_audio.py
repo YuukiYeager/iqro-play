@@ -18,6 +18,7 @@ Usage:
 """
 
 import argparse
+import json
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+MONGADI_DATA_JS_URL = "https://raw.githubusercontent.com/raxupu/mongadi/main/data.js"
 MONGADI_BASE = "https://raw.githubusercontent.com/raxupu/mongadi/main/media/"
 NOORANI_BASE = "https://raw.githubusercontent.com/RochTools/Noorani-Qaida-Audio/main/letters/"
 
@@ -69,6 +71,53 @@ AUDIO_MAP = {
 }
 
 MODES = ("fathah", "kasrah", "dhommah", "nama")
+HARAKAT_MODES = ("fathah", "kasrah", "dhommah")
+
+TRICKY_IDS = (
+    "alif",
+    "ain",
+    "ha",
+    "ha_besar",
+    "da",
+    "dho",
+    "dza",
+    "zho",
+    "za",
+    "sa",
+    "sho",
+    "tsa",
+    "ta",
+    "tho",
+    "ka",
+    "qo",
+    "ja",
+)
+
+EXPECTED_FATHAH_LABELS = {
+    "alif": "a",
+    "ain": "Aa",
+    "ha": "Ha",
+    "ha_besar": "Haa",
+    "da": "Da",
+    "dho": "Dho",
+    "dza": "Dza",
+    "zho": "Dzo",
+    "za": "Za",
+    "sa": "Sa",
+    "sho": "Sho",
+    "tsa": "Tsa",
+    "ta": "Ta",
+    "tho": "Tho",
+    "ka": "Ka",
+    "qo": "Qo",
+    "ja": "Ja",
+}
+
+EXPECTED_BLOCK_LABELS = {
+    "fathah": EXPECTED_FATHAH_LABELS,
+    "kasrah": {**EXPECTED_FATHAH_LABELS, "alif": "i", "tsa": "Tsi", "ta": "Ti", "za": "Zi", "ha_besar": "Wa"},
+    "dhommah": {**EXPECTED_FATHAH_LABELS, "alif": "i", "tsa": "Tsi", "ta": "Ti", "za": "Zi", "ha_besar": "Haa"},
+}
 
 FILTER_TRIM_AND_NORM = (
     "silenceremove=start_periods=1:start_duration=0:start_threshold=-45dB:detection=peak,"
@@ -187,6 +236,84 @@ def process_one(mode: str, letter_id: str, filename: str, tmp_dir: Path) -> tupl
     return True, key, {"size": size, "duration": dur, "source": filename, "no_trim": fallback_used}
 
 
+def verify_mongadi_data_js() -> None:
+    """Download and verify AUDIO_MAP stems and tricky pairs against raxupu/mongadi/data.js."""
+    print(f"Fetching {MONGADI_DATA_JS_URL} ...")
+    req = urllib.request.Request(
+        MONGADI_DATA_JS_URL,
+        headers={"User-Agent": "iqro-play-audio-fetcher"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8-sig"))
+
+    proj = data["project"]
+    global_sheet = next(
+        (sheet for sheet in proj[6] if sheet[0] == "GlobalEvent"),
+        None,
+    )
+    if not global_sheet:
+        raise RuntimeError("Could not find 'GlobalEvent' sheet in mongadi data.js")
+
+    blocks = {}
+    for block in global_sheet[1]:
+        serialized = json.dumps(block)
+        if '"fatah_a"' in serialized:
+            mode = "fathah"
+        elif '"kasroh_i"' in serialized:
+            mode = "kasrah"
+        elif '"u"' in serialized and '"huu"' in serialized:
+            mode = "dhommah"
+        else:
+            continue
+
+        entries = {}
+        for sub in block[7]:
+            try:
+                audio_stem = sub[6][0][5][0][1][0]
+                label = sub[6][1][5][0][1][1]
+                entries[audio_stem] = label
+            except (IndexError, KeyError, TypeError):
+                continue
+        blocks[mode] = entries
+
+    missing_blocks = [m for m in HARAKAT_MODES if m not in blocks]
+    if missing_blocks:
+        raise RuntimeError(f"Missing GlobalEvent block(s) in data.js: {', '.join(missing_blocks)}")
+
+    mismatches = []
+    for mode in HARAKAT_MODES:
+        entries = blocks[mode]
+        for letter_id, mapping in AUDIO_MAP.items():
+            stem = mapping[mode].removesuffix(".ogg")
+            if stem not in entries:
+                mismatches.append(f"{mode}/{letter_id}: stem '{stem}' not found in data.js {mode} block")
+                continue
+            expected_lbl = EXPECTED_BLOCK_LABELS[mode].get(letter_id)
+            actual_lbl = entries[stem]
+            if expected_lbl is not None and actual_lbl != expected_lbl:
+                mismatches.append(
+                    f"{mode}/{letter_id}: stem '{stem}' label mismatch "
+                    f"(expected '{expected_lbl}', got '{actual_lbl}')"
+                )
+
+    print("\n=== mongadi data.js Tricky Pair Verification ===")
+    for lid in TRICKY_IDS:
+        f_stem = AUDIO_MAP[lid]["fathah"].removesuffix(".ogg")
+        k_stem = AUDIO_MAP[lid]["kasrah"].removesuffix(".ogg")
+        d_stem = AUDIO_MAP[lid]["dhommah"].removesuffix(".ogg")
+        print(
+            f"  {lid:9s} | "
+            f"F:{f_stem:10s}({blocks['fathah'].get(f_stem, '?'):3s}) | "
+            f"K:{k_stem:11s}({blocks['kasrah'].get(k_stem, '?'):3s}) | "
+            f"D:{d_stem:5s}({blocks['dhommah'].get(d_stem, '?'):3s})"
+        )
+
+    if mismatches:
+        msg = "data.js mapping verification failed:\n  - " + "\n  - ".join(mismatches)
+        raise RuntimeError(msg)
+    print(f"Verified all {len(HARAKAT_MODES) * len(AUDIO_MAP)}/84 stems against mongadi data.js.\n")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch & normalize human/Qari Hijaiyah audio.")
     parser.add_argument(
@@ -194,54 +321,79 @@ def main() -> int:
         default="",
         help="Optional comma-separated mode/id list to regenerate (e.g. kasrah/dza,kasrah/zho).",
     )
+    parser.add_argument(
+        "--harakat-only",
+        action="store_true",
+        help="Process only fathah, kasrah, and dhommah (84 single-voice clips from raxupu/mongadi).",
+    )
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Verify data.js mapping and existing MP3 files without re-downloading audio.",
+    )
+    parser.add_argument(
+        "--skip-data-check",
+        action="store_true",
+        help="Skip downloading raxupu/mongadi/data.js for mapping verification.",
+    )
     args = parser.parse_args()
     only_set = {item.strip() for item in args.only.split(",") if item.strip()}
 
-    jobs = []
-    for mode in MODES:
-        for letter_id, mapping in AUDIO_MAP.items():
-            key = f"{mode}/{letter_id}"
-            if only_set and key not in only_set:
-                continue
-            jobs.append((mode, letter_id, mapping[mode]))
+    if not args.skip_data_check:
+        try:
+            verify_mongadi_data_js()
+        except Exception as exc:
+            print(f"[ERR] {exc}", file=sys.stderr)
+            return 1
 
-    if not jobs:
-        print("No matching jobs found.", file=sys.stderr)
-        return 1
-
-    print(f"Processing {len(jobs)} audio clip(s) with {MAX_WORKERS} workers...\n")
     failures = []
     fallback_notes = []
 
-    with tempfile.TemporaryDirectory(prefix="iqro_audio_") as tmp_name:
-        tmp_dir = Path(tmp_name)
-        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-            future_map = {
-                pool.submit(process_one, mode, lid, fname, tmp_dir): (mode, lid, fname)
-                for mode, lid, fname in jobs
-            }
-            for fut in sorted(future_map, key=lambda f: future_map[f]):
-                pass
-            results = [fut.result() for fut in as_completed(future_map)]
+    if not args.verify_only:
+        active_modes = HARAKAT_MODES if args.harakat_only else MODES
+        jobs = []
+        for mode in active_modes:
+            for letter_id, mapping in AUDIO_MAP.items():
+                key = f"{mode}/{letter_id}"
+                if only_set and key not in only_set:
+                    continue
+                jobs.append((mode, letter_id, mapping[mode]))
 
-    for ok, key, info in sorted(results, key=lambda r: r[1]):
-        if ok:
-            note = " [norm-only fallback]" if info.get("no_trim") else ""
-            if info.get("no_trim"):
-                fallback_notes.append(key)
-            print(
-                f"[OK]  {key:20s} <- {info['source']:16s} | "
-                f"{info['size']:6d} B | {info['duration']:.3f}s{note}"
-            )
-        else:
-            failures.append((key, info.get("error", "unknown")))
-            print(f"[ERR] {key:20s} | {info.get('error', 'unknown')}", file=sys.stderr)
+        if not jobs:
+            print("No matching jobs found.", file=sys.stderr)
+            return 1
+
+        print(f"Processing {len(jobs)} audio clip(s) with {MAX_WORKERS} workers...\n")
+
+        with tempfile.TemporaryDirectory(prefix="iqro_audio_") as tmp_name:
+            tmp_dir = Path(tmp_name)
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+                future_map = {
+                    pool.submit(process_one, mode, lid, fname, tmp_dir): (mode, lid, fname)
+                    for mode, lid, fname in jobs
+                }
+                results = [fut.result() for fut in as_completed(future_map)]
+
+        for ok, key, info in sorted(results, key=lambda r: r[1]):
+            if ok:
+                note = " [norm-only fallback]" if info.get("no_trim") else ""
+                if info.get("no_trim"):
+                    fallback_notes.append(key)
+                print(
+                    f"[OK]  {key:20s} <- {info['source']:16s} | "
+                    f"{info['size']:6d} B | {info['duration']:.3f}s{note}"
+                )
+            else:
+                failures.append((key, info.get("error", "unknown")))
+                print(f"[ERR] {key:20s} | {info.get('error', 'unknown')}", file=sys.stderr)
 
     # Full verification report across all 112 clips
     print("\n=== Full Verification Report ===")
     total_expected = len(MODES) * len(AUDIO_MAP)
     total_ok = 0
     total_bytes = 0
+    harakat_ok = 0
+    harakat_bytes = 0
     all_sizes = set()
     all_durs = []
     missing_or_bad = []
@@ -263,6 +415,9 @@ def main() -> int:
             total_ok += 1
             mode_bytes += size
             total_bytes += size
+            if mode in HARAKAT_MODES:
+                harakat_ok += 1
+                harakat_bytes += size
             all_sizes.add(size)
             all_durs.append(round(dur, 3))
         print(f"  {mode:8s}: {mode_ok:2d}/{len(AUDIO_MAP)} clips ({mode_bytes / 1024:.1f} KB)")
@@ -270,6 +425,8 @@ def main() -> int:
     unique_durs = len(set(all_durs))
     min_dur = min(all_durs) if all_durs else 0.0
     max_dur = max(all_durs) if all_durs else 0.0
+    harakat_expected = len(HARAKAT_MODES) * len(AUDIO_MAP)
+    print(f"  MONGADI : {harakat_ok}/{harakat_expected} single-voice clips ({harakat_bytes / 1024:.1f} KB / {harakat_bytes / (1024 * 1024):.2f} MB)")
     print(f"  TOTAL   : {total_ok}/{total_expected} clips ({total_bytes / 1024:.1f} KB / {total_bytes / (1024 * 1024):.2f} MB)")
     print(f"  Duration: min={min_dur:.3f}s, max={max_dur:.3f}s, unique_durations={unique_durs}")
     print(f"  Sizes   : unique_file_sizes={len(all_sizes)}")
