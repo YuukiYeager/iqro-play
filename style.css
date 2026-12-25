@@ -2850,6 +2850,10 @@ button:focus-visible {
   color: #184e73;
 }
 
+.banner-extra-badge[hidden] {
+  display: none;
+}
+
 .letter-card-tag {
   position: absolute;
   top: 10px;
