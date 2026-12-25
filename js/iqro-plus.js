@@ -188,6 +188,15 @@
     ];
     const doneCount = goals.filter((g) => g.cur >= g.target).length;
     if (missionDom.streak) missionDom.streak.textContent = `🔥 ${missionState.streak} Hari`;
+    const streakHeadCount = document.getElementById("streak-header-count");
+    const streakHeadBtn = document.getElementById("streak-header-btn");
+    if (streakHeadCount) streakHeadCount.textContent = String(missionState.streak);
+    if (streakHeadBtn) {
+      streakHeadBtn.setAttribute(
+        "aria-label",
+        `Api Semangat: ${missionState.streak} hari berturut-turut, lihat Misi Harian`
+      );
+    }
     if (missionDom.summary) {
       missionDom.summary.textContent =
         doneCount === 3 ? "🎉 Misi Selesai 3/3 (+3⭐)!" : `Misi Hari Ini: ${doneCount}/3`;
@@ -240,6 +249,22 @@
       missionDom.drawer.hidden = !open;
       missionDom.toggle.setAttribute("aria-expanded", String(open));
       app.audio.playTing();
+    });
+  }
+
+  const streakHeaderBtn = document.getElementById("streak-header-btn");
+  if (streakHeaderBtn) {
+    streakHeaderBtn.addEventListener("click", () => {
+      if (app.state.activeMode !== "board") {
+        app.switchMode("board");
+      }
+      if (missionDom.drawer && missionDom.drawer.hidden) {
+        missionDom.drawer.hidden = false;
+        missionDom.toggle?.setAttribute("aria-expanded", "true");
+      }
+      document.getElementById("daily-mission-bar")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      app.audio.playTing();
+      app.showMascot("happy", `Api Semangat ${missionState.streak} hari! Belajar tiap hari ya!`);
     });
   }
 
@@ -1357,7 +1382,7 @@
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
     if (event.key === "Escape") {
-      ["profile-modal", "rewards-modal", "parent-gate-modal", "parent-modal", "chest-modal", "studio-modal"].forEach((id) => {
+      ["profile-modal", "rewards-modal", "parent-gate-modal", "parent-modal", "chest-modal", "studio-modal", "makhroj-modal"].forEach((id) => {
         const el = document.getElementById(id);
         if (el && !el.hidden) el.hidden = true;
       });
@@ -1385,8 +1410,193 @@
     }
   });
 
+  /* ------------------------------------------------------------------------
+     15. Interactive 3D Mouth Anatomy Map (Peta Denah Mulut 3D)
+     ------------------------------------------------------------------------ */
+  const ORGAN_META = [
+    { id: "lips", label: "Dua Bibir" },
+    { id: "upper-incisors", label: "Gigi Seri Atas" },
+    { id: "lower-incisors", label: "Gigi Seri Bawah" },
+    { id: "molars", label: "Gigi Geraham" },
+    { id: "tongue-tip", label: "Ujung Lidah" },
+    { id: "tongue-mid", label: "Tengah Lidah" },
+    { id: "tongue-back", label: "Pangkal Lidah" },
+    { id: "tongue-side", label: "Tepi Lidah" },
+    { id: "palate", label: "Langit-langit" },
+    { id: "nasal", label: "Rongga Hidung" },
+    { id: "throat-top", label: "Tenggorokan Atas" },
+    { id: "throat-mid", label: "Tenggorokan Tengah" },
+    { id: "throat-low", label: "Tenggorokan Bawah" },
+  ];
+
+  const makhrojDom = {
+    openImgBtn: document.getElementById("makhroj-map-open-btn"),
+    openTextBtn: document.getElementById("makhroj-text-open-btn"),
+    modal: document.getElementById("makhroj-modal"),
+    closeBtn: document.getElementById("makhroj-close-btn"),
+    backdrop: document.querySelector("[data-makhroj-close]"),
+    svg: document.getElementById("mouth-3d-svg"),
+    tilt: document.getElementById("makhroj-3d-tilt"),
+    prevBtn: document.getElementById("makhroj-prev-btn"),
+    nextBtn: document.getElementById("makhroj-next-btn"),
+    arabic: document.getElementById("makhroj-detail-arabic"),
+    title: document.getElementById("makhroj-detail-title"),
+    parts: document.getElementById("makhroj-detail-parts"),
+    tip: document.getElementById("makhroj-detail-tip"),
+    listenBtn: document.getElementById("makhroj-listen-btn"),
+    chips: document.getElementById("makhroj-organ-chips"),
+    organLetters: document.getElementById("makhroj-organ-letters"),
+  };
+
+  let activeOrganFilter = null;
+
+  function renderMakhrojModal(letterId = app.state.selectedLetterId) {
+    if (!makhrojDom.modal) return;
+    const all = app.getAllOrderedLetters();
+    const base = app.findLetterById(letterId) || all[0];
+    if (!base) return;
+
+    app.state.selectedLetterId = base.id;
+    const formatted = app.getFormattedLetter(base);
+    const activeParts = Array.isArray(base.makhrojParts) ? base.makhrojParts : [];
+
+    if (makhrojDom.arabic) makhrojDom.arabic.textContent = formatted.arabic;
+    if (makhrojDom.title) {
+      makhrojDom.title.textContent = `${formatted.sound} • ${app.LETTER_NAMES[base.id] || base.sound}`;
+    }
+    if (makhrojDom.parts) {
+      const partNames = activeParts
+        .map((pid) => ORGAN_META.find((o) => o.id === pid)?.label)
+        .filter(Boolean);
+      makhrojDom.parts.textContent = partNames.join(" + ") || "Rongga Mulut";
+    }
+    if (makhrojDom.tip) makhrojDom.tip.textContent = base.makhrojTip || "";
+
+    if (makhrojDom.listenBtn) {
+      const hasAudio = app.hasAudioForLetter(base.id, app.state.harakat);
+      makhrojDom.listenBtn.textContent = hasAudio
+        ? "🔊 Dengar Bunyi Huruf"
+        : "🔇 Mode Visual (Belum Ada Suara)";
+      makhrojDom.listenBtn.classList.toggle("is-silent", !hasAudio);
+    }
+
+    if (makhrojDom.svg) {
+      makhrojDom.svg.querySelectorAll(".m3d-organ").forEach((el) => {
+        const oid = el.dataset.organ;
+        const isLit = activeParts.includes(oid) || oid === activeOrganFilter;
+        el.classList.toggle("is-active", isLit);
+      });
+    }
+
+    if (makhrojDom.chips) {
+      makhrojDom.chips.innerHTML = "";
+      ORGAN_META.forEach((org) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isMatch = activeParts.includes(org.id) || activeOrganFilter === org.id;
+        btn.className = `makhroj-chip ${activeOrganFilter === org.id ? "is-picked" : isMatch ? "is-lit" : ""}`;
+        btn.textContent = org.label;
+        btn.addEventListener("click", () => {
+          activeOrganFilter = activeOrganFilter === org.id ? null : org.id;
+          app.audio.playTing();
+          renderMakhrojModal(app.state.selectedLetterId);
+        });
+        makhrojDom.chips.appendChild(btn);
+      });
+    }
+
+    if (makhrojDom.organLetters) {
+      makhrojDom.organLetters.innerHTML = "";
+      const targetOrg = activeOrganFilter || activeParts[0];
+      if (targetOrg) {
+        const orgLabel = ORGAN_META.find((o) => o.id === targetOrg)?.label || targetOrg;
+        const matching = all.filter((l) => Array.isArray(l.makhrojParts) && l.makhrojParts.includes(targetOrg));
+        if (matching.length > 0) {
+          const cap = document.createElement("span");
+          cap.className = "makhroj-organ-cap";
+          cap.textContent = `Huruf dari ${orgLabel}:`;
+          makhrojDom.organLetters.appendChild(cap);
+          matching.forEach((l) => {
+            const fl = app.getFormattedLetter(l);
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = `makhroj-letter-pill ${l.id === base.id ? "is-active" : ""}`;
+            b.innerHTML = `<span lang="ar" dir="rtl">${fl.arabic}</span> <small>${fl.sound}</small>`;
+            b.addEventListener("click", () => {
+              activeOrganFilter = null;
+              app.audio.unlockAudio();
+              app.audio.playPop();
+              app.audio.speakArabic(fl);
+              renderMakhrojModal(l.id);
+              app.updateActiveBanner(l);
+            });
+            makhrojDom.organLetters.appendChild(b);
+          });
+        }
+      }
+    }
+  }
+
+  function openMakhrojModal() {
+    if (!makhrojDom.modal) return;
+    activeOrganFilter = null;
+    renderMakhrojModal(app.state.selectedLetterId);
+    makhrojDom.modal.hidden = false;
+    app.audio.playTing();
+  }
+
+  if (makhrojDom.openImgBtn) makhrojDom.openImgBtn.addEventListener("click", openMakhrojModal);
+  if (makhrojDom.openTextBtn) makhrojDom.openTextBtn.addEventListener("click", openMakhrojModal);
+  if (makhrojDom.closeBtn) makhrojDom.closeBtn.addEventListener("click", () => { makhrojDom.modal.hidden = true; });
+  if (makhrojDom.backdrop) makhrojDom.backdrop.addEventListener("click", () => { makhrojDom.modal.hidden = true; });
+
+  if (makhrojDom.svg) {
+    makhrojDom.svg.querySelectorAll(".m3d-organ").forEach((el) => {
+      el.addEventListener("click", () => {
+        const oid = el.dataset.organ;
+        activeOrganFilter = activeOrganFilter === oid ? null : oid;
+        app.audio.playTing();
+        renderMakhrojModal(app.state.selectedLetterId);
+      });
+    });
+  }
+
+  if (makhrojDom.tilt) {
+    makhrojDom.tilt.addEventListener("pointermove", (e) => {
+      const r = makhrojDom.tilt.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+      makhrojDom.tilt.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+    });
+    makhrojDom.tilt.addEventListener("pointerleave", () => {
+      makhrojDom.tilt.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  const stepMakhrojLetter = (delta) => {
+    const all = app.getAllOrderedLetters();
+    const cur = all.findIndex((l) => l.id === app.state.selectedLetterId);
+    const next = all[((cur < 0 ? 0 : cur) + delta + all.length) % all.length];
+    activeOrganFilter = null;
+    app.audio.unlockAudio();
+    app.audio.playPop();
+    app.audio.speakArabic(app.getFormattedLetter(next));
+    renderMakhrojModal(next.id);
+    app.updateActiveBanner(next);
+  };
+  if (makhrojDom.prevBtn) makhrojDom.prevBtn.addEventListener("click", () => stepMakhrojLetter(-1));
+  if (makhrojDom.nextBtn) makhrojDom.nextBtn.addEventListener("click", () => stepMakhrojLetter(1));
+  if (makhrojDom.listenBtn) {
+    makhrojDom.listenBtn.addEventListener("click", () => {
+      const base = app.findLetterById(app.state.selectedLetterId);
+      if (!base) return;
+      app.audio.unlockAudio();
+      app.audio.speakArabic(app.getFormattedLetter(base));
+    });
+  }
+
   // Lock background page scroll automatically whenever any modal is open
-  const modalIds = ["studio-modal", "profile-modal", "rewards-modal", "parent-gate-modal", "parent-modal", "chest-modal"];
+  const modalIds = ["studio-modal", "profile-modal", "rewards-modal", "parent-gate-modal", "parent-modal", "chest-modal", "makhroj-modal"];
   function syncModalBodyLock() {
     const anyOpen = modalIds.some((id) => {
       const el = document.getElementById(id);

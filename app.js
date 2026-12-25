@@ -108,7 +108,8 @@
           ttsId: "a",
           clue: "Berdiri lurus seperti tiang",
           makhrojZone: "jauf",
-          makhrojTip: "Buka mulut rileks, suara keluar bersih dari tenggorokan bawah",
+          makhrojParts: ["throat-low", "palate"],
+          makhrojTip: "Pangkal tenggorokan paling bawah (hamzah saat berharakat) atau keluar bebas lewat rongga mulut & tenggorokan dengan mulut terbuka rileks",
           theme: "theme-honey",
         },
         {
@@ -119,7 +120,8 @@
           ttsId: "ba",
           clue: "Perahu, 1 titik di bawah",
           makhrojZone: "syafatan",
-          makhrojTip: "Rapatkan kedua bibir lalu lepas dengan lembut",
+          makhrojParts: ["lips"],
+          makhrojTip: "Rapatkan kedua bibir (atas dan bawah) dengan ringan tanpa menekan kuat, lalu lepaskan bunyinya",
           theme: "theme-sky",
         },
         {
@@ -130,7 +132,8 @@
           ttsId: "ta",
           clue: "Perahu, 2 titik di atas",
           makhrojZone: "lisan",
-          makhrojTip: "Ujung lidah sentuh pangkal gigi atas, sedikit hembusan",
+          makhrojParts: ["tongue-tip", "upper-incisors"],
+          makhrojTip: "Punggung ujung lidah menempel pada pangkal gigi seri atas (bagian dalam/gusi), disertai hembusan napas lembut",
           theme: "theme-mint",
         },
         {
@@ -141,7 +144,8 @@
           ttsId: "sa",
           clue: "Perahu, 3 titik di atas",
           makhrojZone: "lisan",
-          makhrojTip: "Ujung lidah mengintip sedikit di antara gigi",
+          makhrojParts: ["tongue-tip", "upper-incisors"],
+          makhrojTip: "Ujung lidah dikeluarkan sedikit dan menyentuh lembut ujung gigi seri atas (gigi depan atas), mengalir dengan desis tipis",
           theme: "theme-peach",
         },
       ],
@@ -159,7 +163,8 @@
           ttsId: "ja",
           clue: "Perut bulat, 1 titik di dalam",
           makhrojZone: "lisan",
-          makhrojTip: "Tengah lidah menempel ke langit-langit tengah",
+          makhrojParts: ["tongue-mid", "palate"],
+          makhrojTip: "Bagian tengah lidah menekan rapat ke langit-langit atas bagian tengah sehingga suara mantap tanpa banyak angin",
           theme: "theme-honey",
         },
         {
@@ -170,7 +175,8 @@
           ttsId: "ha",
           clue: "Perut bulat, tanpa titik",
           makhrojZone: "halq",
-          makhrojTip: "Napas bersih dari tengah tenggorokan",
+          makhrojParts: ["throat-mid"],
+          makhrojTip: "Dari tengah tenggorokan (sekitar jakun), alirkan napas hangat bersih tanpa serak seperti mengembus kaca",
           theme: "theme-sky",
         },
         {
@@ -181,7 +187,8 @@
           ttsId: "kho",
           clue: "Perut bulat, 1 titik di atas",
           makhrojZone: "halq",
-          makhrojTip: "Dari tenggorokan atas, bunyi seperti mendengkur halus",
+          makhrojParts: ["throat-top", "tongue-back"],
+          makhrojTip: "Dari tenggorokan paling atas (dekat anak tekak & pangkal lidah), bunyinya berat seperti mendengkur halus",
           theme: "theme-mint",
         },
       ],
@@ -199,7 +206,8 @@
           ttsId: "da",
           clue: "Melengkung kecil, tanpa titik",
           makhrojZone: "lisan",
-          makhrojTip: "Ujung lidah mantap di pangkal gigi atas, tanpa desis",
+          makhrojParts: ["tongue-tip", "upper-incisors"],
+          makhrojTip: "Punggung ujung lidah menekan mantap pada pangkal gigi seri atas (bagian dalam), tanpa hembusan napas keluar",
           theme: "theme-honey",
         },
         {
@@ -210,7 +218,8 @@
           ttsId: "za",
           clue: "Melengkung kecil, 1 titik di atas",
           makhrojZone: "lisan",
-          makhrojTip: "Ujung lidah di antara gigi, suara bergetar lembut",
+          makhrojParts: ["tongue-tip", "upper-incisors"],
+          makhrojTip: "Ujung lidah mengintip menyentuh ujung gigi seri atas, getarkan suara dengan lembut tanpa berubah jadi 'z'",
           theme: "theme-sky",
         },
       ],
@@ -228,7 +237,8 @@
           ttsId: "ro",
           clue: "Seperti sabit, tanpa titik",
           makhrojZone: "lisan",
-          makhrojTip: "Ujung lidah bergetar sekali di gusi atas",
+          makhrojParts: ["tongue-tip", "upper-incisors"],
+          makhrojTip: "Punggung ujung lidah menyentuh gusi di belakang gigi seri atas, cukup getarkan sekali dengan lembut (tidak berlebihan)",
           theme: "theme-mint",
         },
         {
@@ -239,7 +249,8 @@
           ttsId: "za",
           clue: "Seperti sabit, 1 titik di atas",
           makhrojZone: "lisan",
-          makhrojTip: "Ujung lidah dekat gigi bawah, mendengung seperti lebah",
+          makhrojParts: ["tongue-tip", "lower-incisors", "upper-incisors"],
+          makhrojTip: "Ujung lidah diletakkan tepat di belakang gigi seri bawah, gigi atas & bawah merapat sedikit, berdesis seperti suara lebah",
           theme: "theme-peach",
         },
       ],
@@ -257,7 +268,8 @@
           ttsId: "sa",
           clue: "Gigi ombak, tanpa titik",
           makhrojZone: "lisan",
-          makhrojTip: "Desis halus dari ujung lidah di belakang gigi bawah",
+          makhrojParts: ["tongue-tip", "lower-incisors", "upper-incisors"],
+          makhrojTip: "Ujung lidah sejajar di belakang gigi seri bawah bagian dalam, alirkan desis tipis melewati celah gigi seri atas & bawah",
           theme: "theme-honey",
         },
         {
@@ -268,7 +280,8 @@
           ttsId: "sya",
           clue: "Gigi ombak, 3 titik di atas",
           makhrojZone: "lisan",
-          makhrojTip: "Udara menyebar di tengah lidah seperti bunyi 'sy'",
+          makhrojParts: ["tongue-mid", "palate"],
+          makhrojTip: "Tengah lidah diangkat mendekati langit-langit tengah tanpa menempel, sebarkan angin lembut di dalam mulut ('sy')",
           theme: "theme-sky",
         },
       ],
@@ -286,7 +299,8 @@
           ttsId: "so",
           clue: "Bentuk bulat lonjong, tanpa titik",
           makhrojZone: "lisan",
-          makhrojTip: "Desis tebal dengan pangkal lidah terangkat",
+          makhrojParts: ["tongue-tip", "tongue-back", "lower-incisors"],
+          makhrojTip: "Ujung lidah di belakang gigi seri bawah sambil mengangkat pangkal lidah ke atas, menghasilkan desis tebal dan penuh",
           theme: "theme-mint",
         },
         {
@@ -297,7 +311,8 @@
           ttsId: "do",
           clue: "Bentuk bulat lonjong, 1 titik di atas",
           makhrojZone: "lisan",
-          makhrojTip: "Sisi lidah menekan geraham atas dengan suara tebal",
+          makhrojParts: ["tongue-side", "molars"],
+          makhrojTip: "Tepi/sisi lidah (kiri, kanan, atau keduanya) ditekan ke gigi geraham atas bagian dalam hingga berbunyi tebal dan dalam",
           theme: "theme-peach",
         },
       ],
@@ -315,7 +330,8 @@
           ttsId: "to",
           clue: "Ada tiang di atas, tanpa titik",
           makhrojZone: "lisan",
-          makhrojTip: "Pangkal lidah terangkat, bunyi 'to' yang tebal dan mantap",
+          makhrojParts: ["tongue-tip", "tongue-back", "upper-incisors"],
+          makhrojTip: "Ujung lidah menekan kuat pangkal gigi seri atas sekaligus mengangkat pangkal lidah — tebal, kuat, tanpa desis angin",
           theme: "theme-honey",
         },
         {
@@ -326,7 +342,8 @@
           ttsId: "zo",
           clue: "Ada tiang di atas, 1 titik di atas",
           makhrojZone: "lisan",
-          makhrojTip: "Ujung lidah di antara gigi dengan suara tebal",
+          makhrojParts: ["tongue-tip", "tongue-back", "upper-incisors"],
+          makhrojTip: "Ujung lidah menyentuh lembut ujung gigi seri atas sambil mengangkat pangkal lidah agar suara terdengar tebal",
           theme: "theme-sky",
         },
       ],
@@ -344,7 +361,8 @@
           ttsId: "ain",
           clue: "Dua lengkung, tanpa titik",
           makhrojZone: "halq",
-          makhrojTip: "Tekan lembut dari tengah tenggorokan",
+          makhrojParts: ["throat-mid"],
+          makhrojTip: "Dari tengah tenggorokan (lebih dalam dari 'A' biasa), tekan otot tengah tenggorokan dengan halus dan tidak dipaksakan",
           theme: "theme-mint",
         },
         {
@@ -355,7 +373,8 @@
           ttsId: "go",
           clue: "Dua lengkung, 1 titik di atas",
           makhrojZone: "halq",
-          makhrojTip: "Dari tenggorokan atas, seperti berkumur halus",
+          makhrojParts: ["throat-top", "tongue-back"],
+          makhrojTip: "Dari tenggorokan paling atas (dekat pangkal lidah), suara tebal mengalir lembut mirip orang berkumur tipis",
           theme: "theme-peach",
         },
       ],
@@ -373,7 +392,8 @@
           ttsId: "fa",
           clue: "Kepala bulat, 1 titik di atas",
           makhrojZone: "syafatan",
-          makhrojTip: "Gigi atas menyentuh lembut bibir bawah bagian dalam",
+          makhrojParts: ["upper-incisors", "lips"],
+          makhrojTip: "Ujung gigi seri atas (gigi depan atas) menyentuh lembut perut bibir bawah bagian dalam lalu tiup udara ringan",
           theme: "theme-honey",
         },
         {
@@ -384,7 +404,8 @@
           ttsId: "ko",
           clue: "Kepala bulat, 2 titik di atas",
           makhrojZone: "lisan",
-          makhrojTip: "Bunyi tebal dari pangkal lidah",
+          makhrojParts: ["tongue-back", "palate"],
+          makhrojTip: "Pangkal lidah paling belakang naik menyentuh langit-langit lunak (dekat anak tekak) sehingga terdengar tebal mantap",
           theme: "theme-sky",
         },
       ],
@@ -402,7 +423,8 @@
           ttsId: "ka",
           clue: "Huruf Kaf, tanpa titik",
           makhrojZone: "lisan",
-          makhrojTip: "Pangkal lidah sentuh langit-langit agak depan, ringan",
+          makhrojParts: ["tongue-back", "palate"],
+          makhrojTip: "Pangkal lidah agak ke depan (lebih maju dari Qof) menyentuh perbatasan langit-langit keras & lunak, ringan dengan sedikit angin",
           theme: "theme-honey",
         },
         {
@@ -413,7 +435,8 @@
           ttsId: "la",
           clue: "Seperti kail pancing",
           makhrojZone: "lisan",
-          makhrojTip: "Tepi lidah menyentuh gusi atas depan dengan lembut",
+          makhrojParts: ["tongue-tip", "tongue-side", "upper-incisors"],
+          makhrojTip: "Ujung hingga tepi depan lidah ditempelkan lembut pada gusi di atas gigi seri depan",
           theme: "theme-sky",
         },
         {
@@ -424,7 +447,8 @@
           ttsId: "ma",
           clue: "Bulat kecil dengan ekor",
           makhrojZone: "khaisyum",
-          makhrojTip: "Rapatkan kedua bibir, suara mendengung ke hidung",
+          makhrojParts: ["lips", "nasal"],
+          makhrojTip: "Rapatkan kedua bibir atas dan bawah secara ringan sambil mengalirkan suara dengung lembut ke rongga hidung",
           theme: "theme-mint",
         },
         {
@@ -435,7 +459,8 @@
           ttsId: "na",
           clue: "Mangkuk, 1 titik di atas",
           makhrojZone: "khaisyum",
-          makhrojTip: "Ujung lidah sentuh gusi atas, suara mengalir ke hidung",
+          makhrojParts: ["tongue-tip", "upper-incisors", "nasal"],
+          makhrojTip: "Ujung lidah menyentuh gusi di belakang gigi seri atas disertai getaran dengung ringan melalui rongga hidung",
           theme: "theme-peach",
         },
         {
@@ -446,7 +471,8 @@
           ttsId: "wa",
           clue: "Kepala bulat berekor",
           makhrojZone: "syafatan",
-          makhrojTip: "Bulatkan kedua bibir seperti meniup lembut",
+          makhrojParts: ["lips"],
+          makhrojTip: "Moncongkan/bulatkan kedua bibir membentuk lingkaran kecil tanpa merapat penuh lalu buka ke vokal 'a'",
           theme: "theme-honey",
         },
         {
@@ -457,7 +483,8 @@
           ttsId: "ha",
           clue: "Huruf Ha lembut",
           makhrojZone: "halq",
-          makhrojTip: "Hembusan hangat dari pangkal tenggorokan bawah",
+          makhrojParts: ["throat-low"],
+          makhrojTip: "Dari dasar/pangkal tenggorokan paling bawah (area dada naik), keluarkan hembusan lembut penuh udara tanpa serak",
           theme: "theme-sky",
         },
         {
@@ -468,7 +495,8 @@
           ttsId: "ya",
           clue: "2 titik di bawah",
           makhrojZone: "lisan",
-          makhrojTip: "Tengah lidah sedikit naik ke langit-langit mulut",
+          makhrojParts: ["tongue-mid", "palate"],
+          makhrojTip: "Tengah lidah sedikit dinaikkan ke arah langit-langit tengah dengan celah longgar (tanpa menekan kuat seperti 'Ja')",
           theme: "theme-mint",
         },
       ],
@@ -1052,6 +1080,7 @@
     focusPrevBtn: document.getElementById("focus-prev-btn"),
     focusNextBtn: document.getElementById("focus-next-btn"),
     focusCounter: document.getElementById("focus-counter"),
+    focusAudioTag: document.getElementById("focus-audio-tag"),
     focusArabic: document.getElementById("focus-arabic"),
     focusSound: document.getElementById("focus-sound"),
     focusClue: document.getElementById("focus-clue"),
@@ -1060,10 +1089,13 @@
     bannerSound: document.getElementById("banner-sound"),
     bannerZone: document.getElementById("banner-zone"),
     bannerExtraBadge: document.getElementById("banner-extra-badge"),
+    bannerAudioBadge: document.getElementById("banner-audio-badge"),
     bannerHint: document.getElementById("banner-hint"),
     bannerMakhroj: document.getElementById("banner-makhroj"),
     makhrojSvg: document.getElementById("makhroj-svg"),
     replayBtn: document.getElementById("replay-btn"),
+    replayIcon: document.getElementById("replay-icon"),
+    replayLabel: document.getElementById("replay-label"),
     starCounter: document.getElementById("star-counter"),
     starText: document.getElementById("star-text"),
     masteryCounter: document.getElementById("mastery-counter"),
@@ -1091,6 +1123,13 @@
   /* ------------------------------------------------------------------------
      Helpers
      ------------------------------------------------------------------------ */
+  function hasAudioForLetter(letterId, harakatId = state.harakat) {
+    if (!letterId) return false;
+    const h = harakatId || state.harakat || "fathah";
+    if (BUNDLED_MP3_MODES.has(h)) return true;
+    return typeof getCustomAudioUrl === "function" && Boolean(getCustomAudioUrl(`${h}/${letterId}`));
+  }
+
   function getActiveFamily() {
     return FAMILIES[state.activeFamilyId] || FAMILIES.perahu;
   }
@@ -1220,6 +1259,15 @@
     if (dom.bannerExtraBadge) {
       dom.bannerExtraBadge.textContent = formatted.badge || "";
       dom.bannerExtraBadge.hidden = !formatted.badge;
+    }
+    const hasAudio = hasAudioForLetter(letter.id, state.harakat);
+    if (dom.bannerAudioBadge) {
+      dom.bannerAudioBadge.hidden = hasAudio;
+    }
+    if (dom.replayBtn && dom.replayIcon && dom.replayLabel) {
+      dom.replayBtn.classList.toggle("is-silent", !hasAudio);
+      dom.replayIcon.textContent = hasAudio ? "🔊" : "🔇";
+      dom.replayLabel.textContent = hasAudio ? "Ulangi Suara" : "Belum Ada Suara";
     }
     if (dom.makhrojSvg) {
       dom.makhrojSvg.querySelectorAll(".mz-part").forEach((part) => {
@@ -1353,10 +1401,15 @@
       badge.setAttribute("aria-hidden", "true");
       badge.textContent = "⭐";
 
-      if (formatted.cardTag) {
+      const hasAudio = hasAudioForLetter(letter.id, state.harakat);
+      if (formatted.cardTag || !hasAudio) {
         const tag = document.createElement("span");
-        tag.className = "letter-card-tag";
-        tag.textContent = formatted.cardTag;
+        tag.className = `letter-card-tag ${!hasAudio ? "is-silent" : ""}`;
+        tag.textContent = !hasAudio
+          ? formatted.cardTag
+            ? `🔇 ${formatted.cardTag}`
+            : "🔇 Visual"
+          : formatted.cardTag;
         card.appendChild(tag);
       }
 
@@ -1402,6 +1455,7 @@
     dom.focusCardBtn.className = `focus-card ${base.theme}`;
     dom.focusCardBtn.setAttribute("aria-label", `Huruf ${formatted.sound}, ${base.clue}`);
     if (dom.focusCounter) dom.focusCounter.textContent = `${idx + 1} / ${all.length}`;
+    if (dom.focusAudioTag) dom.focusAudioTag.hidden = hasAudioForLetter(base.id, state.harakat);
     dom.focusArabic.textContent = formatted.arabic;
     if (dom.focusSound) dom.focusSound.textContent = formatted.sound;
     if (dom.focusClue) dom.focusClue.textContent = base.clue;
@@ -3353,6 +3407,9 @@
     if (typeof updateStudioExportButton === "function") {
       updateStudioExportButton();
     }
+    if (typeof renderLetterGrid === "function") renderLetterGrid();
+    if (typeof renderFocusCard === "function") renderFocusCard();
+    if (typeof updateActiveBanner === "function") updateActiveBanner(findLetterById(state.selectedLetterId));
 
     const db = await openStudioDb();
     if (!db) {
@@ -3410,6 +3467,9 @@
           if (typeof updateStudioExportButton === "function") {
             updateStudioExportButton();
           }
+          if (typeof renderLetterGrid === "function") renderLetterGrid();
+          if (typeof renderFocusCard === "function") renderFocusCard();
+          if (typeof updateActiveBanner === "function") updateActiveBanner(findLetterById(state.selectedLetterId));
           resolve();
         };
         tx.onerror = () => resolve();
@@ -5432,6 +5492,7 @@
     getAllOrderedLetters,
     findLetterById,
     getFormattedLetter,
+    hasAudioForLetter,
     getActiveFamily,
     switchFamily,
     switchMode,
