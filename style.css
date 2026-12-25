@@ -5695,13 +5695,138 @@ button:focus-visible {
    ========================================================================== */
 
 /* Lock background page scroll whenever a modal is open */
+html.has-modal-open,
 body.has-modal-open {
   overflow: hidden !important;
-  overscroll-behavior: none;
+  overscroll-behavior: none !important;
 }
 
 .studio-modal {
   touch-action: none;
+  overscroll-behavior: none;
+}
+
+.studio-backdrop {
+  touch-action: none;
+}
+
+.studio-list,
+.parent-scroll,
+.rewards-scroll,
+.makhroj-3d-scroll {
+  overscroll-behavior: contain;
+}
+
+/* Studio header with Kembali (Back to Menu Orang Tua) button */
+.studio-header-with-back {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.studio-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.studio-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 2px solid #dec7a3;
+  box-shadow: 0 2px 0 #d5bc93;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 120ms ease, background-color 140ms ease;
+}
+
+.studio-back-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.studio-back-btn:hover {
+  background: #fff4df;
+  border-color: var(--honey-border);
+}
+
+.studio-header-text {
+  min-width: 0;
+}
+
+/* Parent Modal header actions & 3-hour unlocked status */
+.parent-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.parent-relock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  background: #fff4d2;
+  border: 2px solid var(--honey-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b4700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.parent-relock-btn:active {
+  transform: translateY(1px);
+}
+
+.parent-gate-status {
+  margin: 4px 0 0;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1c6b47;
+  background: #e6f9ef;
+  border: 1.5px solid #96dbb8;
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.parent-gate-status[hidden] {
+  display: none !important;
+}
+
+[data-theme="night"] .studio-back-btn {
+  background: #2f283e;
+  border-color: #5b4f73;
+  box-shadow: 0 2px 0 #1b1626;
+  color: #f4ece0;
+}
+
+[data-theme="night"] .parent-relock-btn {
+  background: #4f3b19;
+  border-color: #c9973e;
+  color: #ffe8a3;
+}
+
+[data-theme="night"] .parent-gate-status {
+  background: #1a3d2e;
+  border-color: #3f9c73;
+  color: #b7f5d8;
 }
 
 .studio-dialog {
@@ -6444,10 +6569,19 @@ body.has-modal-open {
   color: #b8e3ff !important;
 }
 
+.makhroj-3d-toolbar,
+.makhroj-3d-stage,
+.makhroj-detail-card,
+.makhroj-organ-picker {
+  flex: 0 0 auto;
+}
+
 .makhroj-3d-stage {
   position: relative;
+  width: 100%;
   padding: 0;
   overflow: hidden;
+  min-height: 210px;
 }
 
 .mouth-3d-canvas {
@@ -6824,5 +6958,233 @@ body.has-modal-open {
   .compare-pill {
     font-size: 1rem;
     padding: 7px 8px;
+  }
+}
+
+/* ==========================================================================
+   Phase 19: Mobile Initial Belajar View Polish & Scroll Lock Containment
+   ========================================================================== */
+@media (max-width: 767px) {
+  .app-shell {
+    padding: 10px 10px calc(76px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+
+  .mode-panel {
+    gap: 10px;
+  }
+
+  /* Crisp compact header & balanced top-bar pills so name doesn't truncate to "B.." */
+  .top-bar {
+    padding: 6px 8px;
+    gap: 6px;
+    border-width: 2.5px;
+  }
+
+  .top-bar-left,
+  .top-bar-right {
+    gap: 5px;
+  }
+
+  .star-pill,
+  .streak-pill,
+  .mute-btn,
+  .parent-gate-trigger,
+  .profile-pill {
+    min-height: 40px;
+    border-width: 2.5px;
+  }
+
+  .star-pill,
+  .streak-pill {
+    padding: 0 9px;
+    font-size: 0.9rem;
+    gap: 4px;
+  }
+
+  .mute-btn,
+  .parent-gate-trigger {
+    min-width: 40px;
+    padding: 0 9px;
+  }
+
+  .profile-pill {
+    max-width: 118px;
+    padding: 0 9px;
+    font-size: 0.85rem;
+    gap: 5px;
+  }
+
+  .panel-header {
+    gap: 8px;
+  }
+
+  .app-title {
+    font-size: 1.32rem;
+    line-height: 1.15;
+  }
+
+  .app-subtitle {
+    margin-top: 2px;
+    font-size: 0.84rem;
+  }
+
+  .family-selector {
+    gap: 8px;
+    padding: 2px 2px 4px;
+  }
+
+  .family-btn {
+    min-height: 56px;
+    padding: 6px 11px;
+    gap: 7px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 #dcc9ab;
+  }
+
+  .family-btn.is-active {
+    box-shadow: 0 3px 0 var(--mint-shadow);
+  }
+
+  .family-emoji {
+    font-size: 1.45rem;
+  }
+
+  .family-text strong {
+    font-size: 0.9rem;
+  }
+
+  .family-text small {
+    font-size: 0.96rem;
+  }
+
+  .mission-bar {
+    padding: 4px 10px;
+  }
+
+  .mission-toggle-btn {
+    min-height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .harakat-block {
+    gap: 7px;
+  }
+
+  .harakat-primary-row {
+    gap: 7px;
+  }
+
+  .harakat-switcher {
+    padding: 4px;
+    gap: 5px;
+  }
+
+  .harakat-pill {
+    min-height: 36px;
+    padding: 4px 6px;
+    font-size: 0.82rem;
+  }
+
+  .focus-mode-btn,
+  .advanced-harakat-btn,
+  .karaoke-btn {
+    min-height: 36px;
+  }
+
+  /* Push letter grid comfortably down with balanced card sizing so all 4 fit cleanly */
+  .letter-grid {
+    margin-top: 4px;
+    gap: 10px;
+    align-content: start;
+  }
+
+  .letter-card {
+    min-height: 146px;
+    padding: 16px 8px 12px;
+    gap: 4px;
+    border-width: 3px;
+    box-shadow: 0 5px 0 var(--honey-shadow);
+  }
+
+  .letter-card.theme-sky {
+    box-shadow: 0 5px 0 var(--sky-shadow);
+  }
+
+  .letter-card.theme-mint {
+    box-shadow: 0 5px 0 var(--mint-shadow);
+  }
+
+  .letter-card.theme-peach {
+    box-shadow: 0 5px 0 var(--peach-shadow);
+  }
+
+  .letter-card.is-selected {
+    box-shadow:
+      0 5px 0 #3e2e20,
+      0 0 0 3px rgba(255, 184, 0, 0.45);
+  }
+
+  .letter-arabic {
+    padding-top: 6px;
+    font-size: clamp(3.3rem, 11vw, 4.1rem);
+    line-height: 1.24;
+  }
+
+  .letter-translit {
+    font-size: 1.15rem;
+    line-height: 1.15;
+  }
+
+  .letter-clue {
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  .letter-star-badge {
+    top: 7px;
+    right: 9px;
+    font-size: 1rem;
+  }
+
+  /* Compact 3D mouth modal so canvas + controls + active letter fit cleanly on phone */
+  .makhroj-3d-dialog {
+    padding: 11px;
+    gap: 8px;
+    max-height: calc(100dvh - 16px);
+  }
+
+  .makhroj-3d-toolbar {
+    gap: 5px;
+  }
+
+  .m3d-view-btn {
+    min-height: 36px;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+  }
+
+  .makhroj-3d-scroll {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 390px) {
+  .profile-pill {
+    max-width: 108px;
+    padding: 0 8px;
+    font-size: 0.82rem;
+  }
+
+  .star-pill,
+  .streak-pill {
+    padding: 0 8px;
+    font-size: 0.86rem;
+  }
+
+  .mute-btn,
+  .parent-gate-trigger {
+    min-width: 38px;
+    padding: 0 7px;
   }
 }

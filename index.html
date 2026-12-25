@@ -959,12 +959,18 @@
   <div id="studio-modal" class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title" hidden>
     <div class="studio-backdrop" data-studio-close="true"></div>
     <div class="studio-dialog">
-      <div class="studio-header">
-        <div>
+      <div class="studio-header studio-header-with-back">
+        <div class="studio-header-nav">
+          <button id="studio-back-btn" class="studio-back-btn" type="button" aria-label="Kembali ke Menu Orang Tua">
+            <span aria-hidden="true">←</span>
+            <span>Kembali</span>
+          </button>
+          <button id="studio-close-btn" class="studio-close-btn" type="button" aria-label="Tutup Studio Qari">✕</button>
+        </div>
+        <div class="studio-header-text">
           <h2 id="studio-modal-title" class="studio-title">🎙️ Audit &amp; Ganti Suara (Studio Qari)</h2>
           <p class="studio-subtitle">Cek 28 huruf per kategori, lalu timpa 1–2 huruf atau rekam cepat &amp; ekspor (.zip).</p>
         </div>
-        <button id="studio-close-btn" class="studio-close-btn" type="button" aria-label="Tutup Studio Qari">✕</button>
       </div>
 
       <div class="studio-modes" role="group" aria-label="Pilih kategori audio">
@@ -1172,9 +1178,13 @@
       <div class="studio-header">
         <div>
           <h2 id="parent-modal-title" class="studio-title">🔒 Menu Orang Tua</h2>
-          <p class="studio-subtitle">Statistik 28 huruf, pengaturan kecepatan suara, Studio Qari, dan reset data.</p>
+          <p class="studio-subtitle">Statistik 28 huruf, pengaturan suara, Studio Qari, dan reset data.</p>
+          <p id="parent-gate-status" class="parent-gate-status" hidden></p>
         </div>
-        <button id="parent-close-btn" class="studio-close-btn" type="button" aria-label="Tutup Menu Orang Tua">✕</button>
+        <div class="parent-header-actions">
+          <button id="parent-relock-btn" class="parent-relock-btn" type="button" title="Kunci kembali akses orang tua">🔒 Kunci</button>
+          <button id="parent-close-btn" class="studio-close-btn" type="button" aria-label="Tutup Menu Orang Tua">✕</button>
+        </div>
       </div>
 
       <div class="parent-scroll">
@@ -1238,7 +1248,7 @@
             <span id="screentime-status" class="screentime-status"></span>
           </div>
           <div class="parent-extras-grid">
-            <button id="parent-report-png-btn" class="parent-extra-btn" type="button">📤 Kartu Laporan (PNG)</button>
+            <button id="parent-report-png-btn" class="parent-extra-btn" type="button">📤 Laporan (PNG)</button>
             <button id="parent-backup-btn" class="parent-extra-btn" type="button">💾 Backup (.json)</button>
             <button id="parent-restore-btn" class="parent-extra-btn" type="button">📥 Pulihkan (.json)</button>
             <button id="fullscreen-toggle-btn" class="parent-extra-btn" type="button">⛶ Layar Penuh</button>

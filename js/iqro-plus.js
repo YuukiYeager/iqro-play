@@ -1826,13 +1826,43 @@
   }
 
   // Lock background page scroll automatically whenever any modal is open
+  // Uses fixed-position body freeze so iOS/Android cannot scroll the page behind modals
   const modalIds = ["studio-modal", "profile-modal", "rewards-modal", "parent-gate-modal", "parent-modal", "chest-modal", "makhroj-modal"];
+  let isModalLocked = false;
+  let savedScrollY = 0;
+
   function syncModalBodyLock() {
     const anyOpen = modalIds.some((id) => {
       const el = document.getElementById(id);
       return el && !el.hidden;
     });
-    document.body.classList.toggle("has-modal-open", anyOpen);
+    if (anyOpen && !isModalLocked) {
+      savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      document.documentElement.classList.add("has-modal-open");
+      document.body.classList.add("has-modal-open");
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
+      isModalLocked = true;
+    } else if (!anyOpen && isModalLocked) {
+      document.documentElement.classList.remove("has-modal-open");
+      document.body.classList.remove("has-modal-open");
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+      isModalLocked = false;
+      try {
+        window.scrollTo({ top: savedScrollY, behavior: "instant" });
+      } catch {
+        window.scrollTo(0, savedScrollY);
+      }
+    }
   }
   const modalObserver = new MutationObserver(syncModalBodyLock);
   modalIds.forEach((id) => {
@@ -1840,6 +1870,57 @@
     if (el) modalObserver.observe(el, { attributes: true, attributeFilter: ["hidden"] });
   });
   syncModalBodyLock();
+
+  // Prevent scroll chaining / background touch scroll on open modals
+  const INNER_SCROLL_SEL = ".studio-list, .studio-modes-adv, .parent-scroll, .rewards-scroll, .makhroj-3d-scroll";
+  modalIds.forEach((id) => {
+    const modalEl = document.getElementById(id);
+    if (!modalEl) return;
+    modalEl.addEventListener(
+      "touchmove",
+      (event) => {
+        if (event.target.closest("#mouth-3d-canvas")) return;
+        const scroller = event.target.closest(INNER_SCROLL_SEL);
+        if (!scroller) {
+          event.preventDefault();
+          return;
+        }
+        const canScrollX = scroller.scrollWidth > scroller.clientWidth + 1;
+        const canScrollY = scroller.scrollHeight > scroller.clientHeight + 1;
+        if (!canScrollX && !canScrollY) {
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+    modalEl.addEventListener(
+      "wheel",
+      (event) => {
+        if (event.target.closest(".makhroj-3d-stage")) {
+          event.preventDefault();
+          return;
+        }
+        const scroller = event.target.closest(INNER_SCROLL_SEL);
+        if (!scroller) {
+          event.preventDefault();
+          return;
+        }
+        const atTop = scroller.scrollTop <= 0;
+        const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+        const scrollingVertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
+        if (scrollingVertical && scroller.scrollHeight <= scroller.clientHeight + 1) {
+          if (!scroller.classList.contains("studio-modes-adv")) {
+            event.preventDefault();
+          }
+          return;
+        }
+        if (scrollingVertical && ((event.deltaY < 0 && atTop) || (event.deltaY > 0 && atBottom))) {
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+  });
 
   // Translate vertical mouse wheel to smooth horizontal scroll on Studio adv modes
   const studioAdvRow = document.querySelector(".studio-modes-adv");

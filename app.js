@@ -3706,6 +3706,7 @@
   const studioDom = {
     openBtn: document.getElementById("studio-open-btn"),
     modal: document.getElementById("studio-modal"),
+    backBtn: document.getElementById("studio-back-btn"),
     closeBtn: document.getElementById("studio-close-btn"),
     backdrop: document.querySelector("[data-studio-close]"),
     modeBtns: Array.from(document.querySelectorAll(".studio-mode-btn")),
@@ -4108,6 +4109,16 @@
     studioDom.modal.hidden = true;
   }
 
+  function returnToParentFromStudio() {
+    if (!studioDom.modal) return;
+    stopActiveRecording(false);
+    audio.stopAllSpeech();
+    if (typeof openParentModal === "function") {
+      openParentModal();
+    }
+    studioDom.modal.hidden = true;
+  }
+
   if (studioDom.rapidToggle) {
     studioDom.rapidToggle.addEventListener("click", () => {
       studioState.rapidMode = !studioState.rapidMode;
@@ -4167,11 +4178,14 @@
 
   if (studioDom.openBtn) {
     studioDom.openBtn.addEventListener("click", () => {
+      openStudioModal();
       if (typeof p10Dom !== "undefined" && p10Dom.parentModal) {
         p10Dom.parentModal.hidden = true;
       }
-      openStudioModal();
     });
+  }
+  if (studioDom.backBtn) {
+    studioDom.backBtn.addEventListener("click", returnToParentFromStudio);
   }
   if (studioDom.closeBtn) {
     studioDom.closeBtn.addEventListener("click", closeStudioModal);
@@ -5068,6 +5082,8 @@
     parentOpenBtn: document.getElementById("parent-open-btn"),
     parentModal: document.getElementById("parent-modal"),
     parentCloseBtn: document.getElementById("parent-close-btn"),
+    parentRelockBtn: document.getElementById("parent-relock-btn"),
+    parentGateStatus: document.getElementById("parent-gate-status"),
     parentBackdrop: document.querySelector("[data-parent-close]"),
     parentSummary: document.getElementById("parent-summary"),
     parentHeatmap: document.getElementById("parent-heatmap"),
@@ -5309,6 +5325,19 @@
       `;
     }
 
+    if (p10Dom.parentGateStatus) {
+      const until = getParentGateUnlockedUntil();
+      if (until > Date.now()) {
+        const dt = new Date(until);
+        const hh = String(dt.getHours()).padStart(2, "0");
+        const mm = String(dt.getMinutes()).padStart(2, "0");
+        p10Dom.parentGateStatus.textContent = `🔓 Terbuka s.d. ${hh}:${mm}`;
+        p10Dom.parentGateStatus.hidden = false;
+      } else {
+        p10Dom.parentGateStatus.hidden = true;
+      }
+    }
+
     p10Dom.parentModal.hidden = false;
   }
 
@@ -5332,6 +5361,38 @@
       link.remove();
       audio.playChime();
     });
+  }
+
+  const PARENT_GATE_KEY = "iqro_play_parent_gate_v1";
+  const PARENT_GATE_TTL_MS = 3 * 60 * 60 * 1000;
+
+  function getParentGateUnlockedUntil() {
+    try {
+      const val = Number(localStorage.getItem(PARENT_GATE_KEY) || "0");
+      return Number.isFinite(val) ? val : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function isParentGateUnlocked() {
+    return getParentGateUnlockedUntil() > Date.now();
+  }
+
+  function markParentGateUnlocked() {
+    try {
+      localStorage.setItem(PARENT_GATE_KEY, String(Date.now() + PARENT_GATE_TTL_MS));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function clearParentGateUnlock() {
+    try {
+      localStorage.removeItem(PARENT_GATE_KEY);
+    } catch {
+      // ignore storage errors
+    }
   }
 
   let gateHoldTimerId = null;
@@ -5383,9 +5444,10 @@
       btn.textContent = String(num);
       btn.addEventListener("click", () => {
         if (num === ans) {
-          closeParentGate();
+          markParentGateUnlocked();
           audio.playTing();
           openParentModal();
+          closeParentGate();
         } else {
           audio.playBoing();
           if (p10Dom.parentGateFeedback) {
@@ -5403,7 +5465,7 @@
   }
 
   function openParentGate() {
-    if (!p10Dom.parentGateModal) {
+    if (!p10Dom.parentGateModal || isParentGateUnlocked()) {
       openParentModal();
       return;
     }
@@ -5427,9 +5489,10 @@
       }
       gateHoldTimerId = window.setTimeout(() => {
         gateHoldTimerId = null;
-        closeParentGate();
+        markParentGateUnlocked();
         audio.playTing();
         openParentModal();
+        closeParentGate();
       }, 1500);
     };
     p10Dom.parentGateHoldBtn.addEventListener("pointerdown", startHold);
@@ -5441,6 +5504,13 @@
   if (p10Dom.parentOpenBtn) p10Dom.parentOpenBtn.addEventListener("click", openParentGate);
   if (p10Dom.parentCloseBtn) p10Dom.parentCloseBtn.addEventListener("click", () => { p10Dom.parentModal.hidden = true; });
   if (p10Dom.parentBackdrop) p10Dom.parentBackdrop.addEventListener("click", () => { p10Dom.parentModal.hidden = true; });
+  if (p10Dom.parentRelockBtn) {
+    p10Dom.parentRelockBtn.addEventListener("click", () => {
+      clearParentGateUnlock();
+      if (p10Dom.parentModal) p10Dom.parentModal.hidden = true;
+      audio.playTing();
+    });
+  }
 
   if (p10Dom.parentPracticeWeakBtn) {
     p10Dom.parentPracticeWeakBtn.addEventListener("click", () => {
