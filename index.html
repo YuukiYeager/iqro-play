@@ -58,6 +58,19 @@
           <span class="tab-icon" aria-hidden="true">🚂</span>
           <span class="tab-label">Kereta Iqro'</span>
         </button>
+
+        <button
+          id="tab-quiz"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-quiz"
+          data-mode="quiz"
+        >
+          <span class="tab-icon" aria-hidden="true">👂</span>
+          <span class="tab-label">Tebak Suara</span>
+        </button>
       </nav>
 
       <div class="top-controls">
@@ -122,7 +135,11 @@
             <p class="app-subtitle">Ketuk kartu huruf lalu dengarkan bunyinya!</p>
           </div>
 
-          <div id="family-selector" class="family-selector" role="group" aria-label="Pilih keluarga huruf"></div>
+          <div class="scroller-wrap" data-scroller-wrap="board">
+            <button class="scroll-arrow scroll-arrow-prev is-hidden" type="button" aria-label="Geser keluarga ke kiri" data-scroll-dir="-1">‹</button>
+            <div id="family-selector" class="family-selector" role="group" aria-label="Pilih keluarga huruf"></div>
+            <button class="scroll-arrow scroll-arrow-next" type="button" aria-label="Geser keluarga ke kanan" data-scroll-dir="1">›</button>
+          </div>
         </div>
 
         <div class="harakat-switcher" role="group" aria-label="Pilih harakat">
@@ -145,6 +162,7 @@
             <div class="banner-info">
               <strong id="banner-sound" class="banner-sound">Dibaca: A</strong>
               <span id="banner-hint" class="banner-hint">Ketuk kartu huruf untuk mendengar!</span>
+              <span id="banner-makhroj" class="banner-makhroj">🗣️ Buka mulut rileks, suara keluar bersih dari tenggorokan bawah</span>
             </div>
           </div>
 
@@ -239,7 +257,11 @@
             <p class="train-subtitle">Susun 3 gerbong dari kanan ke kiri, lalu mainkan!</p>
           </div>
 
-          <div id="train-family-bar" class="train-family-bar" role="group" aria-label="Pilih keluarga huruf kereta"></div>
+          <div class="scroller-wrap" data-scroller-wrap="train">
+            <button class="scroll-arrow scroll-arrow-prev is-hidden" type="button" aria-label="Geser keluarga kereta ke kiri" data-scroll-dir="-1">‹</button>
+            <div id="train-family-bar" class="train-family-bar" role="group" aria-label="Pilih keluarga huruf kereta"></div>
+            <button class="scroll-arrow scroll-arrow-next" type="button" aria-label="Geser keluarga kereta ke kanan" data-scroll-dir="1">›</button>
+          </div>
         </div>
 
         <div class="harakat-switcher" role="group" aria-label="Pilih harakat">
@@ -329,6 +351,59 @@
           </button>
           <button id="train-reset-btn" class="train-reset-btn" type="button">
             <span>🔄 Reset Kereta</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Mode 4: Tebak Suara (Confusable Makhroj Ear-Training) -->
+      <section
+        id="panel-quiz"
+        class="mode-panel"
+        role="tabpanel"
+        aria-labelledby="tab-quiz"
+        hidden
+      >
+        <div class="quiz-header">
+          <div class="quiz-prompt-box">
+            <h2 class="quiz-title">👂 Tebak Suara</h2>
+            <p id="quiz-group-badge" class="quiz-group-badge">Grup mirip: ح • ه • خ</p>
+          </div>
+
+          <button id="quiz-listen-btn" class="quiz-listen-btn" type="button">
+            <span aria-hidden="true">🔊</span>
+            <span>Dengar Lagi</span>
+          </button>
+        </div>
+
+        <div class="harakat-switcher" role="group" aria-label="Pilih harakat">
+          <button class="harakat-pill is-active" type="button" aria-pressed="true" data-harakat="fathah">Fathah (a)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="kasrah">Kasrah (i)</button>
+          <button class="harakat-pill" type="button" aria-pressed="false" data-harakat="dhommah">Dhommah (u)</button>
+        </div>
+
+        <div id="quiz-stage" class="quiz-stage">
+          <div id="quiz-confetti" class="dots-confetti" aria-hidden="true"></div>
+
+          <p id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite">
+            Dengarkan baik-baik, lalu pilih huruf yang benar!
+          </p>
+
+          <div
+            id="quiz-choices"
+            class="quiz-choices"
+            role="group"
+            aria-label="Pilihan huruf jawaban"
+          ></div>
+
+          <div id="quiz-makhroj-box" class="quiz-makhroj-box" hidden>
+            <strong id="quiz-makhroj-label">🗣️ Tips Makhroj:</strong>
+            <span id="quiz-makhroj-text"></span>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button id="quiz-next-btn" class="quiz-next-btn" type="button">
+            <span>🎲 Soal Berikutnya</span>
           </button>
         </div>
       </section>
