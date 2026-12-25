@@ -5681,6 +5681,163 @@ button:focus-visible {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+
+/* ==========================================================================
+   Phase 15: Studio Qari (Audit & Ganti Suara) Mobile Anti-Overflow Fix
+   ========================================================================== */
+
+.studio-dialog {
+  overflow: hidden;
+  max-height: calc(100dvh - 20px);
+}
+
+.studio-list {
+  flex: 1 1 0%;
+  min-height: 120px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 767px) {
+  .studio-modal {
+    padding: 8px;
+  }
+
+  .studio-dialog {
+    padding: 12px;
+    gap: 8px;
+    border-radius: 20px;
+    max-height: calc(100dvh - 16px);
+  }
+
+  .studio-header {
+    gap: 8px;
+  }
+
+  .studio-title {
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .studio-subtitle {
+    font-size: 0.78rem;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  .studio-close-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .studio-modes {
+    gap: 5px;
+  }
+
+  .studio-modes .studio-mode-btn {
+    min-height: 36px;
+    padding: 4px 4px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  /* Advanced modes: single sleek horizontal scrollable row (saves vertical height!) */
+  .studio-modes-adv {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 5px;
+    padding-bottom: 2px;
+  }
+
+  .studio-modes-adv::-webkit-scrollbar {
+    display: none;
+  }
+
+  .studio-modes-adv .studio-mode-btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+
+  /* Compact 2x2 toolbar instead of 4 tall stacked rows */
+  .studio-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .studio-rapid-btn,
+  .studio-import-btn,
+  .studio-export-btn {
+    flex: none;
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 6px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .studio-meter-wrap {
+    padding: 4px 10px;
+    gap: 8px;
+  }
+
+  .studio-status {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  /* Crisp 2-row action grid for the 5 buttons inside each letter row */
+  .studio-row {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .studio-letter-info {
+    min-width: 0;
+  }
+
+  .studio-arabic {
+    font-size: 1.65rem;
+    min-width: 34px;
+  }
+
+  .studio-row-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+  }
+
+  .studio-row-actions .studio-btn-play {
+    grid-column: 1 / 2;
+  }
+
+  .studio-row-actions .studio-btn-rec {
+    grid-column: 2 / 4;
+  }
+
+  .studio-row-actions .studio-btn {
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 6px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+}
 @media (min-width: 700px) {
   .mascot-acc-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));

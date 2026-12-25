@@ -3666,7 +3666,7 @@
     if (!studioDom.exportZipBtn) return;
     studioDom.exportZipBtn.disabled = count === 0;
     studioDom.exportZipBtn.textContent =
-      count > 0 ? `📦 Ekspor Paket Audio (.zip) (${count})` : "📦 Ekspor Paket Audio (.zip)";
+      count > 0 ? `📦 Ekspor (${count})` : "📦 Ekspor (.zip)";
   }
 
   function stopMicMeter() {
